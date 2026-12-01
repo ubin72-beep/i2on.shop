@@ -2529,6 +2529,77 @@
       return null;
     }
 
+    let mentorTurnCount = 0;
+
+    function generateSmartMentorReply(book, mentorName, question, turnIdx) {
+      const q = question.toLowerCase();
+      const title = book?.title || "고전";
+      const tagline = book?.tagline || "내면의 진실";
+      const isReason = state.stats.reason >= state.stats.emotion;
+
+      // 1. 작품별 핵심 조력자 시그니처 보이스
+      const bookVoices = {
+        "demian": {
+          confidence: "자신감이란 두려움이 없는 상태가 아니라, 두려움을 안고도 자기 안의 알을 깨뜨리기로 결심하는 태도라네. 나 역시 처음부터 강했던 게 아니라, 내 안의 목소리를 외면하지 않았을 뿐이야.",
+          ending: "싱클레어는 결국 외부의 우상이 아니라 자기 내면 깊은 곳에서 스스로의 얼굴을 발견했지. 지금 네가 던지는 그 질문 자체가 이미 네 삶을 찾아가는 시작이란다.",
+          regret: "어떤 선택을 했든 그 길 위에서 배우는 고통은 헛되지 않아. 잘못된 길이란 없어, 오직 네가 직접 걸어보지 않은 길만 있을 뿐이지.",
+          general: [
+            `네가 묻는 그 해답은 책 속의 나도, 세상의 어떤 스승도 대신 쥐여줄 수 없어. 오직 네 안의 목소리만이 그 길을 알고 있단다.`,
+            `남들이 정해놓은 밝은 세계의 규칙만 따라서는 결코 네 진짜 얼굴을 만날 수 없지. 오늘 네가 내린 선택의 흔적을 가만히 들여다보렴.`
+          ]
+        },
+        "little-prince": {
+          confidence: "어른들은 언제나 숫자와 크기로만 자신을 증명하려 하지만, 진짜 힘은 눈에 보이지 않는 마음을 끝까지 책임지는 데서 나오는 거야.",
+          ending: "중요한 건 별에 도착했느냐가 아니라, 그 별을 향해 걸어가는 동안 네가 무엇을 길들였느냐란다. 너의 여정은 이미 빛나고 있어.",
+          regret: "장미의 가시에 찔렸다고 해서 물을 주던 시간까지 후회할 필요는 없어. 서툴렀던 그 시간마저 네 마음을 자라게 했으니까.",
+          general: [
+            `사막이 아름다운 건 어디엔가 우물을 숨기고 있기 때문이야. 네 고민 속에도 분명 맑은 물이 숨어 있을 거야.`,
+            `가장 중요한 건 눈에 보이지 않아. 지금 네 마음이 가장 조용히 가리키는 방향을 믿어보렴.`
+          ]
+        }
+      };
+
+      const customVoice = book && bookVoices[book.id];
+
+      // 2. 질문 의도(키워드) 분류
+      if (/자신감|용기|두렵|무섭|불안|걱정|떨려/.test(q)) {
+        if (customVoice?.confidence) return `“${customVoice.confidence}”`;
+        return `“용기란 두려움이 사라진 뒤에 오는 것이 아니라, 두려움을 품은 채로도 한 발 내딛는 순간 태어나는 법이지. 《${title}》 속에서 당신이 보여주었듯, 이미 당신 안에는 그 폭풍을 건널 힘이 자리하고 있네.”`;
+      }
+
+      if (/찾은거야|찾았|결말|어떻게 됐|결국|성공|의미|답이/.test(q)) {
+        if (customVoice?.ending) return `“${customVoice.ending}”`;
+        return `“원작의 결말보다 중요한 건, 오늘 《${title}》의 갈림길에서 당신이 직접 써 내려간 선택의 이유라네. ‘${tagline}’라는 물음에 스스로 답을 낸 순간, 당신은 이미 자신만의 답을 찾은 것이지.”`;
+      }
+
+      if (/후회|잘못|실수|다시|바꾸|선택/.test(q)) {
+        if (customVoice?.regret) return `“${customVoice.regret}”`;
+        return `“돌아보면 언제나 다른 선택지가 더 빛나 보이기 마련이지. 하지만 그 순간 당신이 할 수 있는 최선의 진심을 다했다면, 그 선택은 후회가 아니라 당신을 단단하게 만드는 역사가 된다네.”`;
+      }
+
+      if (/사랑|관계|사람|상처|외로|친구|가족|이별/.test(q)) {
+        return `“타인의 마음을 온전히 이해하기란 언제나 어렵고 때로는 상처를 남기기도 하지. 하지만 상처받지 않으려 마음의 문을 닫아걸기보다, 서툴더라도 진심을 건넨 순간이 결국 삶을 따뜻하게 밝힌다네.”`;
+      }
+
+      if (/현실|돈|일|직장|미래|진로|힘들|지쳐/.test(q)) {
+        return isReason
+          ? `“현실의 무게가 어깨를 누를수록, 남들의 속도가 아닌 나만의 기준을 세우는 일이 무엇보다 중요하네. 오늘 밤은 모든 짐을 한 번에 해결하려 애쓰기보다, 당신이 지킬 수 있는 가장 작은 원칙 하나만 붙잡아 보게.”`
+          : `“지친 마음을 다그치기만 해서는 먼 길을 걸을 수 없지. 《${title}》의 여정에서 당신이 타인의 아픔을 살폈듯, 오늘 밤은 가장 먼저 당신 자신의 지친 마음을 따뜻하게 다독여 주게.”`;
+      }
+
+      // 3. 일반 질문 시 대화 회차(turnIdx)에 따라 순환하는 입체적 답변
+      if (customVoice?.general) {
+        return `“${customVoice.general[turnIdx % customVoice.general.length]}”`;
+      }
+
+      const rotatingReplies = [
+        `“그 물음의 끝에는 결국 당신 자신이 서 있군. 《${title}》 속 인물들이 그러했듯, 정답을 밖에서 찾기보다 당신의 마음이 가장 크게 흔들리는 지점을 가만히 응시해 보게.”`,
+        `“흥미로운 시선이네. 세상은 늘 빠른 결론을 재촉하지만, 때로는 그 질문을 품고 오래 걸어보는 시간 자체가 가장 깊은 해답이 되어주기도 한다네.”`,
+        `“‘${tagline}’ — 오늘 우리가 함께 건넌 이 문장이 당신의 현실 속에서도 작은 등불이 되기를 바라네. 또 마음속에 걸리는 생각이 있다면 편히 꺼내어 보게.”`
+      ];
+      return `“${rotatingReplies[turnIdx % rotatingReplies.length]}”`;
+    }
+
     async function askMentor() {
       const input = document.getElementById("mentorInput");
       const chatBox = document.getElementById("mentorChatBox");
@@ -2553,12 +2624,27 @@
       `;
       chatBox.scrollTop = chatBox.scrollHeight;
 
-      await new Promise(resolve => setTimeout(resolve, 500));
+      const typingId = "mentorTyping_" + Date.now();
+      chatBox.innerHTML += `
+        <div id="${typingId}" class="text-xs text-stone-400 italic px-1">
+          ${mentor.name}가 당신의 질문을 깊이 음미하고 있습니다...
+        </div>
+      `;
+      chatBox.scrollTop = chatBox.scrollHeight;
 
-      const isReason = state.stats.reason >= state.stats.emotion;
-      const reply = isReason
-        ? `“‘${question.slice(0, 22)}${question.length > 22 ? "..." : ""}’라는 물음 속에는 이미 스스로 답을 찾으려는 단단한 이성이 깃들어 있군요. 《${book?.title || "고전"}》에서 보여주었듯, 타인의 소음보다 당신이 세운 원칙을 믿고 한 걸음씩 나아가 보세요.”`
-        : `“그렇게 솔직한 마음을 꺼내놓는 것만으로도 이미 큰 용기랍니다. 《${book?.title || "고전"}》 속 여정에서 당신이 끝내 지키려 했던 온기처럼, 오늘 밤은 스스로의 마음을 먼저 다독여 주세요.”`;
+      let reply = "";
+      const sysPrompt = `당신은 고전 《${book?.title || "세계 명작"}》의 등장인물 '${mentor.name}'입니다. 사용자의 질문 의도에 맞춰 작품의 철학이 담긴 따뜻하고 통찰력 있는 2~3문장의 답변을 한국어 존댓말로 건네세요. 반드시 JSON {"reply": "..."} 형식으로 반환하세요.`;
+      const aiRes = await callGeminiJSON(sysPrompt, `사용자 질문: ${question} (대화 회차: ${mentorTurnCount + 1})`);
+
+      const typingEl = document.getElementById(typingId);
+      if (typingEl) typingEl.remove();
+
+      if (aiRes && aiRes.reply) {
+        reply = aiRes.reply;
+      } else {
+        reply = generateSmartMentorReply(book, mentor.name, question, mentorTurnCount);
+      }
+      mentorTurnCount += 1;
 
       chatBox.innerHTML += `
         <div class="text-xs sm:text-sm text-stone-700 font-serif-kr leading-relaxed">
