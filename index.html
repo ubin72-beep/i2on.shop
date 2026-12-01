@@ -131,9 +131,7 @@
 
     <!-- VIEW 1: 홈 화면 -->
     <section id="homeView" class="space-y-10 animate-fade-up">
-      <!-- 히어로 헤더 -->
       <div class="text-center max-w-3xl mx-auto space-y-4">
-        <!-- 100선 챌린지 배너 -->
         <div onclick="openCollectionModal('CHALLENGE')" class="cursor-pointer max-w-2xl mx-auto bg-gradient-to-r from-[#3D2414] via-[#5C3419] to-[#3D2414] text-amber-50 px-5 py-3.5 rounded-2xl shadow-md border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-2.5 hover:brightness-105 transition">
           <div class="flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-base shrink-0">🎁</span>
@@ -148,7 +146,6 @@
           <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 shrink-0">내 기록 보기 &gt;</span>
         </div>
 
-        <!-- 오픈 베타 안내 공지 -->
         <div class="max-w-2xl mx-auto bg-amber-50/90 border border-amber-300/80 text-amber-950 px-4 py-2.5 rounded-xl text-xs leading-relaxed shadow-2xs">
           📢 <strong class="text-[#7A3818]">[오픈 베타 안내]</strong> 현재 <strong>정식 결제 오픈 전 베타 체험 기간</strong>으로 운영 중이며, 50선·100선 모바일 상품권 챌린지 정식 집계는 <strong>정식 유료 오픈일부터 적용</strong>됩니다.
         </div>
@@ -161,10 +158,9 @@
         </p>
         <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
           저작권이 만료된 <strong>순수 퍼블릭 도메인 명작 100선</strong>의 주인공이 되어 직접 선택을 내려보세요.<br class="hidden sm:inline" />
-          원작을 읽지 않았어도 <strong>[줄거리 요약]</strong>으로 핵심 맥락을 30초 만에 훑어본 뒤 바로 시작할 수 있습니다.
+          원작을 읽지 않았어도 <strong>[줄거리 요약]</strong>으로 핵심 맥락과 결말의 의미까지 꼼꼼히 읽어본 뒤 바로 시작할 수 있습니다.
         </p>
 
-        <!-- 빠른 액션 -->
         <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
           <button onclick="openMoodRecommender()" class="px-5 py-2.5 rounded-full bg-[#1E242B] hover:bg-stone-800 text-amber-50 text-xs sm:text-sm font-medium transition shadow-sm flex items-center gap-2">
             <span>✨ 지금 내 마음과 닮은 책 찾기</span>
@@ -229,7 +225,7 @@
             책 속 인물의 갈등은 곧 오늘 우리의 삶을 비추는 거울입니다
           </h3>
           <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-            AI 시대, 활자를 멀리하던 이들도 <strong>30초 줄거리 요약</strong>과 <strong>대화형 선택</strong>을 통해 고전의 본질을 경험하고, 자신의 내면 심리를 성찰하며 다시 종이책의 세계로 돌아오게 만듭니다.
+            AI 시대, 활자를 멀리하던 이들도 <strong>핵심 줄거리 요약</strong>과 <strong>대화형 선택</strong>을 통해 고전의 본질을 경험하고, 자신의 내면 심리를 성찰하며 다시 종이책의 세계로 돌아오게 만듭니다.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -245,7 +241,6 @@
 
     <!-- VIEW 2: 시뮬레이션 진행 화면 (제1막 ~ 제4막) -->
     <section id="storyView" class="hidden max-w-3xl mx-auto space-y-6 animate-fade-up">
-      <!-- 상단 바 -->
       <div class="flex items-center justify-between gap-3 bg-white/90 border border-[#E8E0D2] px-4 py-3 rounded-2xl shadow-2xs">
         <button onclick="goHome()" class="text-xs sm:text-sm font-medium text-stone-600 hover:text-stone-900 flex items-center gap-1">
           <span>← 서가로 돌아가기</span>
@@ -255,11 +250,10 @@
           <h2 id="storyBookTitle" class="font-serif-kr font-bold text-sm sm:text-base text-stone-900"></h2>
         </div>
         <button onclick="openSynopsisFromStory()" class="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-[#7A3818] border border-amber-200 text-xs font-bold transition">
-          📖 30초 줄거리
+          📖 줄거리 보기
         </button>
       </div>
 
-      <!-- 진행률 바 -->
       <div class="bg-white border border-[#E8E0D2] p-4 rounded-2xl space-y-2">
         <div class="flex items-center justify-between text-xs font-semibold">
           <span id="actStepLabel" class="text-[#7A3818]">제1막 · 운명의 갈림길</span>
@@ -270,10 +264,8 @@
         </div>
       </div>
 
-      <!-- 이야기 타임라인 피드 -->
       <div id="storyFeed" class="space-y-4"></div>
 
-      <!-- 선택지 입력 패널 (제1~3막) -->
       <div id="choicePanel" class="bg-white border border-[#E8E0D2] rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-[#9A4B23]">당신의 선택을 내려주세요</span>
@@ -296,7 +288,6 @@
           </button>
         </div>
 
-        <!-- 제3의 선택 (자유 서술) -->
         <div class="pt-3 border-t border-stone-100 space-y-2">
           <label for="customChoiceInput" class="block text-xs font-bold text-stone-700">
             ✍️ 제3의 선택 · 나만의 대사나 결단 직접 적기 <span class="text-[#9A4B23] font-normal">(10자 이상 입력 시 100선 완주 카운트 반영)</span>
@@ -310,12 +301,9 @@
         </div>
       </div>
 
-      <!-- 제4막 완료 리포트 & 1:1 심야 문답 패널 -->
       <div id="endingPanel" class="hidden space-y-6 animate-fade-up">
-        <!-- 챌린지 반영 안내 배너 -->
         <div id="challengeResultNotice" class="p-4 rounded-2xl border text-xs sm:text-sm flex items-center justify-between gap-3"></div>
 
-        <!-- 심리 분석 & 9:16 모바일 공유 카드 프리뷰 -->
         <div class="bg-[#1C1917] text-amber-50 rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-500/30 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-4">
             <div>
@@ -327,7 +315,6 @@
 
           <p id="endingArchetypeDesc" class="text-sm sm:text-base text-stone-200 leading-relaxed font-serif-kr"></p>
 
-          <!-- 이성 vs 감정 지표 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-stone-900/90 p-4 rounded-2xl border border-stone-800">
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs font-bold">
@@ -349,13 +336,11 @@
             </div>
           </div>
 
-          <!-- 내 선택 궤적 요약 -->
           <div class="bg-stone-900/60 p-4 rounded-2xl border border-stone-800 space-y-2">
             <div class="text-xs font-bold text-amber-300">📜 당신이 남긴 선택의 발자취</div>
             <ul id="endingChoiceLog" class="space-y-1.5 text-xs text-stone-300"></ul>
           </div>
 
-          <!-- 카드 저장 & 공유 버튼 -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
             <button onclick="downloadStoryCardImage()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs sm:text-sm font-bold transition shadow-sm">
               🖼️ 9:16 모바일 결과 카드 저장하기
@@ -366,7 +351,6 @@
           </div>
         </div>
 
-        <!-- 작중 현자와의 1:1 심야 문답 -->
         <div class="bg-white border border-[#E8E0D2] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
           <div class="flex items-center gap-3 border-b border-stone-100 pb-4">
             <div class="w-10 h-10 rounded-full bg-[#7A3818] text-amber-100 flex items-center justify-center font-serif-kr font-bold text-lg">🕯️</div>
@@ -428,9 +412,9 @@
 
   <!-- ================= 모달 영역 ================= -->
 
-  <!-- 1. 30초 핵심 줄거리 모달 -->
+  <!-- 1. 상세 핵심 줄거리 모달 -->
   <div id="synopsisModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-[#FBF8F1] border border-[#E8E0D2] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+    <div class="bg-[#FBF8F1] border border-[#E8E0D2] rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
           <span id="synCatBadge" class="text-[11px] font-bold text-[#9A4B23] uppercase tracking-wider"></span>
@@ -441,17 +425,17 @@
       </div>
 
       <div class="space-y-4 text-sm text-stone-700 leading-relaxed">
-        <div class="bg-white p-4 rounded-2xl border border-[#E8E0D2] space-y-1.5">
-          <div class="text-xs font-bold text-[#7A3818]">📖 30초 핵심 줄거리 요약</div>
-          <p id="synSummaryText"></p>
+        <div class="bg-white p-5 rounded-2xl border border-[#E8E0D2] space-y-2">
+          <div class="text-xs font-bold text-[#7A3818]">📖 원작 전체 줄거리 & 핵심 서사 (발단 · 전개 · 절정 · 결말)</div>
+          <div id="synSummaryText" class="space-y-2.5 text-stone-800 leading-7 whitespace-pre-line"></div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-[#E8E0D2] space-y-1.5">
-          <div class="text-xs font-bold text-[#7A3818]">👥 주요 인물과 갈등 구도</div>
-          <p id="synCharactersText"></p>
+          <div class="text-xs font-bold text-[#7A3818]">👥 주요 등장인물과 갈등 구도</div>
+          <p id="synCharactersText" class="leading-6"></p>
         </div>
         <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200/80 space-y-1.5">
-          <div class="text-xs font-bold text-amber-950">💡 나의 내면을 켜는 관전 포인트</div>
-          <p id="synPointText" class="text-amber-950/90"></p>
+          <div class="text-xs font-bold text-amber-950">💡 나의 내면을 켜는 사유 & 관전 포인트</div>
+          <p id="synPointText" class="text-amber-950/90 leading-6"></p>
         </div>
       </div>
 
@@ -623,7 +607,7 @@
     </div>
   </div>
 
-  <!-- 7. 관리자 대시보드 모달 (고객 상세 정보 + 관리자 전용 블로그 원문 20선 복사 + 챌린지 검수 + 즉시 방 오픈) -->
+  <!-- 7. 관리자 대시보드 모달 -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#FBF8F1] border border-[#E8E0D2] rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-[#E8E0D2] pb-4">
@@ -634,7 +618,6 @@
         <button onclick="closeModal('adminModal')" class="w-8 h-8 rounded-full bg-stone-200/70 hover:bg-stone-300 text-stone-700 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
-      <!-- 요약 지표 -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
         <div class="bg-white p-4 rounded-2xl border border-[#E8E0D2]">
           <div class="text-xs text-stone-500">전체 가입 회원</div>
@@ -654,7 +637,6 @@
         </div>
       </div>
 
-      <!-- 1. 회원(고객) 상세 현황 테이블 -->
       <div class="bg-white p-5 rounded-2xl border border-[#E8E0D2] space-y-3">
         <div class="flex items-center justify-between">
           <h4 class="font-bold text-sm text-stone-900">👥 가입 고객 상세 현황 (필명 · 이메일 · 이용권 · 챌린지 진행률 · 가입/접속일)</h4>
@@ -677,13 +659,11 @@
         </div>
       </div>
 
-      <!-- 2. 고객 완독 및 '제3의 선택' 사유 검수 로그 -->
       <div class="bg-white p-5 rounded-2xl border border-[#E8E0D2] space-y-3">
         <h4 class="font-bold text-sm text-stone-900">📜 고객 완독 & ‘제3의 선택(직접 서술)’ 검수 로그</h4>
         <div id="adminLogList" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
       </div>
 
-      <!-- 3. 관리자 전용 블로그/티스토리 홍보 원문 20선 전체 복사 센터 -->
       <div class="bg-white p-5 rounded-2xl border border-[#E8E0D2] space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <h4 class="font-bold text-sm text-stone-900">📋 [관리자 전용] 티스토리 · 블로그 홍보 원문 20선 전체 복사 센터</h4>
@@ -692,7 +672,6 @@
         <div id="adminBlogCopyList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto"></div>
       </div>
 
-      <!-- 4. 독자 추천·투표 방 관리자 즉시 개방 -->
       <div class="bg-white p-5 rounded-2xl border border-[#E8E0D2] space-y-3">
         <h4 class="font-bold text-sm text-stone-900">🏛️ 독자 추천 도서 관리 (관리자 권한 즉시 방 오픈)</h4>
         <div id="adminVoteManageList" class="space-y-2 text-xs"></div>
@@ -700,7 +679,7 @@
     </div>
   </div>
 
-  <!-- 8. 인문·심리 매거진(블로그) 모달 (일반 방문객용 — 복사 버튼 비노출) -->
+  <!-- 8. 인문·심리 매거진(블로그) 모달 -->
   <div id="blogModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#FBF8F1] border border-[#E8E0D2] rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between border-b border-[#E8E0D2] pb-4">
@@ -740,14 +719,15 @@
   <script>
     /* =====================================================================
        1. 순수 퍼블릭 도메인 (사후 70년 경과 · 저작권 분쟁 0%) 고전 100선 데이터베이스
+       (원작을 읽지 않은 독자도 전체 줄거리를 완벽히 이해할 수 있는 풍부한 서사 요약 포함)
        ===================================================================== */
     const CORE_BOOKS = [
       {
         id: 1, category: "자아", title: "어린 왕자", author: "앙투안 드 생텍쥐페리 (1900~1944)",
         tagline: "“사막이 아름다운 건 어딘가에 우물을 숨기고 있기 때문이야.”",
-        summary: "사막에 불시착한 비행사가 소행성 B612에서 온 어린 왕자를 만나 여섯 별의 어른들과 지구의 여우를 통해 ‘눈에 보이지 않는 본질’과 ‘길들임의 책임’을 깨닫는 이야기입니다.",
-        characters: "어린 왕자(순수한 질문자), 장미(자존심 강한 사랑), 여우(관계의 지혜를 전하는 스승), 비행사(어른의 세계와 동심의 경계).",
-        point: "효율과 숫자만 따지는 어른의 시선에서 벗어나, 내가 진짜 책임지고 길들여야 할 소중한 존재는 무엇인지 마주하게 합니다.",
+        summary: "사하라 사막 한가운데 비행기 고장으로 불시착한 조종사 '나'는 어느 날 아침, 금발 머리의 작은 소년 '어린 왕자'를 만납니다. 소행성 B612에서 온 어린 왕자는 자신의 작은 별에 피어난 자존심 강하고 투정 많은 장미 한 송이를 정성껏 돌보았지만, 장미의 서툰 사랑 표현을 오해한 채 넓은 세상을 배우기 위해 별을 떠납니다.\n\n여행길에서 어린 왕자는 명령만 내리는 왕, 박수만 갈채 받는 허영심 많은 남자, 부끄러움을 잊으려 술을 마시는 술꾼, 밤하늘의 별을 세어 소유했다고 믿는 사업가, 1분마다 가로등을 껐다 켜는 점등인, 책상 위에서만 세상을 기록하는 지리학자를 차례로 만나며 '숫자와 권력, 체면만 따지는 어른들의 기이한 세계'를 목격합니다.\n\n마침내 일곱 번째 별인 지구에 도착한 어린 왕자는 수천 송이의 장미가 핀 정원을 보고 자신의 장미가 세상에 단 하나뿐인 꽃이 아니었다는 사실에 절망하지만, 사막에서 만난 여우로부터 '길들임'의 비밀을 배웁니다. 네가 나를 길들이면 우리는 서로에게 세상에 단 하나뿐인 존재가 되며, 네 장미가 소중한 이유는 네가 그 꽃에 쏟은 시간과 책임 때문이라는 깨달음을 얻은 어린 왕자는, 다시 자신의 장미 곁으로 돌아가기 위해 뱀의 도움을 받아 별빛 속으로 돌아갑니다.",
+        characters: "어린 왕자(본질을 묻는 순수한 여행자), 장미(자존심 뒤에 여린 진심을 숨긴 사랑), 사막의 여우(관계와 길들임의 지혜를 일깨우는 스승), 조종사(어른의 세계와 동심 사이에서 잃어버린 자아를 되찾는 화자).",
+        point: "효율과 겉모습, 숫자만 따지는 어른들의 시선에서 벗어나, 내가 진짜 시간을 쏟고 책임져야 할 소중한 존재는 무엇인지 내면의 온도를 점검하게 합니다.",
         mentorName: "사막의 여우",
         acts: [
           {
@@ -773,9 +753,9 @@
       {
         id: 2, category: "자아", title: "데미안", author: "헤르만 헤세 (1877~1962)",
         tagline: "“새는 알에서 나오려고 투쟁한다. 알은 세계다.”",
-        summary: "선하고 평온한 부모님의 세계에서 자라던 소년 싱클레어가 거친 현실의 그림자를 마주한 뒤, 신비로운 친구 데미안의 인도를 받아 스스로의 내면을 깨고 독립된 자아로 성장하는 과정입니다.",
-        characters: "에밀 싱클레어(내면의 갈등을 겪는 구도자), 막스 데미안(고정관념을 깨우는 안내자), 프란츠 크로머(현실의 공포와 억압).",
-        point: "타인이 정해준 도덕과 기준이라는 ‘알’을 깨고 나와, 나만의 목소리에 따라 살아갈 용기가 있는지 묻습니다.",
+        summary: "열 살 소년 에밀 싱클레어는 따뜻하고 도덕적이며 질서 정연한 부모님의 '밝은 세계' 속에서 자랍니다. 하지만 어느 날 동네 불량배 프란츠 크로머 앞에서 허세로 부린 거짓말이 빌미가 되어, 매일 돈을 빼앗기고 협박당하는 어둡고 공포스러운 '악의 세계'로 추락합니다.\n\n절망에 빠진 싱클레어 앞에 전학생 막스 데미안이 나타납니다. 데미안은 성경 속 '카인의 표식'을 비겁자의 낙인이 아니라 '스스로 생각할 줄 아는 강한 인간의 징표'로 새롭게 해석해 주며, 싱클레어를 크로머의 손아귀에서 구해냅니다. 이후 김나지움 시절 방황하던 싱클레어는 오르간 연주자 피스토리우스와 데미안의 어머니 에바 부인을 만나며, 남들이 정해준 도덕과 관습이라는 안전한 '알'을 깨뜨리고 빛과 어둠을 동시에 품은 자기 내면의 신 '아브락사스'를 찾아갑니다.\n\n제1차 세계대전이 발발해 전장에 나간 싱클레어는 포탄 속에서 부상을 입고 야전병원에 실려 갑니다. 그곳에서 다시 만난 데미안은 싱클레어에게 '네가 나를 부를 때 이제는 네 자신의 내면 깊은 곳에서 내 목소리를 듣게 될 것'이라는 마지막 입맞춤을 남기며, 싱클레어가 온전히 독립된 한 인간으로 거듭나게 합니다.",
+        characters: "에밀 싱클레어(타인의 기준에서 벗어나 진짜 자아를 찾는 구도자), 막스 데미안(고정관념을 깨뜨리는 내면의 안내자), 프란츠 크로머(현실의 공포와 억압), 에바 부인(인간 본연의 성숙함과 모성적 이상).",
+        point: "세상이 정해준 정답과 안전한 틀 속에 머무르며 나를 속이고 있지는 않은지, 나만의 목소리를 따르기 위해 알을 깨뜨릴 용기가 있는지 묻습니다.",
         mentorName: "막스 데미안",
         acts: [
           {
@@ -801,9 +781,9 @@
       {
         id: 3, category: "양심", title: "레 미제라블", author: "빅토르 위고 (1802~1885)",
         tagline: "“법은 인간을 벌주지만, 용서는 인간의 영혼을 구원한다.”",
-        summary: "빵 한 조각을 훔친 죄로 19년간 옥살이를 한 장 발장이 미리엘 주교의 조건 없는 용서를 경험한 뒤, 평생에 걸쳐 타인을 구원하고 양심을 지켜내는 장대한 인간 드라마입니다.",
-        characters: "장 발장(회심한 구도자), 미리엘 주교(조건 없는 자비), 자베르 경감(냉혹한 법 집행자), 코제트(구원의 빛).",
-        point: "나의 모든 사회적 명예와 자유가 무너질 위기 앞에서도, 무고한 타인을 살리기 위해 진실을 고백할 수 있는지 묻습니다.",
+        summary: "굶주린 조카들을 위해 빵 한 조각을 훔친 죄로 무려 19년간 감옥에서 복역한 장 발장은 세상에 대한 분노와 증오만 품은 채 출소합니다. 전과자라는 낙인 때문에 모든 여관과 집에서 쫓겨나던 그를 유일하게 따뜻이 재워준 미리엘 주교는, 장 발장이 은식기를 훔쳐 달아나다 헌병에게 붙잡혀 오자 '내가 선물로 준 것'이라며 은촛대까지 내어주어 그의 영혼을 구원합니다.\n\n새사람이 된 장 발장은 '마들렌'이라는 이름으로 성실히 일해 성공한 사업가이자 존경받는 시장이 되지만, 자신과 닮은 무고한 노인 샹마티외가 장 발장으로 오인받아 종신형을 선고받으려 하자 모든 명예와 자유를 포기하고 법정에서 자신의 정체를 고백합니다. 이후 탈옥한 그는 비참하게 세상을 떠난 여인 팡틴의 어린 딸 코제트를 구해 친딸처럼 키웁니다.\n\n프랑스 혁명의 불길이 타오르는 파리의 바리케이드에서 장 발장은 평생 자신을 추적하던 냉혹한 경찰 자베르의 목숨을 조건 없이 살려주며, 자베르가 평생 믿어온 '법의 잣대' 너머에 있는 위대한 인간애를 깨닫게 합니다. 장 발장은 코제트와 청년 마리우스의 사랑을 지켜준 뒤, 미리엘 주교의 은촛대 불빛 아래 평온히 눈을 감습니다.",
+        characters: "장 발장(조건 없는 용서를 경험한 뒤 평생 타인을 구원하는 구도자), 미리엘 주교(법 너머의 자비를 보여준 영혼의 스승), 자베르 경감(융통성 없는 법과 질서의 화신), 코제트(장 발장 삶의 유일한 빛과 희망).",
+        point: "나의 모든 사회적 명예와 안정이 무너질 위기 앞에서도, 무고한 한 사람을 살리기 위해 양심의 진실을 선택할 수 있는지 묻습니다.",
         mentorName: "미리엘 주교",
         acts: [
           {
@@ -829,9 +809,9 @@
       {
         id: 4, category: "양심", title: "죄와 벌", author: "표도르 도스토옙스키 (1821~1881)",
         tagline: "“인간이 스스로 신이 되려 할 때, 영혼은 가장 깊은 지옥에 갇힌다.”",
-        summary: "가난한 대학생 라스콜니코프가 ‘비범한 인간은 사회를 위해 악덕 전당포 노파를 제거할 권리가 있다’는 오만한 이론에 빠져 죄를 저지른 뒤, 지독한 고독과 소냐의 사랑을 통해 자수에 이르는 심리극입니다.",
-        characters: "라스콜니코프(오만한 지성인), 소냐(고통 속에서도 신앙과 사랑을 지키는 영혼), 포르피리 수사관(심리를 꿰뚫는 예심판사).",
-        point: "아무리 그럴듯한 논리와 대의명분으로 포장해도, 인간의 양심은 결코 속일 수 없음을 보여줍니다.",
+        summary: "가난 때문에 학업을 중단하고 상트페테르부르크의 좁은 다락방에 갇혀 지내던 법학도 라스콜니코프는 '인류는 법을 지키는 평범한 다수와, 새로운 시대를 열기 위해 기존 도덕을 뛰어넘을 권리가 있는 비범한 소수(나폴레옹)로 나뉜다'는 위험한 사상에 빠집니다.\n\n그는 탐욕스러운 전당포 노파 알료나를 제거하고 그 재산으로 가난한 이들을 돕는 것이 정당하다는 논리 아래 범행을 저지르지만, 예기치 않게 현장에 들어온 선량한 여동생 리자베타까지 살해하게 됩니다. 사건 직후 라스콜니코프는 경찰의 추격보다 훨씬 무서운 지독한 고독과 열병, 양심의 가책에 시달리며 영혼이 붕괴되어 갑니다. 예리한 예심판사 포르피리는 물증 대신 심리적 압박으로 서서히 그를 옥죄어 옵니다.\n\n절망의 끝에서 라스콜니코프는 가족을 먹여 살리기 위해 거리로 내몰린 가난한 소녀 소냐를 만납니다. 소냐는 그의 끔찍한 죄를 듣고도 그를 정죄하지 않고 함께 울어주며, '광장 네거리로 나가 대지에 입맞추고 모든 사람 앞에서 죄를 고백하라'고 호소합니다. 결국 자수하여 시베리아 유형지로 떠난 그는 소냐의 헌신적인 사랑 속에서 오만함을 내려놓고 진정한 영혼의 부활을 맞이합니다.",
+        characters: "라스콜니코프(오만한 지성과 양심 사이에서 분열하는 청년), 소냐 마르멜라도바(지독한 고통 속에서도 사랑과 구원을 믿는 영혼), 포르피리 수사관(범죄자의 내면을 꿰뚫는 날카로운 심리학자).",
+        point: "아무리 그럴듯한 논리와 대의명분으로 포장하더라도 타인의 생명을 수단으로 삼는 순간 인간의 양심은 결코 스스로를 용서할 수 없음을 보여줍니다.",
         mentorName: "소냐 마르멜라도바",
         acts: [
           {
@@ -857,9 +837,9 @@
       {
         id: 5, category: "욕망", title: "지킬 박사와 하이드", author: "로버트 루이스 스티븐슨 (1850~1894)",
         tagline: "“인간은 하나가 아니라, 둘이다.”",
-        summary: "존경받는 의사 헨리 지킬이 인간 내면의 선과 악을 분리하는 약물을 개발한 뒤, 억눌린 욕망의 화신 ‘하이드’에게 점차 주도권을 빼앗기는 심리 스릴러의 고전입니다.",
-        characters: "헨리 지킬(도덕적 명망가), 에드워드 하이드(억압된 본능과 잔혹함), 어터슨 변호사(진실을 추적하는 벗).",
-        point: "우리 안의 어두운 그림자를 억누르기만 할 때 어떤 괴물이 자라나는지, 통합된 자아의 의미를 성찰합니다.",
+        summary: "런던 사교계에서 덕망 높고 박식한 의사로 존경받는 헨리 지킬 박사는 남몰래 깊은 이중성에 시달리고 있었습니다. 사회적 체면과 도덕적 기대에 맞추기 위해 평생 억눌러 온 자신의 어두운 욕망과 본능을 '선한 자아'로부터 완전히 분리할 수 있다면, 인간이 위선에서 해방될 것이라 믿었기 때문입니다.\n\n지킬은 특수한 화학 시약을 개발해 직접 복용하는 실험을 감행합니다. 약물을 마신 지킬은 흉측하고 왜소하지만 누구의 시선도 의식하지 않는 잔혹한 쾌락주의자 '에드워드 하이드'로 변신합니다. 처음에는 낮에는 존경받는 지킬로, 밤에는 자유로운 하이드로 이중생활을 즐겼으나, 하이드가 무고한 행인을 살해하는 끔찍한 범죄를 저지르면서 통제가 무너집니다.\n\n설상가상으로 약물을 마시지 않고 잠에서 깨어나도 저절로 하이드로 변하는 현상이 일어나고, 해독제의 핵심 원료마저 바닥나 버립니다. 절친한 친구 어터슨 변호사가 실험실 문을 부수고 들어갔을 때 발견된 것은 차갑게 식은 하이드의 시신과, 인간 내면의 선과 악은 결코 분리될 수 없음을 고백한 지킬 박사의 마지막 유서였습니다.",
+        characters: "헨리 지킬(도덕적 명망 뒤에 억압된 욕망을 숨긴 과학자), 에드워드 하이드(억눌린 본능이 폭주하여 탄생한 파괴적 그림자), 어터슨 변호사(우정과 이성으로 진실을 추적하는 관찰자).",
+        point: "착한 사람으로만 보이려 내 안의 화와 욕망을 억압하기만 할 때 어떤 괴물이 자라나는지, 빛과 그림자를 통합하는 진정한 성숙을 성찰합니다.",
         mentorName: "어터슨 변호사",
         acts: [
           {
@@ -885,9 +865,9 @@
       {
         id: 6, category: "욕망", title: "위대한 개츠비", author: "F. 스콧 피츠제럴드 (1896~1940)",
         tagline: "“그래서 우리는 물결을 거스르는 배처럼, 쉴 새 없이 과거로 떠밀려 가면서도 앞으로 나아간다.”",
-        summary: "가난한 청년 제이 개츠비가 첫사랑 데이지의 마음을 되찾기 위해 막대한 부를 쌓고 매일 밤 화려한 파티를 열지만, 결국 과거의 환상과 허영의 비극을 마주하는 이야기입니다.",
-        characters: "제이 개츠비(순수한 환상에 매달리는 낭만주의자), 데이지 뷰캐넌(화려함 뒤에 숨은 현실주의자), 닉 캐러웨이(냉철한 관찰자).",
-        point: "지나간 과거의 환상을 붙잡기 위해 현재의 삶을 모두 소진하고 있지는 않은지 되묻습니다.",
+        summary: "1920년대 재즈 시대의 화려한 뉴욕 롱아일랜드 웨스트에그에는 매주 주말마다 수백 명의 명사들이 몰려드는 호화 파티가 열립니다. 정작 그 대저택의 주인 제이 개츠비는 술 한 잔 마시지 않은 채 밤마다 부두 끝에 서서 강 건너편 이스트에그의 저택에서 반짝이는 '초록빛 불빛'만을 바라봅니다.\n\n이웃 청년 닉 캐러웨이를 통해 밝혀진 개츠비의 비밀은, 그가 5년 전 가난한 장교 시절 사랑했던 여인 데이지 뷰캐넌을 되찾기 위해 수단과 방법을 가리지 않고 막대한 부를 쌓았으며, 혹시라도 데이지가 우연히 파티에 들러줄까 싶어 매일 밤 불을 밝혔다는 사실입니다. 닉의 주선으로 재회한 두 사람은 옛사랑을 되살리려 하지만, 데이지는 이미 부유하고 오만한 남편 톰의 아내이자 현실의 안락함을 포기하지 못하는 인물이었습니다.\n\n결국 데이지가 운전하던 개츠비의 차가 톰의 정부를 치어 숨지게 하는 비극이 벌어지고, 개츠비는 데이지를 지키기 위해 모든 죄를 뒤집어씁니다. 하지만 데이지는 남편과 함께 짐을 싸서 떠나버리고, 홀로 수영장에 떠 있던 개츠비는 오해로 분노한 피해자 남편의 총탄에 허무하게 생을 마감합니다.",
+        characters: "제이 개츠비(지나간 순수한 환상에 모든 생을 건 비극적 낭만주의자), 데이지 뷰캐넌(아름다운 목소리 뒤에 현실적 이기심을 숨긴 상류층 여인), 닉 캐러웨이(환멸의 시대를 기록하는 양심적 관찰자).",
+        point: "지나간 과거의 환상이나 타인의 인정이라는 초록빛 불빛을 쫓느라 지금 내 앞의 진짜 삶을 소진하고 있지는 않은지 되묻습니다.",
         mentorName: "닉 캐러웨이",
         acts: [
           {
@@ -913,9 +893,9 @@
       {
         id: 7, category: "관계", title: "오만과 편견", author: "제인 오스틴 (1775~1817)",
         tagline: "“허영은 우리의 자존심을 건드리고, 오만은 남의 자존심을 건드린다.”",
-        summary: "총명하고 당당한 엘리자베스 베넷과 무뚝뚝하지만 속 깊은 귀족 다아시가 서로에 대한 첫인상의 ‘오만’과 ‘편견’을 걷어내고 진정한 사랑과 존중에 이르는 이야기입니다.",
-        characters: "엘리자베스 베넷(주체적인 지성인), 피츠윌리엄 다아시(책임감 강한 귀족), 위컴(달콤한 거짓말쟁이).",
-        point: "내가 타인을 판단할 때 씌워둔 색안경은 무엇인지, 그리고 나의 잘못을 인정할 용기가 있는지 묻습니다.",
+        summary: "19세기 영국 시골 마을 롱본에 사는 베넷 가의 둘째 딸 엘리자베스는 총명하고 유머 감각이 뛰어나며 자신의 주관이 뚜렷한 여성입니다. 어느 날 이웃 저택에 부유한 청년 빙리가 이사 오고, 그의 절친한 친구이자 거대한 영지를 소유한 귀족 피츠윌리엄 다아시가 함께 무도회에 나타납니다. 하지만 다아시는 무도회에서 엘리자베스를 향해 '나를 유혹할 만큼 예쁘지는 않다'는 오만한 말을 남기고, 엘리자베스는 그를 냉혹하고 거만한 인물로 규정합니다.\n\n여기에 다아시에게 억울하게 유산을 빼앗겼다고 거짓말을 늘어놓는 매력적인 장교 위컴의 이간질까지 더해지면서, 엘리자베스의 편견은 더욱 깊어집니다. 훗날 다아시는 자신의 신분과 가문의 반대를 무릅쓰고 엘리자베스에게 열정적으로 청혼하지만, 그녀의 가족들을 깎아내리는 무례한 화법 때문에 단칼에 거절당합니다.\n\n청혼 거절 다음 날, 다아시가 건넨 장문의 해명 편지를 읽은 엘리자베스는 위컴의 위선과 자신의 섣부른 편견을 뼈저리게 깨닫습니다. 이후 다아시가 막내 여동생 리디아의 야반도주 사건까지 남몰래 수습해 가문의 명예를 지켜주었다는 사실을 알게 되면서, 두 사람은 각자의 오만과 편견을 내려놓고 대등하고 깊은 사랑의 결실을 맺습니다.",
+        characters: "엘리자베스 베넷(총명하지만 첫인상의 편견에 빠졌던 주체적 여성), 피츠윌리엄 다아시(무뚝뚝한 오만 뒤에 깊은 책임감과 진심을 품은 귀족), 위컴(달콤한 말로 편견을 부추기는 기회주의자).",
+        point: "내가 타인을 판단할 때 씌워둔 색안경은 무엇인지, 그리고 나의 잘못과 오해를 정직하게 인정할 용기가 있는지 묻습니다.",
         mentorName: "엘리자베스 베넷",
         acts: [
           {
@@ -941,9 +921,9 @@
       {
         id: 8, category: "관계", title: "크리스마스 캐럴", author: "찰스 디킨스 (1812~1870)",
         tagline: "“나는 과거와 현재와 미래의 유령들과 함께 살겠습니다.”",
-        summary: "돈과 계산 외에는 아무것도 믿지 않던 구두쇠 스크루지가 크리스마스이브 밤, 과거·현재·미래의 유령과 함께 자신의 삶을 되돌아보며 따뜻한 인간애를 되찾는 이야기입니다.",
-        characters: "에비니저 스크루지(고립된 수전노), 밥 크래칫(가난하지만 다정한 서기), 세 유령(성찰의 거울).",
-        point: "바쁘고 차가운 일상 속에서 내가 놓치고 있는 따뜻한 온기와 나눔의 기쁨을 일깨웁니다.",
+        summary: "런던의 악명 높은 구두쇠 에비니저 스크루지는 오직 장부의 숫자와 돈만을 믿으며, 크리스마스조차 일하지 않고 돈을 축내는 허튼 날이라고 저주합니다. 가난한 서기 밥 크래칫에게는 난방용 석탄 한 덩이조차 아끼고, 불우이웃 성금을 모으러 온 신사들과 조카 프레드의 저녁 초대마저 냉혹하게 거절합니다.\n\n그날 밤, 7년 전 세상을 떠난 동업자 말리의 유령이 무거운 쇠사슬을 끌고 나타나 '오늘 밤 세 명의 유령이 찾아올 것'이라 경고합니다. 첫 번째 '과거의 유령'은 외로웠던 어린 시절과, 돈에 집착하다 진실한 약혼녀 벨을 잃었던 젊은 날의 선택을 보여줍니다. 두 번째 '현재의 유령'은 가난과 아픈 막내아들 팀의 병마 속에서도 서로를 축복하며 감사하는 크래칫 가족의 따뜻한 저녁 식탁을 비춰줍니다.\n\n마지막 '미래의 유령'이 가리킨 곳에는 아무도 찾아오지 않는 외로운 묘비와, 스크루지의 죽음을 기뻐하며 물건을 훔쳐 파는 사람들의 차가운 민낯이 펼쳐집니다. 공포와 회한 속에서 잠에서 깨어난 크리스마스 아침, 아직 오늘이 남아 있음을 확인한 스크루지는 창문을 열고 거리로 뛰쳐나가 완전히 새로운 온기의 삶을 시작합니다.",
+        characters: "에비니저 스크루지(고립과 탐욕의 껍질을 깨고 다시 태어나는 구두쇠), 밥 크래칫(가난 속에서도 가족애와 선의를 잃지 않는 서기), 세 크리스마스 유령(과거·현재·미래를 비추는 양심의 거울).",
+        point: "바쁘고 각박한 일상 속에서 내가 닫아건 마음의 빗장은 무엇인지, 지금 곁에 있는 사람에게 건넬 따뜻한 온기를 일깨웁니다.",
         mentorName: "현재의 크리스마스 유령",
         acts: [
           {
@@ -969,104 +949,193 @@
     ];
 
     /* =====================================================================
-       2. 추가 순수 퍼블릭 도메인 명작 92선 (사후 70년 경과 · 저작권 리스크 0%)
+       2. 추가 순수 퍼블릭 도메인 명작 92선 (상세 줄거리 포함)
        ===================================================================== */
     const EXTRA_PD_LIST = [
-      { id: 9, category: "자아", title: "변신", author: "프란츠 카프카 (1883~1924)", mentor: "그레고르 잠자" },
-      { id: 10, category: "자아", title: "싯다르타", author: "헤르만 헤세 (1877~1962)", mentor: "뱃사공 바수데바" },
-      { id: 11, category: "자아", title: "수레바퀴 아래서", author: "헤르만 헤세 (1877~1962)", mentor: "헤르만 하일러" },
-      { id: 12, category: "자아", title: "나르치스와 골드문트", author: "헤르만 헤세 (1877~1962)", mentor: "나르치스" },
-      { id: 13, category: "자아", title: "인간 실격", author: "다자이 오사무 (1909~1948)", mentor: "호리키" },
-      { id: 14, category: "자아", title: "나는 고양이로소이다", author: "나쓰메 소세키 (1867~1916)", mentor: "이름 없는 고양이" },
-      { id: 15, category: "자아", title: "마음", author: "나쓰메 소세키 (1867~1916)", mentor: "선생님" },
-      { id: 16, category: "자아", title: "차라투스트라는 이렇게 말했다", author: "프리드리히 니체 (1844~1900)", mentor: "차라투스트라" },
-      { id: 17, category: "자아", title: "월든", author: "헨리 데이비드 소로 (1817~1862)", mentor: "헨리 소로" },
-      { id: 18, category: "자아", title: "모비 딕", author: "허먼 멜빌 (1819~1891)", mentor: "이슈메일" },
-      { id: 19, category: "자아", title: "로빈슨 크루소", author: "대니얼 디포 (1660~1731)", mentor: "로빈슨 크루소" },
-      { id: 20, category: "자아", title: "걸리버 여행기", author: "조너선 스위프트 (1667~1745)", mentor: "레뮤엘 걸리버" },
-      { id: 21, category: "자아", title: "돈 키호테", author: "미겔 데 세르반테스 (1547~1616)", mentor: "산초 판사" },
-      { id: 22, category: "자아", title: "파우스트", author: "요한 볼프강 폰 괴테 (1749~1832)", mentor: "파우스트 박사" },
-      { id: 23, category: "자아", title: "젊은 베르테르의 슬픔", author: "요한 볼프강 폰 괴테 (1749~1832)", mentor: "빌헬름" },
-      { id: 24, category: "자아", title: "신곡", author: "단테 알리기에리 (1265~1321)", mentor: "베르길리우스" },
-      { id: 25, category: "자아", title: "오디세이아", author: "호메로스 (고대 그리스)", mentor: "오디세우스" },
-      { id: 26, category: "자아", title: "장자", author: "장주 (기원전 369~286)", mentor: "장자" },
-      { id: 27, category: "자아", title: "도덕경", author: "노자 (춘추시대)", mentor: "노자" },
-      { id: 28, category: "자아", title: "팡세", author: "블레즈 파스칼 (1623~1662)", mentor: "블레즈 파스칼" },
-      { id: 29, category: "자아", title: "방법서설", author: "르네 데카르트 (1596~1650)", mentor: "르네 데카르트" },
-      { id: 30, category: "자아", title: "날개", author: "이상 (1910~1937)", mentor: "경성역의 나" },
-      { id: 31, category: "자아", title: "무정", author: "이광수 (1892~1950)", mentor: "이형식" },
-
-      { id: 32, category: "양심", title: "몬테크리스토 백작", author: "알렉상드르 뒤마 (1802~1870)", mentor: "파리아 신부" },
-      { id: 33, category: "양심", title: "카라마조프 가의 형제들", author: "표도르 도스토옙스키 (1821~1881)", mentor: "알료샤" },
-      { id: 34, category: "양심", title: "백치", author: "표도르 도스토옙스키 (1821~1881)", mentor: "미슈킨 공작" },
-      { id: 35, category: "양심", title: "부활", author: "레프 톨스토이 (1828~1910)", mentor: "네흘류도프" },
-      { id: 36, category: "양심", title: "사람은 무엇으로 사는가", author: "레프 톨스토이 (1828~1910)", mentor: "천사 미하일" },
-      { id: 37, category: "양심", title: "바보 이반", author: "레프 톨스토이 (1828~1910)", mentor: "이반" },
-      { id: 38, category: "양심", title: "두 도시 이야기", author: "찰스 디킨스 (1812~1870)", mentor: "시드니 칼튼" },
-      { id: 39, category: "양심", title: "올리버 트위스트", author: "찰스 디킨스 (1812~1870)", mentor: "브라운로 씨" },
-      { id: 40, category: "양심", title: "톰 아저씨의 오두막", author: "해리엇 비처 스토 (1811~1896)", mentor: "톰 아저씨" },
-      { id: 41, category: "양심", title: "허클베리 핀의 모험", author: "마크 트웨인 (1835~1910)", mentor: "허클베리 핀" },
-      { id: 42, category: "양심", title: "왕자와 거지", author: "마크 트웨인 (1835~1910)", mentor: "마일스 헨든" },
-      { id: 43, category: "양심", title: "소크라테스의 변명", author: "플라톤 (기원전 427~347)", mentor: "소크라테스" },
-      { id: 44, category: "양심", title: "국가론", author: "플라톤 (기원전 427~347)", mentor: "플라톤" },
-      { id: 45, category: "양심", title: "안티고네", author: "소포클레스 (기원전 497~406)", mentor: "안티고네" },
-      { id: 46, category: "양심", title: "베니스의 상인", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "포셔" },
-      { id: 47, category: "양심", title: "줄리어스 시저", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "브루투스" },
-      { id: 48, category: "양심", title: "시민의 불복종", author: "헨리 데이비드 소로 (1817~1862)", mentor: "헨리 소로" },
-      { id: 49, category: "양심", title: "아Q정전", author: "루쉰 (1881~1936)", mentor: "루쉰" },
-      { id: 50, category: "양심", title: "광인일기", author: "루쉰 (1881~1936)", mentor: "서술자" },
-      { id: 51, category: "양심", title: "춘향전", author: "작자 미상 (조선시대 고전)", mentor: "성춘향" },
-      { id: 52, category: "양심", title: "홍길동전", author: "허균 (1569~1618)", mentor: "홍길동" },
-      { id: 53, category: "양심", title: "목민심서", author: "정약용 (1762~1836)", mentor: "다산 정약용" },
-      { id: 54, category: "양심", title: "만세전", author: "염상섭 (1897~1963)", mentor: "이인화" },
-
-      { id: 55, category: "욕망", title: "도리언 그레이의 초상", author: "오스카 와일드 (1854~1900)", mentor: "바질 홀워드" },
-      { id: 56, category: "욕망", title: "맥베스", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "뱅쿼" },
-      { id: 57, category: "욕망", title: "햄릿", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "호레이쇼" },
-      { id: 58, category: "욕망", title: "오셀로", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "데스데모나" },
-      { id: 59, category: "욕망", title: "리어왕", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "코델리아" },
-      { id: 60, category: "욕망", title: "적과 흑", author: "스탕달 (1783~1842)", mentor: "쥘리앵 소렐" },
-      { id: 61, category: "욕망", title: "보바리 부인", author: "귀스타브 플로베르 (1821~1880)", mentor: "샤를 보바리" },
-      { id: 62, category: "욕망", title: "고리오 영감", author: "오노레 드 발자크 (1799~1850)", mentor: "고리오 영감" },
-      { id: 63, category: "욕망", title: "여자의 일생", author: "기 드 모파상 (1850~1893)", mentor: "잔느" },
-      { id: 64, category: "욕망", title: "벨 아미", author: "기 드 모파상 (1850~1893)", mentor: "조르주 뒤루아" },
-      { id: 65, category: "욕망", title: "폭풍의 언덕", author: "에밀리 브론테 (1818~1848)", mentor: "넬리 딘" },
-      { id: 66, category: "욕망", title: "프랑켄슈타인", author: "메리 셸리 (1797~1851)", mentor: "빅터 프랑켄슈타인" },
-      { id: 67, category: "욕망", title: "드라큘라", author: "브램 스토커 (1847~1912)", mentor: "반 헬싱 교수" },
-      { id: 68, category: "욕망", title: "오페라의 유령", author: "가스통 르루 (1868~1927)", mentor: "에릭" },
-      { id: 69, category: "욕망", title: "노트르담 드 파리", author: "빅토르 위고 (1802~1885)", mentor: "콰지모도" },
-      { id: 70, category: "욕망", title: "주홍글씨", author: "너새니얼 호손 (1804~1864)", mentor: "헤스터 프린" },
-      { id: 71, category: "욕망", title: "검은 고양이", author: "에드거 앨런 포 (1809~1849)", mentor: "심리 관찰자" },
-      { id: 72, category: "욕망", title: "라쇼몽", author: "아쿠타가와 류노스케 (1892~1927)", mentor: "노파" },
-      { id: 73, category: "욕망", title: "군주론", author: "니콜로 마키아벨리 (1469~1527)", mentor: "마키아벨리" },
-      { id: 74, category: "욕망", title: "구운몽", author: "김만중 (1637~1692)", mentor: "육관대사" },
-      { id: 75, category: "욕망", title: "금오신화", author: "김시습 (1435~1493)", mentor: "매월당 김시습" },
-      { id: 76, category: "욕망", title: "감자", author: "김동인 (1900~1951)", mentor: "복녀" },
-      { id: 77, category: "욕망", title: "운수 좋은 날", author: "현진건 (1900~1943)", mentor: "김 첨지" },
-
-      { id: 78, category: "관계", title: "안나 카레니나", author: "레프 톨스토이 (1828~1910)", mentor: "레빈" },
-      { id: 79, category: "관계", title: "전쟁과 평화", author: "레프 톨스토이 (1828~1910)", mentor: "피에르 베주호프" },
-      { id: 80, category: "관계", title: "이반 일리치의 죽음", author: "레프 톨스토이 (1828~1910)", mentor: "게라심" },
-      { id: 81, category: "관계", title: "제인 에어", author: "샬럿 브론테 (1816~1855)", mentor: "제인 에어" },
-      { id: 82, category: "관계", title: "이성과 감성", author: "제인 오스틴 (1775~1817)", mentor: "엘리너 대시우드" },
-      { id: 83, category: "관계", title: "엠마", author: "제인 오스틴 (1775~1817)", mentor: "나이틀리 씨" },
-      { id: 84, category: "관계", title: "작은 아씨들", author: "루이자 메이 올컷 (1832~1888)", mentor: "조 마치" },
-      { id: 85, category: "관계", title: "빨강 머리 앤", author: "루시 모드 몽고메리 (1874~1942)", mentor: "매슈 아저씨" },
-      { id: 86, category: "관계", title: "키다리 아저씨", author: "진 웹스터 (1876~1916)", mentor: "주디 애벗" },
-      { id: 87, category: "관계", title: "비밀의 화원", author: "프랜시스 호지슨 버넷 (1849~1924)", mentor: "디콘" },
-      { id: 88, category: "관계", title: "소공자", author: "프랜시스 호지슨 버넷 (1849~1924)", mentor: "세드릭" },
-      { id: 89, category: "관계", title: "플랜더스의 개", author: "위다 (1839~1908)", mentor: "네로" },
-      { id: 90, category: "관계", title: "마지막 잎새", author: "오 헨리 (1862~1910)", mentor: "베어먼 화가" },
-      { id: 91, category: "관계", title: "크리스마스 선물", author: "오 헨리 (1862~1910)", mentor: "델라와 짐" },
-      { id: 92, category: "관계", title: "로미오와 줄리엣", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "로렌스 수사" },
-      { id: 93, category: "관계", title: "명상록", author: "마르쿠스 아우렐리우스 (121~180)", mentor: "아우렐리우스" },
-      { id: 94, category: "관계", title: "니코마코스 윤리학", author: "아리스토텔레스 (기원전 384~322)", mentor: "아리스토텔레스" },
-      { id: 95, category: "관계", title: "논어", author: "공자 (기원전 551~479)", mentor: "공자" },
-      { id: 96, category: "관계", title: "맹자", author: "맹자 (기원전 372~289)", mentor: "맹자" },
-      { id: 97, category: "관계", title: "채근담", author: "홍자성 (명나라)", mentor: "홍자성" },
-      { id: 98, category: "관계", title: "심청전", author: "작자 미상 (조선시대 고전)", mentor: "심청" },
-      { id: 99, category: "관계", title: "메밀꽃 필 무렵", author: "이효석 (1907~1942)", mentor: "허 생원" },
-      { id: 100, category: "관계", title: "동백꽃", author: "김유정 (1908~1937)", mentor: "점순이" }
+      { id: 9, category: "자아", title: "변신", author: "프란츠 카프카 (1883~1924)", mentor: "그레고르 잠자",
+        summary: "가족의 빚을 갚기 위해 하루도 쉬지 않고 일하던 성실한 영업사원 그레고르 잠자가 어느 날 아침 잠에서 깨어나 한 마리 거대한 갑충으로 변해 있습니다. 그는 기괴한 몸보다 출근하지 못해 가족의 생계가 끊길 것을 먼저 걱정하지만, 그가 더 이상 돈을 벌어오지 못하게 되자 가족들은 점차 그를 혐오스러운 짐짝으로 취급합니다.\n\n여동생 그레테마저 '저 괴물을 치워야 한다'고 외치는 소리를 들은 그레고르는 가족을 위해 조용히 방 안에서 숨을 거두고, 가족들은 홀가분한 마음으로 교외로 소풍을 떠납니다. 쓸모와 성과로 인간의 가치를 재단하는 현대 사회의 냉혹한 고독을 그린 걸작입니다." },
+      { id: 10, category: "자아", title: "싯다르타", author: "헤르만 헤세 (1877~1962)", mentor: "뱃사공 바수데바",
+        summary: "모든 것을 갖춘 브라만의 아들로 태어난 청년 싯다르타는 경전과 스승의 가르침만으로는 진정한 해탈에 이를 수 없음을 깨닫고 집을 떠납니다. 위대한 스승 고타마 붓다를 만나고도 '깨달음은 남의 말로 배울 수 없으며 스스로 겪어내야 한다'며 세속의 도시로 들어갑니다.\n\n아름다운 여인 카말라에게서 사랑을 배우고 거상이 되어 막대한 부를 쌓지만, 탐욕과 권태에 찌든 자신을 발견하고 모든 것을 버린 채 강가로 향합니다. 그곳에서 뱃사공 바수데바와 함께 강물의 모든 소리를 들으며, 삶의 기쁨과 고통이 하나로 흐르는 깊은 지혜에 도달합니다." },
+      { id: 11, category: "자아", title: "수레바퀴 아래서", author: "헤르만 헤세 (1877~1962)", mentor: "헤르만 하일러",
+        summary: "작은 마을의 영특한 소년 한스 기벤라트는 아버지와 교장, 목사의 기대를 한몸에 받으며 명문 신학교 입학시험에 합격합니다. 하지만 오직 성적과 규율만을 강요하는 신학교의 삭막한 교육 속에서 한스는 자유로운 영혼을 지닌 시인 친구 하일러와 교감하며 조금씩 자신의 내면을 돌아봅니다.\n\n하일러가 퇴학당한 뒤 홀로 남은 한스는 극심한 두통과 우울 속에 결국 학교를 떠나 고향의 철공소 견습공이 되고, 어른들의 욕망이라는 거대한 수레바퀴 아래 짓눌린 채 강물 속에서 짧은 생을 마감합니다." },
+      { id: 12, category: "자아", title: "나르치스와 골드문트", author: "헤르만 헤세 (1877~1962)", mentor: "나르치스",
+        summary: "수도원의 냉철한 지성인이자 학자인 나르치스와, 자유로운 예술적 감성과 방랑의 영혼을 지닌 소년 골드문트는 정반대의 기질을 지녔지만 깊은 우정을 나눕니다. 나르치스의 일깨움으로 자신이 수도사가 아닌 예술가이자 방랑자의 운명을 타고났음을 깨달은 골드문트는 세상으로 나아가 사랑과 죽음, 페스트의 참상을 온몸으로 겪으며 위대한 조각가로 성장합니다.\n\n긴 방랑 끝에 병든 몸으로 수도원에 돌아온 골드문트와 그를 맞이한 나르치스의 재회는, 이성과 감성이라는 인간 내면의 두 기둥이 어떻게 서로를 완성하는지 보여줍니다." },
+      { id: 13, category: "자아", title: "인간 실격", author: "다자이 오사무 (1909~1948)", mentor: "호리키",
+        summary: "'부끄럼 많은 생애를 보냈습니다.' 유복한 가문에서 태어난 오바 요조는 어린 시절부터 인간이라는 존재가 이해할 수 없고 두려워, 사람들에게 미움받지 않기 위해 일부러 우스꽝스러운 광대 노릇을 하며 살아갑니다.\n\n도쿄에 올라와 방탕한 친구 호리키와 어울리며 술과 약물, 좌절된 사랑 속에서 점차 파멸해 가던 그는, 순수한 아내 요시코가 겪은 비극 앞에서 인간에 대한 마지막 신뢰마저 잃고 스스로를 '인간 실격자'로 낙인찍습니다. 타인의 시선에 맞추느라 진짜 자신을 잃어가는 현대인의 내면을 비추는 고백록입니다." },
+      { id: 14, category: "자아", title: "나는 고양이로소이다", author: "나쓰메 소세키 (1867~1916)", mentor: "이름 없는 고양이",
+        summary: "이름조차 없는 길고양이 한 마리가 중학교 영어 교사 구샤미 선생의 집에 눌러앉아, 주인과 그 집에 드나드는 지식인 친구들의 허세와 기이한 일상을 날카롭고 유머러스한 시선으로 관찰합니다.\n\n위장병에 시달리면서도 체면을 차리는 구샤미 선생, 엉뚱한 궤변을 늘어놓는 미학자 메이테이, 속물적인 부자 가네다 가문의 행태를 고양이의 눈으로 통쾌하게 풍자하며, 인간이 스스로 잘났다고 믿는 문명과 자존심의 허상을 유쾌하게 일깨웁니다." },
+      { id: 15, category: "자아", title: "마음", author: "나쓰메 소세키 (1867~1916)", mentor: "선생님",
+        summary: "대학생인 '나'는 바닷가에서 우연히 만난 고독한 지식인 '선생님'을 깊이 따르지만, 선생님은 늘 사람들을 경계하며 마음의 문을 닫고 살아갑니다. 어느 날 고향에 내려간 '나'에게 선생님의 두꺼운 유서가 도착합니다.\n\n유서에는 젊은 시절 하숙집 딸을 두고 가장 친한 친구 K를 배신해 죽음으로 몰아넣었던 선생님의 끔찍한 비밀과, 평생 그 죄책감의 감옥 속에서 살아온 고백이 담겨 있습니다. 평소 선량해 보이는 인간도 결정적 순간의 이기심 앞에서 얼마나 연약해질 수 있는지 성찰하게 합니다." },
+      { id: 16, category: "자아", title: "차라투스트라는 이렇게 말했다", author: "프리드리히 니체 (1844~1900)", mentor: "차라투스트라",
+        summary: "서른 살에 산속으로 들어가 10년간 고독한 사색을 마친 현자 차라투스트라는 '신은 죽었다'고 선언하며, 기존의 낡은 도덕과 노예의식에 안주하지 않고 스스로 삶의 가치를 창조하는 인간 '위버멘쉬(초인)'의 길을 설파합니다.\n\n인간의 정신이 무거운 짐을 지는 '낙타'에서 기존의 권위에 맞서는 '사자'를 거쳐, 놀이하듯 삶을 긍정하는 '어린아이'로 거듭나는 과정을 통해 주어진 운명을 사랑하는 '아모르 파티'의 철학을 전합니다." },
+      { id: 17, category: "자아", title: "월든", author: "헨리 데이비드 소로 (1817~1862)", mentor: "헨리 소로",
+        summary: "1845년 7월, 헨리 데이비드 소로는 문명의 소음과 물질적 경쟁에서 벗어나 매사추세츠주 콩코드의 월든 호숫가 숲속에 직접 작은 통나무집을 짓고 2년 2개월간 자급자족하며 살아갑니다.\n\n'나는 숲속으로 들어갔다. 인생을 의도적으로 살아보기 위해서였다. 삶의 본질적인 사실들만을 직면해 보고, 삶이 가르쳐 주는 것을 내가 배울 수 있는지 알아보기 위해서였다.' 불필요한 소유를 덜어내고 오늘을 온전히 깨어 사는 법을 일깨우는 자연 철학의 고전입니다." },
+      { id: 18, category: "자아", title: "모비 딕", author: "허먼 멜빌 (1819~1891)", mentor: "이슈메일",
+        summary: "바다를 동경해 포경선 피쿼드호에 오른 선원 이슈메일은 한쪽 다리를 앗아간 거대한 흰 향유고래 '모비 딕'에게 광기 어린 복수심을 불태우는 선장 에이해브를 만납니다.\n\n에이해브 선장은 고래잡이라는 본래의 목적마저 잊은 채 선원들을 죽음의 바다로 몰아넣고, 사흘간의 사투 끝에 모비 딕과 함께 심해로 가라앉으며 오직 이슈메일만이 살아남습니다. 자연과 운명을 정복하려는 인간의 오만과 집착이 부르는 파국을 그린 대서사시입니다." },
+      { id: 19, category: "자아", title: "로빈슨 크루소", author: "대니얼 디포 (1660~1731)", mentor: "로빈슨 크루소",
+        summary: "안정된 중산층의 삶을 거부하고 바다로 떠난 청년 로빈슨 크루소는 항해 중 폭풍우를 만나 난파된 뒤, 아무도 살지 않는 무인도에 홀로 표류합니다.\n\n절망 대신 침몰한 배에서 건진 도구들로 집을 짓고, 곡식을 심고, 염소를 기르며 28년간 스스로의 노동과 지혜로 문명을 일구어 나갑니다. 훗날 원주민 프라이데이를 구해 우정을 나누며 구출되는 과정을 통해, 고독 속에서 자기 삶을 개척하는 인간의 강인함을 보여줍니다." },
+      { id: 20, category: "자아", title: "걸리버 여행기", author: "조너선 스위프트 (1667~1745)", mentor: "레뮤엘 걸리버",
+        summary: "선医 레뮤엘 걸리버는 네 차례의 기이한 항해를 통해 키가 15cm밖에 되지 않는 소인국 릴리퍼트, 거인들이 사는 브롭딩낵, 허황된 이론에만 매달리는 하늘의 섬 라퓨타, 그리고 이성적인 말들이 지배하고 추악한 인간형 야후들이 사는 후이늠의 나라를 차례로 방문합니다.\n\n기발한 모험담 속에 달걀을 어느 쪽으로 깨뜨릴지 전쟁을 벌이는 인간들의 어리석음과 권력욕을 신랄하게 풍자하며, 인간 문명의 민낯을 돌아보게 합니다." },
+      { id: 21, category: "자아", title: "돈 키호테", author: "미겔 데 세르반테스 (1547~1616)", mentor: "산초 판사",
+        summary: "기사도 소설을 너무 많이 읽어 스스로 편력 기사가 되었다고 믿는 시골 귀족 알론소 키하노는 '돈 키호테'라는 이름을 짓고, 현실적인 농부 산초 판사를 종자로 삼아 모험을 떠납니다.\n\n풍차를 거인으로 착각해 돌진하고 양 떼를 군대로 여겨 싸우며 세상의 비웃음을 사지만, 어떠한 실패 앞에서도 정의와 약자를 지키겠다는 순수한 신념과 낭만을 꺾지 않습니다. 몽상가 돈 키호테와 현실주의자 산초가 서로를 닮아가는 여정을 통해 이상과 현실의 조화를 묻습니다." },
+      { id: 22, category: "자아", title: "파우스트", author: "요한 볼프강 폰 괴테 (1749~1832)", mentor: "파우스트 박사",
+        summary: "모든 학문을 섭렵하고도 삶의 궁극적인 의미를 찾지 못해 절망하던 노학자 파우스트 앞에 악마 메피스토펠레스가 나타나 내기를 제안합니다. '내가 파우스트에게 영원히 머물고 싶은 만족의 순간을 안겨주면 그의 영혼을 가져간다'는 것입니다.\n\n젊음을 되찾은 파우스트는 순수한 소녀 그레트헨과의 비극적 사랑을 지나, 황무지를 간척해 수많은 백성이 자유롭게 살아갈 새 땅을 일구는 숭고한 순간을 마주하며 구원에 이릅니다. 방황하는 인간이 끝내 멈추지 않고 나아가는 삶의 의지를 노래합니다." },
+      { id: 23, category: "자아", title: "젊은 베르테르의 슬픔", author: "요한 볼프강 폰 괴테 (1749~1832)", mentor: "빌헬름",
+        summary: "감수성이 풍부한 청년 베르테르는 한적한 시골 마을 발하임에서 순수하고 다정한 여인 로테를 만나 첫눈에 걷잡을 수 없는 사랑에 빠집니다. 하지만 로테에게는 이미 성실하고 이성적인 약혼자 알베르트가 있었습니다.\n\n이루어질 수 없는 사랑의 열병과 현실의 벽 사이에서 괴로워하던 베르테르는 먼 곳으로 떠나보려 하지만 끝내 로테를 잊지 못하고, 친구 빌헬름에게 절절한 편지들을 남긴 채 스스로 생을 마감합니다. 순수한 열정과 자기 파괴적 집착의 경계를 성찰하게 합니다." },
+      { id: 24, category: "자아", title: "신곡", author: "단테 알리기에리 (1265~1321)", mentor: "베르길리우스",
+        summary: "인생의 중턱에서 어두운 숲속에 길을 잃고 헤매던 단테는 고대 로마의 시인 베르길리우스의 인도를 받아 아홉 층의 '지옥'과 일곱 단계의 '연옥'을 통과하고, 연인 베아트리체의 안내로 빛의 '천국'까지 여행합니다.\n\n탐욕과 분노, 배신에 갇힌 영혼들의 고통을 목격하며 죄의 본질을 성찰하고, 마침내 우주 만물을 움직이는 사랑의 빛을 마주하는 영혼의 구원 서사시입니다." },
+      { id: 25, category: "자아", title: "오디세이아", author: "호메로스 (고대 그리스)", mentor: "오디세우스",
+        summary: "트로이 전쟁을 승리로 이끈 지략가 오디세우스가 고향 이타카의 아내 페넬로페와 아들 텔레마코스 곁으로 돌아가기까지 10년간 겪는 험난한 귀향기입니다.\n\n외눈박이 거인 키클롭스, 유혹의 노래를 부르는 세이렌, 바다 괴물 스킬라 등 수많은 시련과 유혹을 지혜와 인내로 이겨내고 마침내 가족의 품으로 돌아오는 여정을 통해, 시련 속에서도 삶의 목적지를 잃지 않는 인간의 의지를 보여줍니다." },
+      { id: 26, category: "자아", title: "장자", author: "장주 (기원전 369~286)", mentor: "장자",
+        summary: "거대한 새 붕의 비상, 나비가 된 꿈을 꾼 호접지몽, 쓸모없어 보이지만 도끼날을 피해 천수를 누리는 큰 나무 이야기 등 기발한 우화를 통해 세속의 좁은 기준과 집착에서 벗어나는 '소요유(자유로운 노닒)'의 지혜를 전합니다.\n\n남과 비교하며 스스로를 옭아매는 잣대를 내려놓고, 있는 그대로의 나와 자연의 흐름에 몸을 맡기는 내면의 자유를 일깨웁니다." },
+      { id: 27, category: "자아", title: "도덕경", author: "노자 (춘추시대)", mentor: "노자",
+        summary: "'최고의 선은 물과 같다(상선약수).' 낮은 곳으로 흐르며 만물을 이롭게 하되 결코 다투지 않는 물의 지혜를 통해, 억지로 채우고 앞서려 애쓰는 현대인에게 '비움(무위자연)'과 '부드러움의 강함'을 전합니다.\n\n과도한 욕망과 인위적인 경쟁을 멈출 때 비로소 내면의 평화와 진짜 힘이 솟아난다는 동양 지혜의 정수입니다." },
+      { id: 28, category: "자아", title: "팡세", author: "블레즈 파스칼 (1623~1662)", mentor: "블레즈 파스칼",
+        summary: "'인간은 한 줄기 갈대에 불과하지만, 생각하는 갈대다.' 광대한 우주 앞에서 한없이 나약하고 유한한 인간이 위대한 이유는 자신의 비참함과 한계를 스스로 사유할 줄 알기 때문임을 일깨우는 사색의 단상집입니다.\n\n일상의 소음과 기분 전환(유희) 뒤에 숨어 죽음과 존재의 근원적 질문을 회피하지 말고, 고요히 자기 내면을 직면하라고 말합니다." },
+      { id: 29, category: "자아", title: "방법서설", author: "르네 데카르트 (1596~1650)", mentor: "르네 데카르트",
+        summary: "책과 세상의 권위가 가르쳐 준 모든 지식에 의심을 품은 데카르트는 '조금이라도 의심할 수 있는 것은 모두 거짓으로 간주하자'는 방법적 회의를 거쳐, 모든 것을 의심하는 나 자신의 존재만은 결코 의심할 수 없다는 진리 '나는 생각한다, 고로 존재한다'에 도달합니다.\n\n남들의 의견을 맹신하지 않고 스스로의 이성으로 진실을 검증하는 주체적 사유의 출발점을 보여줍니다." },
+      { id: 30, category: "자아", title: "날개", author: "이상 (1910~1937)", mentor: "경성역의 나",
+        summary: "1930년대 식민지 경성, 유곽 거리의 어두운 윗방에 갇혀 아내의 내객이 돌아간 뒤에만 아랫방으로 건너가 돋보기로 종이를 태우며 무기력하게 살아가는 지식인 '나'의 내면 독백입니다.\n\n아내가 먹이던 수면제 아달린의 정체를 깨닫고 거리로 뛰쳐나온 주인공이 정오의 사이렌 소리와 함께 미쓰코시 옥상에서 '날개야 다시 돋아라. 날자. 날자. 한 번만 더 날자꾸나'라고 외치는 절규를 통해, 억압된 현실을 뚫고 비상하려는 자아의 갈망을 그립니다." },
+      { id: 31, category: "자아", title: "무정", author: "이광수 (1892~1950)", mentor: "이형식",
+        summary: "개화기 경성의 영어 교사 이형식은 어린 시절 은인의 딸 박영채와 신식 교육을 받은 부잣집 딸 김선형 사이에서 갈등합니다. 기생이 된 영채의 순정과 새로운 시대의 이상을 상징하는 선형 사이에서 방황하던 인물들은, 삼랑진 수해 현장에서 고통받는 민중을 마주하며 개인의 연애를 넘어 민족을 깨우는 교육과 연대의 길로 나아갑니다." },
+      { id: 32, category: "양심", title: "몬테크리스토 백작", author: "알렉상드르 뒤마 (1802~1870)", mentor: "파리아 신부",
+        summary: "촉망받는 젊은 선원 에드몽 당테스는 사랑하는 연인 메르세데스와의 결혼식 날, 그를 시기한 친구 당글라르·페르낭과 야심가 빌포르 검사의 모함으로 누명을 쓰고 절해고도의 지하 감옥 샤토 디프에 갇힙니다.\n\n14년간의 절망 속에서 감옥의 현자 파리아 신부를 만나 학문과 검술, 그리고 몬테크리스토 섬의 막대한 보물 지도를 물려받은 당테스는 극적으로 탈옥해 '몬테크리스토 백작'으로 변신합니다. 치밀한 복수를 실행하던 그는 복수의 불길 속에서 무고한 어린 생명까지 희생되는 비극을 목격한 뒤, 심판은 신의 몫임을 깨닫고 진정한 용서와 새로운 삶을 선택합니다." },
+      { id: 33, category: "양심", title: "카라마조프 가의 형제들", author: "표도르 도스토옙스키 (1821~1881)", mentor: "알료샤",
+        summary: "탐욕스럽고 방탕한 아버지 표도르 카라마조프를 둘러싸고, 열정적이고 충동적인 장남 드미트리, 무신론적 지성인 차남 이반, 그리고 수도사의 길을 걷는 순수한 막내 알료샤가 치열한 사상과 욕망의 충돌을 겪습니다.\n\n어느 날 밤 아버지가 살해되고 장남 드미트리가 유력한 용의자로 체포되면서, 인간의 자유의지와 신의 존재, 그리고 '모든 사람은 모든 것에 대해 서로 책임이 있다'는 숭고한 양심의 질문을 던집니다." },
+      { id: 34, category: "양심", title: "백치", author: "표도르 도스토옙스키 (1821~1881)", mentor: "미슈킨 공작",
+        summary: "지병 치료를 마치고 러시아 사교계로 돌아온 미슈킨 공작은 계산과 허영, 탐욕으로 가득한 세상 속에서 어린아이처럼 순수하고 조건 없는 연민을 지닌 탓에 사람들에게 '백치'라 불립니다.\n\n상처 입은 여인 나스타시야와 순수한 아글라야, 질투에 눈먼 로고진 사이에서 모두를 구원하려 애쓰지만, 타락한 세상은 그의 순수함을 감당하지 못하고 비극으로 치닫습니다. 세속의 영악함 속에서 순수한 선의가 갖는 의미를 되묻습니다." },
+      { id: 35, category: "양심", title: "부활", author: "레프 톨스토이 (1828~1910)", mentor: "네흘류도프",
+        summary: "부유한 귀족 청년 네흘류도프는 배심원으로 참석한 법정에서 살인 누명을 쓴 여인 카튜샤 마슬로바를 마주합니다. 그녀는 바로 10년 전 자신이 순수한 사랑을 약속했다가 버린 고모댁 하녀였습니다.\n\n자신의 쾌락과 무책임이 한 여인의 삶을 나락으로 떨어뜨렸음을 뼈저리게 자각한 네흘류도프는 모든 귀족의 특권과 재산을 버리고 그녀와 함께 시베리아 유형길에 오르며, 두 영혼이 진정한 참회와 인간애로 부활하는 과정을 그립니다." },
+      { id: 36, category: "양심", title: "사람은 무엇으로 사는가", author: "레프 톨스토이 (1828~1910)", mentor: "천사 미하일",
+        summary: "가난한 구두장이 세묜은 겨울 외투를 사러 나갔다가 교회 담벼락에 벌거벗은 채 추위에 떨고 있는 청년 미하일을 발견하고, 외투 살 돈을 아껴 그를 집으로 데려와 따뜻한 옷과 빵을 나눕니다.\n\n사실 미하일은 신의 명령을 어겨 지상으로 쫓겨난 천사로, '사람의 마음속에는 무엇이 있는가', '사람에게 허락되지 않은 것은 무엇인가', '사람은 무엇으로 사는가'라는 세 가지 질문의 답을 깨달아야 하늘로 돌아갈 수 있었습니다. 결국 인간을 살아가게 하는 힘은 계산이 아니라 '사랑'임을 일깨우는 아름다운 우화입니다." },
+      { id: 37, category: "양심", title: "바보 이반", author: "레프 톨스토이 (1828~1910)", mentor: "이반",
+        summary: "욕심 많은 첫째 형 세묜(군인)과 둘째 형 타라스(상인)는 악마의 꾐에 빠져 권력과 황금을 쫓다가 파멸하지만, 묵묵히 땀 흘려 농사를 짓고 굶주린 이에게 음식을 나누어 주는 셋째 '바보 이반'의 왕국은 어떤 악마의 유혹에도 무너지지 않습니다.\n\n손에 굳은살이 박인 사람만이 식탁에 앉을 수 있는 이반의 나라를 통해, 진정한 풍요와 평화가 어디에서 오는지 일깨웁니다." },
+      { id: 38, category: "양심", title: "두 도시 이야기", author: "찰스 디킨스 (1812~1870)", mentor: "시드니 칼튼",
+        summary: "프랑스 대혁명의 폭풍이 몰아치던 런던과 파리를 배경으로, 바스티유 감옥에서 풀려난 마네트 박사와 딸 루시, 귀족 출신이지만 양심을 지키려 작위를 버린 찰스 다네이, 그리고 방탕하지만 루시를 향한 숭고한 사랑을 품은 변호사 시드니 칼튼의 운명이 교차합니다.\n\n혁명의 광기 속에 다네이가 단두대에 오를 위기에 처하자, 칼튼은 그와 닮은 외모를 이용해 대신 감옥에 들어가며 '내가 지금 하는 일은 내가 여태껏 한 일 중 가장 훌륭한 일입니다'라는 불멸의 헌신을 남깁니다." },
+      { id: 39, category: "양심", title: "올리버 트위스트", author: "찰스 디킨스 (1812~1870)", mentor: "브라운로 씨",
+        summary: "구빈원에서 태어나 굶주림과 학대 속에 자란 고아 소년 올리버 트위스트는 런던으로 도망쳤다가 소매치기 두목 페이긴의 소굴에 갇혀 범죄를 강요받습니다.\n\n하지만 험악한 범죄의 한복판에서도 올리버는 끝까지 거짓과 도둑질에 물들지 않고 선량함을 지켜내며, 따뜻한 신사 브라운로 씨의 도움으로 출생의 비밀을 밝히고 평온한 가정을 되찾습니다." },
+      { id: 40, category: "양심", title: "톰 아저씨의 오두막", author: "해리엇 비처 스토 (1811~1896)", mentor: "톰 아저씨",
+        summary: "인간을 사고파는 노예제도의 비극 속에서도 끝까지 신앙과 인간적 품위, 이웃을 향한 사랑을 잃지 않았던 흑인 노예 톰 아저씨의 생애를 그린 작품입니다.\n\n잔혹한 농장주 레그리의 채찍질 앞에서도 도망친 동료 노예들의 행방을 끝내 발설하지 않고 용서하며 숨을 거두는 톰의 모습은, 폭력보다 강한 양심과 존엄의 힘을 보여줍니다." },
+      { id: 41, category: "양심", title: "허클베리 핀의 모험", author: "마크 트웨인 (1835~1910)", mentor: "허클베리 핀",
+        summary: "술주정뱅이 아버지의 학대와 답답한 문명 교육을 피해 미시시피강으로 도망친 소년 허클베리 핀은, 가족과 헤어져 팔려 갈 위기에 처한 도망 노예 짐을 만나 뗏목을 타고 자유를 향한 모험을 떠납니다.\n\n당시 사회의 법과 도덕은 도망 노예를 주인에게 돌려보내는 것이 옳다고 가르쳤지만, 헉은 우정과 양심에 따라 '차라리 지옥에 가더라도 짐을 구하겠다'고 결단하며 진정한 인간 평등의 가치를 깨닫습니다." },
+      { id: 42, category: "양심", title: "왕자와 거지", author: "마크 트웨인 (1835~1910)", mentor: "마일스 헨든",
+        summary: "같은 날 태어나 쌍둥이처럼 닮은 영국 왕자 에드워드 튜더와 빈민가 소년 톰 캔티가 장난삼아 옷을 바꿔 입었다가 운명이 뒤바뀝니다.\n\n거지 옷을 입고 거리로 쫓겨난 에드워드 왕자는 백성들이 겪는 가혹한 법과 가난의 현실을 온몸으로 체험한 뒤 왕좌에 복귀하여 자비롭고 정의로운 성군이 됩니다. 타인의 처지가 되어보아야 비로소 진짜 세상을 볼 수 있음을 일깨웁니다." },
+      { id: 43, category: "양심", title: "소크라테스의 변명", author: "플라톤 (기원전 427~347)", mentor: "소크라테스",
+        summary: "기원전 399년 아테네 법정에서 '젊은이들을 타락시키고 국가의 신을 믿지 않는다'는 누명으로 기소된 소크라테스가 500명의 배심원 앞에서 펼친 최후의 변론입니다.\n\n목숨을 구하기 위해 비굴하게 자비를 구걸하거나 침묵을 약속하는 대신, 그는 '성찰하지 않는 삶은 살 가치가 없다'며 죽음보다 불의를 행하는 것이 더 두려운 일임을 당당히 선언하고 독배를 받아듭니다." },
+      { id: 44, category: "양심", title: "국가론", author: "플라톤 (기원전 427~347)", mentor: "플라톤",
+        summary: "'정의란 무엇인가?'라는 질문을 출발점으로 이상적인 국가와 올바른 인간의 영혼 구조를 탐구한 철학의 고전입니다.\n\n어두운 동굴 벽에 비친 그림자만을 실재라고 믿는 죄수들이 쇠사슬을 풀고 태양 빛 아래 진리의 세계로 나아가는 '동굴의 비유'를 통해, 편견과 무지에서 깨어나는 철학적 성찰의 여정을 제시합니다." },
+      { id: 45, category: "양심", title: "안티고네", author: "소포클레스 (기원전 497~406)", mentor: "안티고네",
+        summary: "테베의 왕 크레온은 반역자로 규정된 폴리네이케스의 시신을 매장하는 자는 사형에 처한다는 포고령을 내립니다. 하지만 그의 누이 안티고네는 국가의 실정법보다 인간으로서 지켜야 할 영원한 양심과 혈육의 도리가 우선한다며 오빠의 시신에 흙을 덮습니다.\n\n권력의 법과 인간의 양심이 정면으로 충돌할 때 무엇을 선택할 것인지 묻는 고대 그리스 비극의 정수입니다." },
+      { id: 46, category: "양심", title: "베니스의 상인", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "포셔",
+        summary: "친구 바사니오의 청혼 자금을 마련해 주기 위해 유대인 고리대금업자 샤일록에게 '기한 내에 갚지 못하면 심장 가까운 살 1파운드를 베어 준다'는 증서를 써준 상인 안토니오가 배의 난파로 파산 위기에 처합니다.\n\n남장 판사로 법정에 선 지혜로운 여인 포셔는 계약의 문자 그대로 '살 1파운드만 베되 피는 단 한 방울도 흘리지 말라'는 명판결로 자비 없는 복수의 논리를 무너뜨립니다." },
+      { id: 47, category: "양심", title: "줄리어스 시저", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "브루투스",
+        summary: "로마의 영웅 율리우스 카이사르가 독재자가 될 것을 우려한 공화주의자 브루투스는 로마의 자유를 지키겠다는 대의명분 아래 카이사르 암살에 가담합니다.\n\n하지만 암살 직후 안토니우스의 명연설에 흔들린 민중의 분노와 내전 속에서 브루투스는 이상과 현실의 간극을 마주하며 비극적 최후를 맞습니다. 옳다고 믿는 신념이 정치적 현실과 부딪힐 때의 고뇌를 그립니다." },
+      { id: 48, category: "양심", title: "시민의 불복종", author: "헨리 데이비드 소로 (1817~1862)", mentor: "헨리 소로",
+        summary: "노예제도를 유지하고 부당한 전쟁을 벌이는 정부에 세금을 낼 수 없다며 납세를 거부해 감옥에 갇힌 소로가 쓴 저항의 에세이입니다.\n\n'국민이기 전에 먼저 인간이어야 한다'며, 다수결이나 국가의 법이 개인의 양심에 어긋나는 불의를 강요할 때 양심적 개인이 어떻게 정의를 실천해야 하는지 일깨웁니다." },
+      { id: 49, category: "양심", title: "아Q정전", author: "루쉰 (1881~1936)", mentor: "루쉰",
+        summary: "일정한 집도 직업도 없이 날품팔이로 연명하는 아Q는 동네 사람들에게 얻어맞고 모욕을 당할 때마다 '저놈은 내 아들놈이나 마찬가지니 내가 이긴 셈이다'라며 스스로를 위로하는 '정신승리법'으로 현실을 외면합니다.\n\n신해혁명의 물결 속에서도 진정한 각성 없이 휩쓸리다 억울한 누명을 쓰고 처형당하는 아Q의 모습을 통해, 자기기만과 노예근성을 통렬히 비판합니다." },
+      { id: 50, category: "양심", title: "광인일기", author: "루쉰 (1881~1936)", mentor: "서술자",
+        summary: "피해망상에 걸린 한 '광인'의 일기 형식을 빌려, 수천 년간 이어져 온 유교적 예교와 봉건 도덕의 책장 행간마다 '식인(사람을 잡아먹음)'이라는 두 글자가 숨어 있음을 폭로한 중국 현대문학의 기념비적 단편입니다.\n\n모두가 관습이라는 이름으로 서로를 억압하는 사회 속에서 '아직 사람을 잡아먹지 않은 아이들을 구하라'는 외침을 남깁니다." },
+      { id: 51, category: "양심", title: "춘향전", author: "작자 미상 (조선시대 고전)", mentor: "성춘향",
+        summary: "남원 부사의 아들 이몽룡과 퇴기 월매의 딸 성춘향은 신분의 벽을 넘어 백년가약을 맺지만, 몽룡이 한양으로 떠나고 탐관오리 변학도가 신임 사또로 부임하면서 춘향은 수청을 강요받습니다.\n\n모진 고문과 죽음의 위협 앞에서도 춘향은 권력의 횡포에 굴복하지 않고 스스로 선택한 사랑과 인간의 지조를 끝까지 지켜내며, 암행어사가 되어 돌아온 몽룡과 함께 정의를 바로세웁니다." },
+      { id: 52, category: "양심", title: "홍길동전", author: "허균 (1569~1618)", mentor: "홍길동",
+        summary: "명문가 홍 판서의 서자로 태어나 뛰어난 재주를 지니고도 '아버지를 아버지라 부르지 못하고 형을 형이라 부르지 못하는' 신분 차별의 벽에 부딪힌 홍길동은 집을 떠나 의적 활빈당의 우두머리가 됩니다.\n\n탐관오리의 재물을 빼앗아 굶주린 백성에게 나누어 주고, 마침내 바다 건너 차별 없는 이상향 율도국을 건설하며 불평등한 세상에 맞선 개혁 정신을 보여줍니다." },
+      { id: 53, category: "양심", title: "목민심서", author: "정약용 (1762~1836)", mentor: "다산 정약용",
+        summary: "18년간의 강진 유배 생활 속에서 다산 정약용이 백성을 다스리는 목민관(공직자와 리더)이 지켜야 할 청렴·공정·애민의 원칙을 집대성한 실천 윤리서입니다.\n\n'청렴은 목민관의 본무요, 모든 선의 원천이며 덕의 근본이다'라는 가르침을 통해, 권력과 책임을 맡은 이가 스스로를 어떻게 다스려야 하는지 묻습니다." },
+      { id: 54, category: "양심", title: "만세전", author: "염상섭 (1897~1963)", mentor: "이인화",
+        summary: "1918년 겨울, 도쿄 유학생 이인화는 위독한 아내를 보기 위해 시모노세키에서 부산을 거쳐 경성으로 귀국하는 여정 속에서 식민지 조선의 비참한 현실과 마주합니다.\n\n무덤처럼 침묵하고 억압받는 동포들의 삶을 목격하며 방관자였던 지식인의 자기반성과 민족 현실에 대한 냉철한 자각에 이르는 근대 사실주의 걸작입니다." },
+      { id: 55, category: "욕망", title: "도리언 그레이의 초상", author: "오스카 와일드 (1854~1900)", mentor: "바질 홀워드",
+        summary: "눈부신 아름다움을 지닌 청년 도리언 그레이는 화가 바질이 그려준 자신의 완벽한 초상화를 보며 '그림이 나 대신 늙고, 나는 영원히 이 젊음을 간직할 수 있다면 영혼이라도 바치겠다'고 소원합니다.\n\n쾌락주의자 헨리 경의 부추김 속에 방탕과 죄악에 빠진 도리언의 얼굴은 여전히 천사처럼 젊지만, 다락방에 숨겨둔 초상화는 그의 타락이 쌓일 때마다 끔찍한 괴물로 일그러집니다. 결국 추악한 초상화를 칼로 찌른 순간, 흉측한 노인의 시신으로 발견되는 비극을 통해 외면의 욕망과 내면의 영혼을 성찰합니다." },
+      { id: 56, category: "욕망", title: "맥베스", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "뱅쿼",
+        summary: "용맹한 스코틀랜드의 장군 맥베스는 황야에서 만난 세 마녀로부터 '장차 왕이 될 것'이라는 예언을 듣고, 아내 맥베스 부인의 부추김 속에 선량한 던컨 왕을 암살하고 왕위를 찬탈합니다.\n\n하지만 불법으로 얻은 왕좌를 지키기 위해 친구 뱅쿼와 무고한 이들까지 잇따라 살해하면서 맥베스 부부는 지독한 불면증과 환영에 시달리다 파멸합니다. 통제되지 않은 권력욕이 영혼을 어떻게 잠식하는지 그린 비극입니다." },
+      { id: 57, category: "욕망", title: "햄릿", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "호레이쇼",
+        summary: "'사느냐 죽느냐, 그것이 문제로다.' 아버지 선왕의 유령으로부터 숙부 클로디어스가 아버지를 독살하고 왕위와 어머니를 빼앗았다는 진실을 들은 덴마크 왕자 햄릿은 깊은 고뇌에 빠집니다.\n\n성급한 복수 대신 진실을 확인하기 위해 미친 척 연극을 꾸미며 치밀하게 다가서지만, 망설임과 우연한 비극들이 겹치면서 왕실 전체가 파국을 맞이합니다. 지성인의 고뇌와 결단의 무게를 묻는 고전입니다." },
+      { id: 58, category: "욕망", title: "오셀로", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "데스데모나",
+        summary: "베네치아의 용맹한 무어인 장군 오셀로는 아름다운 귀족 여인 데스데모나와 신분을 넘어선 사랑을 이루지만, 앙심을 품은 부하 이아고의 교묘한 이간질과 손수건 계략에 속아 아내의 정절을 의심하게 됩니다.\n\n근거 없는 질투라는 '초록 눈의 괴물'에 사로잡힌 오셀로는 결국 사랑하는 아내를 자신의 손으로 죽이고, 진실을 알게 된 뒤 스스로 목숨을 끊으며 믿음과 의심의 비극을 보여줍니다." },
+      { id: 59, category: "욕망", title: "리어왕", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "코델리아",
+        summary: "늙은 브리튼의 왕 리어는 세 딸에게 달콤한 아첨의 말을 기준으로 왕국을 나누어 주려다, 진실하고 담백한 사랑을 고백한 막내딸 코델리아를 내쫓고 위선적인 두 큰딸 고너릴과 리건에게 모든 권력을 넘깁니다.\n\n권력을 잃자마자 두 딸에게 냉혹하게 버림받은 리어왕은 거친 폭풍우 치는 황야를 헤매며 비로소 겉치레 너머의 진실과 가난한 백성들의 고통을 깨닫습니다." },
+      { id: 60, category: "욕망", title: "적과 흑", author: "스탕달 (1783~1842)", mentor: "쥘리앵 소렐",
+        summary: "나폴레옹을 동경하는 가난한 제재소 집 아들 쥘리앵 소렐은 신분 상승을 위해 성직자의 검은 수단을 입기로 결심하고, 레날 시장 집의 가정교사로 들어가 레날 부인과 위험한 사랑에 빠집니다.\n\n이후 파리 라몰 후작의 비서가 되어 후작의 딸 마틸드와 결혼을 앞두지만, 과거를 폭로한 레날 부인에게 총을 쏘아 감옥에 갇힙니다. 야망의 가면을 벗고 죽음 앞에서 비로소 진실한 사랑을 깨닫는 청년의 초상입니다." },
+      { id: 61, category: "욕망", title: "보바리 부인", author: "귀스타브 플로베르 (1821~1880)", mentor: "샤를 보바리",
+        summary: "수녀원 시절 읽은 연애 소설 속 화려한 삶을 동경하던 엠마는 평범하고 우직한 시골 의사 샤를 보바리와 결혼한 뒤 단조로운 일상에 깊은 권태를 느낍니다.\n\n환상을 채우기 위해 부정한 사랑과 사치스러운 빚에 빠져든 엠마는 결국 파산과 배신 끝에 비극적 최후를 맞습니다. 현실을 외면한 낭만적 허영이 부르는 파국을 냉철하게 그려낸 사실주의 걸작입니다." },
+      { id: 62, category: "욕망", title: "고리오 영감", author: "오노레 드 발자크 (1799~1850)", mentor: "고리오 영감",
+        summary: "제면업으로 막대한 부를 일군 고리오 영감은 두 딸을 귀족 가문에 시집보내기 위해 전 재산을 바치고, 자신은 파리의 허름한 보케르 하숙집 다락방에서 굶주리며 살아갑니다.\n\n하지만 상류사회의 허영에 취한 두 딸은 아버지의 돈을 쥐어짜면서도 정작 아버지가 임종을 맞이할 때조차 무도회에 가느라 외면합니다. 황금 만능주의 사회의 냉혹함과 맹목적 부성애의 비극을 그립니다." },
+      { id: 63, category: "욕망", title: "여자의 일생", author: "기 드 모파상 (1850~1893)", mentor: "잔느",
+        summary: "수녀원 교육을 마치고 장밋빛 인생을 꿈꾸던 순진한 귀족 처녀 잔느는 잘생겼지만 위선적이고 인색한 남자 쥘리앵과 결혼한 뒤, 남편의 외도와 아들의 방탕 속에 재산과 희망을 모두 잃어갑니다.\n\n노년의 폐허 속에서 손녀를 품에 안고 유모 로잘리의 '인생이란 생각만큼 그렇게 행복하지도, 그렇게 불행하지도 않답니다'라는 말을 듣는 잔느의 일생을 그립니다." },
+      { id: 64, category: "욕망", title: "벨 아미", author: "기 드 모파상 (1850~1893)", mentor: "조르주 뒤루아",
+        summary: "빈털터리 전직 하사관 조르주 뒤루아는 매력적인 외모와 교활한 처세술을 무기로 파리 사교계의 유력 여성들을 차례로 유혹하고 이용하며 언론계와 정계의 정점으로 출세합니다.\n\n양심도 실력도 없이 오직 욕망과 기만으로 성공의 사다리를 오르는 속물 인간의 민낯을 날카롭게 풍자한 작품입니다." },
+      { id: 65, category: "욕망", title: "폭풍의 언덕", author: "에밀리 브론테 (1818~1848)", mentor: "넬리 딘",
+        summary: "황량한 요크셔의 언덕 워더링 하이츠에 데려와진 고아 소년 히스클리프와 언쇼 가의 딸 캐서린은 영혼이 하나인 듯 격렬한 사랑을 키우지만, 캐서린이 신분과 안정을 택해 린튼 가의 에드거와 결혼하자 히스클리프는 잔혹한 복수의 화신으로 변합니다.\n\n두 가문의 다음 세대까지 집어삼키는 지독한 애증과 집착의 폭풍 속에서, 용서와 화해가 어떻게 비극의 사슬을 끊어내는지 보여줍니다." },
+      { id: 66, category: "욕망", title: "프랑켄슈타인", author: "메리 셸리 (1797~1851)", mentor: "빅터 프랑켄슈타인",
+        summary: "생명의 비밀을 밝혀내겠다는 과학적 오만에 사로잡힌 청년 빅터 프랑켄슈타인은 시체 조각들을 모아 새로운 생명체를 창조하는 데 성공합니다.\n\n하지만 흉측한 외모에 공포를 느낀 빅터가 피조물을 버리고 도망치면서, 버림받은 피조물은 인간의 냉대와 혐오 속에서 절망하다 창조주 빅터의 소중한 사람들을 파멸로 몰아넣습니다. 창조자의 책임과 소외된 존재의 고독을 묻는 SF의 효시입니다." },
+      { id: 67, category: "욕망", title: "드라큘라", author: "브램 스토커 (1847~1912)", mentor: "반 헬싱 교수",
+        summary: "트란실바니아의 고성에 살던 불사의 흡혈귀 드라큘라 백작이 런던으로 건너와 젊은 여인들의 생명력을 앗아가려 하자, 변호사 조너선 하커와 지혜로운 학자 반 헬싱 교수 일행이 연대해 어둠의 세력에 맞섭니다.\n\n유혹적인 영생의 욕망과 공포에 맞서, 신뢰와 희생으로 빛을 지켜내는 인간의 연대를 그린 고딕 명작입니다." },
+      { id: 68, category: "욕망", title: "오페라의 유령", author: "가스통 르루 (1868~1927)", mentor: "에릭",
+        summary: "파리 오페라 극장 지하 미궁에 숨어 사는 천재 음악가 에릭은 흉측한 얼굴 때문에 세상으로부터 버림받은 채 '오페라의 유령'으로 불리며 신인 소프라노 크리스틴에게 집착 어린 사랑을 품습니다.\n\n크리스틴을 납치해 영원히 지하에 가두려던 에릭은, 크리스틴이 건넨 조건 없는 연민과 입맞춤 앞에서 처음으로 진정한 사랑을 깨닫고 그녀와 연인 라울을 자유롭게 놓아줍니다." },
+      { id: 69, category: "욕망", title: "노트르담 드 파리", author: "빅토르 위고 (1802~1885)", mentor: "콰지모도",
+        summary: "15세기 파리 노트르담 대성당의 추악한 꼽추 종지기 콰지모도와 위선적인 욕망에 사로잡힌 부주교 프롤로, 그리고 집시 무희 에스메랄다의 비극적 운명을 그린 대작입니다.\n\n겉모습은 기괴하지만 누구보다 순수한 헌신으로 에스메랄다를 지킨 콰지모도와, 성직자의 가면을 쓰고 욕망에 파멸한 프롤로의 대비를 통해 진정한 인간의 아름다움을 묻습니다." },
+      { id: 70, category: "욕망", title: "주홍글씨", author: "너새니얼 호손 (1804~1864)", mentor: "헤스터 프린",
+        summary: "17세기 청교도 사회 보스턴에서 간통죄로 가슴에 간음(Adultery)을 뜻하는 붉은 글자 'A'를 달고 평생 수치심을 견뎌야 했던 여인 헤스터 프린과, 죄책감을 숨긴 채 존경받는 목사로 살아가다 내면이 썩어 들어가는 아서 딤즈데일의 이야기입니다.\n\n헤스터가 당당한 선행과 인내로 주홍글씨를 '유능함(Able)'의 상징으로 바꾸어 가는 과정을 통해 위선과 진정한 속죄의 의미를 묻습니다." },
+      { id: 71, category: "욕망", title: "검은 고양이", author: "에드거 앨런 포 (1809~1849)", mentor: "심리 관찰자",
+        summary: "원래 동물을 사랑하던 온순한 남자가 알코올 중독과 이유 없는 파괴 충동에 사로잡혀 애완 고양이 플루토와 아내까지 살해하고 지하실 벽 속에 시신을 은폐합니다.\n\n완벽한 범죄를 자만하며 경찰 앞에서 벽을 두드리는 순간, 벽 속에서 울려 퍼진 검은 고양이의 비명 소리에 모든 죄가 드러나는 과정을 통해 인간 내면의 어두운 충동을 해부합니다." },
+      { id: 72, category: "욕망", title: "라쇼몽", author: "아쿠타가와 류노스케 (1892~1927)", mentor: "노파",
+        summary: "기근과 전염병으로 황폐해진 헤이안 시대 교토의 라쇼몽 누각 위에서, 주인에게 해고된 하인이 시체의 머리카락을 뽑아 가발을 만들려는 노파를 목격합니다.\n\n노파가 '살아남기 위해 어쩔 수 없다'고 변명하자, 하인은 그 논리를 그대로 빌려 노파의 옷을 빼앗아 어둠 속으로 달아납니다. 극한의 생존 위기 앞에서 인간의 도덕과 이기심이 어떻게 변질되는지 예리하게 포착합니다." },
+      { id: 73, category: "욕망", title: "군주론", author: "니콜로 마키아벨리 (1469~1527)", mentor: "마키아벨리",
+        summary: "혼란과 분열에 빠진 이탈리아를 구하기 위해 리더가 갖추어야 할 냉철한 현실 인식을 설파한 정치 철학서입니다.\n\n'사랑받는 것보다 두려움을 주는 편이 안전하다', '사자의 용맹과 여우의 지혜를 함께 갖추어야 한다'는 통찰을 통해, 이상적 당위와 냉혹한 권력의 현실 사이에서 리더가 내려야 할 결단을 묻습니다." },
+      { id: 74, category: "욕망", title: "구운몽", author: "김만중 (1637~1692)", mentor: "육관대사",
+        summary: "육관대사의 제자 성진이 팔선녀와 희롱한 죄로 인간 세상에 환생하여, 뛰어난 재주와 공명을 이룬 귀족 양소유가 되어 두 부인과 여섯 첩과 함께 부귀영화를 모두 누립니다.\n\n인생의 절정에서 문득 모든 영광이 덧없음을 탄식하는 순간 꿈에서 깨어나 다시 성진으로 돌아오며, 세속의 욕망과 집착이 한바탕 꿈(일장춘몽)임을 깨닫습니다." },
+      { id: 75, category: "욕망", title: "금오신화", author: "김시습 (1435~1493)", mentor: "매월당 김시습",
+        summary: "세조의 왕위 찬탈에 분개해 관직을 버리고 방랑하던 생육신 김시습이 경주 금오산에서 집필한 우리나라 최초의 한문 소설집입니다.\n\n죽은 여인과 사랑을 나누는 '만복사저포기', 꿈속에서 염라대왕과 정의를 논하는 '남염부주지' 등을 통해 현실에서 좌절된 이상과 영혼의 그리움을 환상적으로 그려냅니다." },
+      { id: 76, category: "욕망", title: "감자", author: "김동인 (1900~1951)", mentor: "복녀",
+        summary: "가난하지만 도덕적 자존심을 지키며 자랐던 복녀는 게으른 남편에게 팔려 평양 칠성문 밖 빈민굴로 들어간 뒤, 생존을 위해 몸을 파는 가난한 이웃들의 현실 속에서 점차 도덕관념을 잃어갑니다.\n\n감자밭 주인 왕 서방에게 의지하다 배신당한 복녀가 낫을 휘두르다 비극적 죽음을 맞이하는 과정을 통해, 극단적 빈곤이 인간의 영혼을 어떻게 파괴하는지 보여줍니다." },
+      { id: 77, category: "욕망", title: "운수 좋은 날", author: "현진건 (1900~1943)", mentor: "김 첨지",
+        summary: "열흘 동안 돈 한 푼 벌지 못하던 인력거꾼 김 첨지는 병들어 누운 아내가 '설렁탕이 먹고 싶다'고 애원하는 것을 뿌리치고 거리로 나섭니다.\n\n그날따라 손님이 끊이지 않아 30원이라는 큰돈을 벌고 설렁탕을 사 들고 기쁘게 집으로 돌아왔지만, 방 안에는 이미 차갑게 식어버린 아내의 시신만이 기다리고 있었습니다. 식민지 하층민의 비극적 아이러니를 그린 단편입니다." },
+      { id: 78, category: "관계", title: "안나 카레니나", author: "레프 톨스토이 (1828~1910)", mentor: "레빈",
+        summary: "'행복한 가정은 모두 모습이 비슷하고, 불행한 가정은 모두 제각각의 불행을 안고 있다.' 고위 관료 카레닌의 아내 안나는 젊은 장교 브론스키와의 치명적인 사랑에 빠져 가정과 아들을 버리고 사교계의 냉대와 고독 속에 서서히 무너져 내립니다.\n\n반면 시골 영지에서 농민들과 땀 흘리며 키티와 진실한 가정을 일구고 삶의 의미를 찾아가는 레빈의 여정을 대비시키며, 욕망의 열정과 책임 있는 사랑의 차이를 깊이 있게 성찰합니다." },
+      { id: 79, category: "관계", title: "전쟁과 평화", author: "레프 톨스토이 (1828~1910)", mentor: "피에르 베주호프",
+        summary: "나폴레옹의 러시아 침공이라는 거대한 역사의 소용돌이 속에서, 순수한 이상주의자 피에르 베주호프, 명예를 쫓다 삶과 죽음의 진리를 깨닫는 안드레이 공작, 그리고 생명력 넘치는 여인 나타샤의 사랑과 성장을 그린 대하소설입니다.\n\n거대한 전쟁의 참화 속에서도 평범한 일상의 소중함과 인간애가 어떻게 삶을 지탱하는지 보여줍니다." },
+      { id: 80, category: "관계", title: "이반 일리치의 죽음", author: "레프 톨스토이 (1828~1910)", mentor: "게라심",
+        summary: "평생 남들의 부러움을 사는 출세와 체면, 고급 응접실 장식에만 매달려 살았던 판사 이반 일리치는 어느 날 커튼을 달다 옆구리를 다친 뒤 불치병에 걸립니다.\n\n고통 속에서 자신의 병을 귀찮아하는 아내와 딸의 위선을 보며 '내가 지금껏 제대로 살아온 것이 맞을까?'라는 공포에 몸부림치던 그는, 유일하게 진심으로 자신을 돌봐주는 하인 게라심의 순수한 연민 속에서 비로소 거짓된 삶을 내려놓고 평온한 죽음을 맞이합니다." },
+      { id: 81, category: "관계", title: "제인 에어", author: "샬럿 브론테 (1816~1855)", mentor: "제인 에어",
+        summary: "불우한 고아 시절과 엄격한 자선학교의 시련을 딛고 당당한 가정교사로 성장한 제인 에어는 손필드 저택의 주인 로체스터와 신분을 넘어선 깊은 사랑에 빠집니다.\n\n하지만 결혼식 날 로체스터에게 숨겨진 미친 아내가 있다는 비밀이 밝혀지자, 제인은 사랑 때문에 자신의 존엄과 양심을 꺾을 수 없다며 떠납니다. 훗날 화재로 시력을 잃은 로체스터와 대등한 인격체로 다시 만나 진정한 사랑을 완성합니다." },
+      { id: 82, category: "관계", title: "이성과 감성", author: "제인 오스틴 (1775~1817)", mentor: "엘리너 대시우드",
+        summary: "아버지의 죽음으로 갑자기 재산을 잃고 시골 오두막으로 이사한 대시우드 가의 두 자매—감정을 절제하며 가족을 지키는 이성적인 언니 엘리너와, 열정적이고 솔직하게 사랑을 표현하는 감성적인 동생 메리앤의 사랑과 성장기입니다.\n\n실연의 아픔을 겪으며 두 자매가 서로의 방식을 이해하고 이성과 감성의 균형을 찾아가는 과정을 섬세하게 그립니다." },
+      { id: 83, category: "관계", title: "엠마", author: "제인 오스틴 (1775~1817)", mentor: "나이틀리 씨",
+        summary: "부유하고 총명하지만 남의 연애사를 엮어주길 좋아하는 엠마 우드하우스는 친구 해리엇의 짝을 지어주려다 잇따라 오해와 소동을 일으킵니다.\n\n오랜 친구 나이틀리 씨의 따끔한 충고를 통해 자신의 오만함과 철없음을 깨달은 엠마는, 정작 자신이 가장 사랑하고 의지해 온 사람이 바로 나이틀리 씨였음을 발견하며 성숙해집니다." },
+      { id: 84, category: "관계", title: "작은 아씨들", author: "루이자 메이 올컷 (1832~1888)", mentor: "조 마치",
+        summary: "남북전쟁 시기, 가난하지만 따뜻하고 화목한 마치 가의 네 자매—우아한 첫째 메그, 작가를 꿈꾸는 자유분방한 둘째 조, 수줍고 음악을 사랑하는 셋째 베스, 예술가 기질의 막내 에이미가 각자의 시련과 꿈을 통과하며 어른으로 성장하는 이야기입니다.\n\n가족의 사랑과 여성의 독립적인 자아실현이 어떻게 어우러지는지 따뜻하게 그려냅니다." },
+      { id: 85, category: "관계", title: "빨강 머리 앤", author: "루시 모드 몽고메리 (1874~1942)", mentor: "매슈 아저씨",
+        summary: "에이번리 초록 지붕 집에 사내아이를 입양하려다 실수로 오게 된 주근깨투성이 고아 소녀 앤 셜리는 풍부한 상상력과 긍정적인 에너지로 무뚝뚝한 마릴라와 수줍은 매슈 남매의 삶을 환하게 바꿉니다.\n\n수많은 실수와 실패 속에서도 '내일은 아직 아무것도 실수하지 않은 새로운 날'이라며 빛을 발견하는 앤의 성장을 담았습니다." },
+      { id: 86, category: "관계", title: "키다리 아저씨", author: "진 웹스터 (1876~1916)", mentor: "주디 애벗",
+        summary: "고아원에서 자란 소녀 제루샤(주디) 애벗은 이름을 밝히지 않는 후원자 '존 스미스'의 도움으로 대학에 진학해 매달 성장의 기록을 편지로 보냅니다.\n\n스스로의 노력과 유머로 당당한 작가로 성장한 주디가 마침내 키다리 아저씨의 정체를 마주하는 순간, 조건 없는 후원과 주체적 자립의 아름다움을 전합니다." },
+      { id: 87, category: "관계", title: "비밀의 화원", author: "프랜시스 호지슨 버넷 (1849~1924)", mentor: "디콘",
+        summary: "부모를 잃고 영국의 음산한 대저택으로 보내진 심술궂고 병약한 소녀 메리는 10년간 굳게 닫혀 있던 '비밀의 화원' 열쇠를 발견합니다.\n\n자연을 사랑하는 소년 디콘, 방 안에 갇혀 죽음의 공포에 떨던 사촌 콜린과 함께 화원의 죽어가는 장미들을 되살리면서, 아이들의 몸과 마음도 함께 치유되는 기적을 그립니다." },
+      { id: 88, category: "관계", title: "소공자", author: "프랜시스 호지슨 버넷 (1849~1924)", mentor: "세드릭",
+        summary: "뉴욕의 서민가에서 다정하게 자란 소년 세드릭이 영국 백작가의 유일한 상속자가 되어, 냉혹하고 완고한 할아버지 도린코트 백작과 함께 살게 됩니다.\n\n세드릭이 할아버지를 세상에서 가장 훌륭하고 따뜻한 분이라고 진심으로 믿어주자, 차가웠던 백작마저 손자의 신뢰에 부응하기 위해 자비로운 영주로 변해가는 이야기입니다." },
+      { id: 89, category: "관계", title: "플랜더스의 개", author: "위다 (1839~1908)", mentor: "네로",
+        summary: "벨기에 앤트워프의 가난한 소년 네로와 충직한 늙은 개 파트라슈는 우유 수레를 끌며 서로를 의지해 살아갑니다.\n\n화가의 꿈을 품었던 네로가 억울한 누명과 가난 속에 성당의 루벤스 그림 앞에서 파트라슈와 서로를 끌어안은 채 평온히 눈을 감는 마지막 장면은, 세상의 냉혹함 너머에 있는 순수한 영혼의 우정을 전합니다." },
+      { id: 90, category: "관계", title: "마지막 잎새", author: "오 헨리 (1862~1910)", mentor: "베어먼 화가",
+        summary: "폐렴에 걸려 삶의 의지를 잃은 젊은 화가 존시는 창밖 담쟁이덩굴의 마지막 잎새가 떨어지면 자신도 죽을 것이라 믿습니다.\n\n거친 비바람이 몰아치던 밤, 평생 걸작을 꿈꾸던 이웃집 늙은 화가 베어먼은 차가운 빗속에서 벽에 진짜 같은 잎새 하나를 그려 넣고 폐렴으로 세상을 떠납니다. 한 생명을 살리기 위해 바친 숭고한 희생의 걸작을 보여줍니다." },
+      { id: 91, category: "관계", title: "크리스마스 선물", author: "오 헨리 (1862~1910)", mentor: "델라와 짐",
+        summary: "가난하지만 서로를 깊이 사랑하는 젊은 부부 델라와 짐은 크리스마스 선물을 사기 위해, 델라는 자신의 아름다운 긴 머리카락을 잘라 팔아 짐의 금시계 줄을 사고, 짐은 소중한 금시계를 팔아 델라의 머리빗을 삽니다.\n\n당장 쓸 수 없게 된 선물 앞에서 두 사람은 물질보다 값진 서로의 진심을 확인하며 세상에서 가장 지혜로운 동방박사가 됩니다." },
+      { id: 92, category: "관계", title: "로미오와 줄리엣", author: "윌리엄 셰익스피어 (1564~1616)", mentor: "로렌스 수사",
+        summary: "오랜 원수지간인 베로나의 몬태규 가문과 캐퓰릿 가문의 젊은 연인 로미오와 줄리엣이 첫눈에 운명적인 사랑에 빠져 비밀리에 결혼합니다.\n\n가문의 증오와 엇갈린 전령의 비극 속에 두 젊은 연인이 죽음으로 사랑을 증명하고, 그 비극 앞에서야 비로소 두 가문이 화해의 손을 맞잡는 불멸의 비극입니다." },
+      { id: 93, category: "관계", title: "명상록", author: "마르쿠스 아우렐리우스 (121~180)", mentor: "아우렐리우스",
+        summary: "로마 제국의 황제 마르쿠스 아우렐리우스가 전장의 차가운 막사 속에서 남을 가르치기 위해서가 아니라 오직 자기 자신을 다잡기 위해 기록한 내면의 일기입니다.\n\n'너를 괴롭히는 것은 사건 자체가 아니라 그 사건에 대한 너의 판단이다.' 타인의 악의와 세상의 소음에 휘둘리지 않고 내 안의 단단한 성채로 돌아오는 스토아 철학의 지혜를 전합니다." },
+      { id: 94, category: "관계", title: "니코마코스 윤리학", author: "아리스토텔레스 (기원전 384~322)", mentor: "아리스토텔레스",
+        summary: "인간 삶의 궁극적인 목적인 '행복(에우다이모니아)'에 이르기 위해 무엇이 필요한지 탐구한 윤리학의 고전입니다.\n\n지나침과 모자람 사이의 균형점인 '중용'의 덕목을 실천하고, 서로의 선함을 북돋아 주는 진정한 우정을 가꿀 때 인간다운 탁월함이 완성됨을 일깨웁니다." },
+      { id: 95, category: "관계", title: "논어", author: "공자 (기원전 551~479)", mentor: "공자",
+        summary: "공자와 제자들이 나눈 대화와 삶의 지혜를 담은 동양 인문학의 뿌리입니다.\n\n'내가 원하지 않는 바를 남에게 베풀지 말라(기소불욕 물시어인).' 타인을 향한 따뜻한 배려(인)와 스스로를 돌아보는 배움의 기쁨을 통해, 흔들리는 세상 속에서 군자다운 품격을 지키는 법을 전합니다." },
+      { id: 96, category: "관계", title: "맹자", author: "맹자 (기원전 372~289)", mentor: "맹자",
+        summary: "우물에 빠지려는 어린아이를 보면 누구나 조건 없이 달려가 구하려는 '측은지심'을 근거로, 인간 본성에는 선한 씨앗(성선설)이 깃들어 있음을 역설한 고전입니다.\n\n이익(利)보다 의로움(義)을 앞세우고, 백성을 나라의 근본으로 삼는 왕도 정치를 통해 인간다운 도리를 일깨웁니다." },
+      { id: 97, category: "관계", title: "채근담", author: "홍자성 (명나라)", mentor: "홍자성",
+        summary: "'사람이 풀뿌리를 씹을 수 있다면 세상의 모든 일을 이룰 수 있다.' 화려한 성취와 번잡한 인간관계 속에서 마음을 비우고 절제하며 살아가는 처세와 수양의 잠언집입니다.\n\n남의 허물은 덮어주고 자신의 잘못은 엄격히 돌아보며, 맑은 바람과 밝은 달처럼 고요한 내면을 가꾸는 지혜를 전합니다." },
+      { id: 98, category: "관계", title: "심청전", author: "작자 미상 (조선시대 고전)", mentor: "심청",
+        summary: "앞을 보지 못하는 아버지 심봉사의 눈을 뜨게 하기 위해 공양미 삼백 석에 몸을 팔아 거친 인당수 바다에 뛰어든 효녀 심청의 이야기입니다.\n\n지극한 효심에 감동한 용왕의 도움으로 연꽃 속에 실려 세상에 돌아와 황후가 되고, 맹인 잔치에서 극적으로 아버지와 재회하며 심봉사가 눈을 뜨는 감동적인 한국 고전입니다." },
+      { id: 99, category: "관계", title: "메밀꽃 필 무렵", author: "이효석 (1907~1942)", mentor: "허 생원",
+        summary: "평생 장돌뱅이로 떠돌며 살아온 왼손잡이 허 생원은 소금을 뿌린 듯 하얗게 핀 달밤의 메밀밭 길을 걸으며 젊은 날 봉평 물레방앗간에서 단 한 번 스쳤던 처녀와의 아련한 추억을 떠올립니다.\n\n동행하던 젊은 장돌뱅이 동이가 자신과 똑같은 왼손잡이임을 발견하며 피붙이의 정을 확인하는 서정적인 한국 현대단편의 백미입니다." },
+      { id: 100, category: "관계", title: "동백꽃", author: "김유정 (1908~1937)", mentor: "점순이",
+        summary: "소작농의 아들 '나'는 마름집 딸 점순이가 건넨 감자를 눈치 없이 거절했다가, 앙심을 품은 점순이의 수탉 괴롭힘에 시달립니다.\n\n화를 참지 못해 점순이네 큰 수탉을 때려죽이고 울음을 터뜨린 '나'를 점순이가 감싸 안으며 노란 동백꽃(생강나무 꽃) 속으로 함께 쓰러지는 장면을 통해, 서툰 청춘의 풋풋한 사랑과 해학을 그려냅니다." }
     ];
 
     const BOOKS = [
@@ -1077,7 +1146,7 @@
         title: item.title,
         author: item.author,
         tagline: `“${item.title} 속 결정적 갈림길에서, 당신이라면 어떤 선택을 내리시겠습니까?”`,
-        summary: `${item.author}의 불멸의 고전 《${item.title}》는 인간 내면의 ${item.category}와 삶의 본질적 선택을 깊이 있게 탐구한 순수 퍼블릭 도메인 명작입니다.`,
+        summary: item.summary,
         characters: `주인공(갈등의 중심에 선 당신), ${item.mentor}(내면의 거울이 되어주는 핵심 인물), 그리고 시대의 통념과 현실의 벽.`,
         point: `수백 년의 세월을 견뎌낸 고전의 질문을 오늘 나의 현실에 비추어 보며, 내가 가장 소중히 여기는 가치가 무엇인지 발견합니다.`,
         mentorName: item.mentor,
@@ -1105,29 +1174,29 @@
     ];
 
     /* =====================================================================
-       3. 티스토리 · 블로그 홍보 원고 20선 전체 (관리자 전용 복사 지원)
+       3. 티스토리 · 블로그 홍보 원고 20선 풀버전 (관리자 전용 복사 지원)
        ===================================================================== */
     const BLOG_POSTS = [
-      { id: 1, bookId: 1, category: "I. 자아와 존재", title: "1편. 《어린 왕자》 — 어른이 된 나는 왜 길들이는 일을 두려워하게 되었을까?", date: "2026. 12. 01.", body: "우리는 매일 수많은 사람과 스치지만, 정작 마음을 내어주어 '길들이는' 일 앞에서는 한 걸음 물러섭니다. 상처받을까 봐, 혹은 책임을 져야 할까 봐서죠.\n\n《어린 왕자》 속 여우는 말합니다. \"네가 나를 길들인다면 우리는 서로에게 이 세상에 단 하나뿐인 존재가 될 거야.\"\n\n만약 당신이 어린 왕자라면, 소행성의 장미를 떠나보낸 뒤 사막에서 만난 여우에게 어떤 대답을 건네시겠습니까? 두꺼운 책을 펼치기 부담스럽다면 30초 핵심 줄거리로 맥락을 훑고, 직접 주인공이 되어 나의 관계 심리를 확인해 보세요." },
-      { id: 2, bookId: 2, category: "I. 자아와 존재", title: "2편. 《데미안》 — 남들이 정해준 정답이라는 알을 깨고 나올 용기", date: "2026. 12. 01.", body: "\"새는 알에서 나오려고 투쟁한다. 알은 세계다.\" 학창 시절 밑줄 그었던 이 문장이 유독 무겁게 다가오는 날이 있습니다.\n\n남들이 좋다는 직장, 남들이 정해준 기준에 나를 맞추느라 정작 '내가 진짜 원하는 삶'의 목소리를 끄고 살지는 않으셨나요?\n\n싱클레어가 되어 크로머의 협박과 데미안의 질문 앞에서 직접 선택을 내려보세요. 당신 안의 이성 지수와 감정 지수가 어떤 균형을 이루고 있는지, 잠들어 있던 내면이 켜지는 경험을 만나실 수 있습니다." },
-      { id: 3, bookId: 3, category: "II. 양심과 정의", title: "3편. 《레 미제라블》 — 나의 모든 명예가 무너져도 무고한 한 사람을 살릴 수 있을까?", date: "2026. 12. 01.", body: "빵 한 조각을 훔친 죄로 19년을 복역한 장 발장은 미리엘 주교의 은촛대를 통해 새로운 삶을 얻고, 존경받는 시장의 자리까지 오릅니다.\n\n하지만 자신과 닮은 무고한 노인이 '장 발장'으로 오인받아 종신형을 선고받으려 할 때, 그는 인생 최대의 선택 앞에 섭니다.\n\n당신이 장 발장이라면 법정의 문을 열고 진실을 외치시겠습니까, 아니면 더 많은 이들을 지키기 위해 침묵하시겠습니까?" },
-      { id: 4, bookId: 4, category: "II. 양심과 정의", title: "4편. 《죄와 벌》 — 그럴듯한 논리로 포장해도 결코 속일 수 없는 한 가지", date: "2026. 12. 01.", body: "\"사회에 해악을 끼치는 존재를 제거하는 것은 정당한가?\" 라스콜니코프는 완벽해 보이는 논리로 스스로를 설득했지만, 정작 그를 무너뜨린 것은 경찰의 수사가 아니라 자기 안의 양심이었습니다.\n\n고전 속 심리 드라마를 통해 내 안의 이성과 감정이 어떻게 충돌하는지 직접 체험해 보세요." },
-      { id: 5, bookId: 5, category: "III. 욕망과 그림자", title: "5편. 《지킬 박사와 하이드》 — 착한 사람으로만 살려다 내 안에 괴물을 키우고 있진 않나요?", date: "2026. 12. 01.", body: "타인의 기대에 부응하기 위해 화와 욕망을 억누르기만 할 때, 우리 내면의 그림자는 보이지 않는 곳에서 몸집을 키웁니다.\n\n지킬 박사의 실험실에 직접 들어가, 억눌린 그림자와 화해하는 법을 마주해 보세요." },
-      { id: 6, bookId: 6, category: "III. 욕망과 그림자", title: "6편. 《위대한 개츠비》 — 지나간 과거의 환상을 붙잡느라 오늘을 소진하고 있진 않나요?", date: "2026. 12. 01.", body: "강 건너 초록빛 불빛을 향해 손을 뻗던 개츠비의 순수함과 허영. 우리가 붙잡고 있는 욕망의 실체를 고전 속 선택으로 마주해 보세요." },
-      { id: 7, bookId: 7, category: "IV. 관계와 지혜", title: "7편. 《오만과 편견》 — 첫인상이라는 색안경 너머의 진심을 보는 법", date: "2026. 12. 01.", body: "우리는 종종 타인의 짧은 말 한마디로 그 사람의 전부를 판단하곤 합니다. 엘리자베스와 다아시가 서로의 오만과 편견을 거두어낸 순간처럼, 오늘 내 인간관계를 가로막고 있는 편견은 무엇인지 점검해 보세요." },
-      { id: 8, bookId: 8, category: "IV. 관계와 지혜", title: "8편. 《크리스마스 캐럴》 — 바쁘고 차가운 일상 속에서 잃어버린 온기를 되찾는 밤", date: "2026. 12. 01.", body: "계산과 효율만 쫓던 스크루지가 과거·현재·미래의 유령을 만나 깨달은 삶의 진짜 온기. 오늘 밤 당신의 마음속 빗장을 열어보세요." },
-      { id: 9, bookId: 9, category: "I. 자아와 존재", title: "9편. 《변신》 — 어느 날 갑자기 쓸모를 잃어버린다면, 나는 여전히 나일 수 있을까?", date: "2026. 12. 01.", body: "가족을 부양하던 성실한 영업사원 그레고르 잠자가 어느 날 아침 한 마리 벌레로 변했을 때, 가장 먼저 변한 것은 세상의 태도였습니다. 존재의 가치를 되묻는 카프카의 질문 앞에 서 보세요." },
-      { id: 10, bookId: 10, category: "I. 자아와 존재", title: "10편. 《싯다르타》 — 남의 가르침이 아니라 내 상처와 강물에서 배우는 삶의 지혜", date: "2026. 12. 01.", body: "완벽한 깨달음을 찾아 떠났던 청년 싯다르타가 세속의 욕망과 고통을 모두 통과한 뒤 뱃사공 바수데바 곁에서 들은 강물의 노래를 만나보세요." },
-      { id: 11, bookId: 13, category: "I. 자아와 존재", title: "11편. 《인간 실격》 — 타인에게 미움받지 않으려 광대 노릇을 멈추지 못했던 날들", date: "2026. 12. 01.", body: "사람들이 두려워 억지로 웃음을 지으며 광대 연기를 계속했던 요조의 고백. 타인의 시선에서 벗어나 솔직한 나를 마주하는 시간입니다." },
-      { id: 12, bookId: 15, category: "I. 자아와 존재", title: "12편. 《마음》 — 인간은 평소엔 선량하다가도 결정적 순간에 이기적으로 변할까?", date: "2026. 12. 01.", body: "나쓰메 소세키가 던진 서늘하고도 깊은 인간 내면의 고독과 죄책감. 선생님의 유서 앞에 선 당신의 선택을 확인해 보세요." },
-      { id: 13, bookId: 17, category: "I. 자아와 존재", title: "13편. 《월든》 — 남들의 속도에 휩쓸리지 않고 나만의 호숫가에서 깨어 사는 법", date: "2026. 12. 01.", body: "월든 호숫가에 작은 오두막을 짓고 삶의 본질만을 남겼던 헨리 데이비드 소로처럼, 지금 내 삶에서 덜어내야 할 거품은 무엇인지 돌아보세요." },
-      { id: 14, bookId: 21, category: "I. 자아와 존재", title: "14편. 《돈 키호테》 — 모두가 불가능하다며 비웃을 때, 나만의 풍차를 향해 달릴 용기", date: "2026. 12. 01.", body: "현실 감각 없는 몽상가라 손가락질받으면서도 끝까지 신념과 낭만을 지킨 돈 키호테의 여정 속에서 잠든 열정을 깨워보세요." },
-      { id: 15, bookId: 32, category: "II. 양심과 정의", title: "15편. 《몬테크리스토 백작》 — 억울한 배신 앞에서 복수의 칼을 쥘 것인가, 용서할 것인가", date: "2026. 12. 01.", body: "14년의 억울한 감옥살이 끝에 막대한 부를 손에 넣은 에드몽 당테스. 당신이 그의 자리에 선다면 어떤 결말을 쓰시겠습니까?" },
-      { id: 16, bookId: 36, category: "II. 양심과 정의", title: "16편. 《사람은 무엇으로 사는가》 — 인간을 살아가게 하는 세 가지 질문에 대한 톨스토이의 답", date: "2026. 12. 01.", body: "사람의 마음속에는 무엇이 있는가, 사람에게 허락되지 않은 것은 무엇인가, 사람은 무엇으로 사는가. 톨스토이의 따뜻한 우화 속으로 들어가 보세요." },
-      { id: 17, bookId: 43, category: "II. 양심과 정의", title: "17편. 《소크라테스의 변명》 — 목숨을 구하기 위해 신념을 꺾을 것인가, 진리를 택할 것인가", date: "2026. 12. 01.", body: "\"성찰하지 않는 삶은 살 가치가 없다.\" 아테네 법정 한가운데 선 소크라테스의 당당한 선택을 직접 경험해 보세요." },
-      { id: 18, bookId: 55, category: "III. 욕망과 그림자", title: "18편. 《도리언 그레이의 초상》 — 겉모습은 영원히 젊지만 내면의 초상화가 일그러진다면", date: "2026. 12. 01.", body: "쾌락과 영원한 아름다움을 쫓는 대신 영혼을 팔아버린 청년의 비극. 오늘 내 마음의 초상화는 어떤 표정을 짓고 있나요?" },
-      { id: 19, bookId: 80, category: "IV. 관계와 지혜", title: "19편. 《이반 일리치의 죽음》 — 삶의 마지막 문턱에서야 깨달은 ‘제대로 산다는 것’의 의미", date: "2026. 12. 01.", body: "성공과 체면만 쫓아 살던 판사 이반 일리치가 죽음 앞에서 마주한 진실. 지금 내 곁의 소중한 사람들을 다시 바라보게 합니다." },
-      { id: 20, bookId: 93, category: "IV. 관계와 지혜", title: "20편. 《명상록》 — 흔들리는 세상 속에서 나만의 단단한 내면의 성채를 세우는 법", date: "2026. 12. 01.", body: "로마 황제 마르쿠스 아우렐리우스가 전장의 막사 속에서 스스로에게 건넨 고요한 위로의 문장들을 만나보세요." }
+      { id: 1, bookId: 1, category: "I. 자아와 존재", title: "1편. 《어린 왕자》 — 어른이 된 나는 왜 누군가를 ‘길들이는 일’을 두려워하게 되었을까?", date: "2026. 12. 01.", body: "우리는 매일 수많은 사람과 스치고, 메시지를 주고받으며 연결되어 있다고 느낍니다. 하지만 정작 내 마음의 빗장을 열고 누군가를 깊이 '길들이는' 일 앞에서는 한 걸음 물러섭니다. 상처받을까 봐, 기대했다가 실망할까 봐, 혹은 그 관계에 따르는 책임을 져야 할까 봐서죠.\n\n《어린 왕자》 속 여우는 어린 왕자에게 이렇게 말합니다.\n\"네가 나를 길들인다면 우리는 서로에게 이 세상에 단 하나뿐인 존재가 될 거야. 네가 오후 네 시에 온다면 나는 세 시부터 행복해지기 시작할 거야.\"\n\n어린 왕자는 자신의 작은 별 B612에 두고 온 자존심 강한 장미 한 송이를 떠올리며, 수천 송이의 장미가 피어 있는 정원 앞에서도 \"너희는 아름답지만 비어 있어. 아무도 너희를 위해 죽을 수는 없으니까\"라고 말합니다. 우리가 진짜 소중하게 여기는 것은 그 대상이 완벽해서가 아니라, 내가 그에게 쏟은 시간과 마음 때문이라는 사실을 깨달은 것이죠.\n\n두꺼운 책을 처음부터 끝까지 펼치기 부담스럽다면, 먼저 핵심 줄거리 요약으로 작품의 맥락을 훑어본 뒤 직접 어린 왕자가 되어보세요. 소행성의 장미와 이별할 때, 숫자와 권력에만 매달리는 어른들의 별을 지날 때, 그리고 사막에서 여우의 제안을 받을 때 당신이라면 어떤 선택을 내리시겠습니까? 당신의 선택을 따라가다 보면 지금 내 마음속 관계의 온도와 잠들어 있던 진심이 환하게 켜집니다." },
+      { id: 2, bookId: 2, category: "I. 자아와 존재", title: "2편. 《데미안》 — 남들이 정해준 ‘정답’이라는 알을 깨고 나올 용기", date: "2026. 12. 01.", body: "\"새는 알에서 나오려고 투쟁한다. 알은 세계다. 태어나려는 자는 하나의 세계를 깨뜨려야 한다.\"\n\n학창 시절 교과서나 독서 노트에 한 번쯤 밑줄 그었던 문장이 유독 무겁게 다가오는 날이 있습니다. 남들이 좋다고 말하는 직장, 남들이 정해준 성공의 기준, 부모와 사회가 기대하는 '착하고 무난한 사람'이라는 안전한 알 속에 나를 맞추느라 정작 '내가 진짜 원하는 삶'의 목소리를 끄고 살지는 않으셨나요?\n\n헤르만 헤세의 《데미안》은 선하고 평온한 부모님의 세계에서 자라던 소년 에밀 싱클레어가 거친 현실의 어둠과 거짓말의 공포(크로머)를 마주한 뒤, 신비로운 친구 막스 데미안을 만나 스스로의 내면을 깨고 독립된 한 인간으로 걸어 나오는 성장기입니다. 데미안은 싱클레어에게 남들이 만들어 놓은 도덕과 편견을 그대로 삼키지 말고, 빛과 어둠을 동시에 품은 자기 안의 진짜 신(아브락사스)을 마주하라고 일깨웁니다.\n\n지금 《데미안》 속 싱클레어가 되어 크로머의 협박과 데미안의 낯선 질문 앞에서 직접 선택을 내려보세요. 객관식 선택뿐만 아니라 나만의 결단을 직접 적어 넣는 '제3의 선택'을 마치고 나면, 당신 안의 이성적 성찰 지수와 감정적 공명 지수가 어떤 균형을 이루고 있는지 리포트로 확인할 수 있습니다." },
+      { id: 3, bookId: 3, category: "II. 양심과 정의", title: "3편. 《레 미제라블》 — 나의 모든 명예가 무너져도 무고한 한 사람을 살릴 수 있을까?", date: "2026. 12. 01.", body: "빵 한 조각을 훔친 죄로 무려 19년간 차가운 감옥에서 옥살이를 한 장 발장은 세상에 대한 증오만으로 가득 차 있었습니다. 출소 후에도 모든 문전에서 쫓겨나던 그를 유일하게 따뜻이 맞아준 미리엘 주교는, 장 발장이 은식기를 훔쳐 달아나다 붙잡혀 왔을 때조차 \"내가 선물로 준 것\"이라며 은촛대까지 내어줍니다. 조건 없는 용서 한 번이 한 인간의 영혼을 송두리째 바꾼 순간입니다.\n\n그날 이후 장 발장은 성실한 사업가이자 수많은 가난한 이웃을 먹여 살리는 존경받는 시장 마들렌으로 거듭납니다. 그런데 바로 그 순간, 인생 최대의 시험이 찾아옵니다. 자신과 닮은 어느 힘없는 노인이 '장 발장'으로 오인받아 종신형을 선고받으려 하는 것입니다. 내가 법정에 나가 진실을 밝히면 무고한 노인은 살지만, 내가 일군 모든 명예와 가난한 노동자들의 일터는 한순간에 무너집니다.\n\n당신이 장 발장이라면 법정의 문을 열고 \"내가 바로 장 발장입니다\"라고 외치시겠습니까, 아니면 더 많은 이들을 지키기 위해 침묵하시겠습니까? 빅토르 위고가 던진 양심의 질문을 직접 마주해 보세요." },
+      { id: 4, bookId: 4, category: "II. 양심과 정의", title: "4편. 《죄와 벌》 — 그럴듯한 논리로 포장해도 결코 속일 수 없는 한 가지", date: "2026. 12. 01.", body: "\"사회에 해악만 끼치는 탐욕스러운 존재를 제거하고, 그 돈으로 수천 명의 가난한 젊은이들을 살린다면 그것은 죄일까, 아니면 위대한 선일까?\"\n\n도스토옙스키의 《죄와 벌》 속 가난한 대학생 라스콜니코프는 인간을 '법과 도덕을 지켜야 하는 평범한 다수'와 '새로운 시대를 열기 위해 기존 도덕을 뛰어넘을 권리가 있는 비범한 소수'로 나누는 위험한 이론에 빠집니다. 그는 스스로가 비범한 인간임을 증명하려 전당포 노파를 살해하지만, 정작 그를 무너뜨린 것은 경찰의 수사망이 아니라 지독한 고독과 자기 안의 양심이었습니다.\n\n아무리 치밀한 논리와 대의명분으로 스스로를 설득하려 해도, 인간의 영혼은 타인을 수단으로 삼는 순간 가장 깊은 지옥에 갇히게 됩니다. 고통 속에서 진심을 건네는 소냐의 목소리 앞에서 라스콜니코프가 되어 직접 선택을 내려보세요. 오늘 내 마음속 합리화와 진짜 양심의 경계를 선명하게 비추어 줍니다." },
+      { id: 5, bookId: 5, category: "III. 욕망과 그림자", title: "5편. 《지킬 박사와 하이드》 — 착한 사람으로만 살려다 내 안에 괴물을 키우고 있진 않나요?", date: "2026. 12. 01.", body: "사회적 평판과 도덕적 기준에 맞추기 위해 늘 웃는 얼굴을 유지하고, 내 안의 분노와 욕망을 억누르기만 하며 살아온 적이 있으신가요? 로버트 루이스 스티븐슨의 《지킬 박사와 하이드》는 단순한 공포 괴기 소설이 아니라, 우리 모두가 품고 있는 '이중성과 억압된 그림자'를 날카롭게 해부한 심리 드라마입니다.\n\n존경받는 의사 헨리 지킬은 인간 내면의 선과 악을 약물로 분리해 낼 수 있다고 믿었습니다. 처음에는 '하이드'라는 별개의 인격 뒤에서 누구의 눈치도 보지 않는 해방감을 즐겼지만, 시간이 흐를수록 약물 없이도 하이드가 튀어나와 지킬의 삶을 집어삼키기 시작합니다. 내면의 어두운 그림자를 인정하고 통합하지 못한 채 억압하기만 할 때 어떤 비극이 찾아오는지, 지킬 박사의 실험실에서 직접 경험해 보세요." },
+      { id: 6, bookId: 6, category: "III. 욕망과 그림자", title: "6편. 《위대한 개츠비》 — 지나간 과거의 환상을 붙잡느라 오늘을 소진하고 있진 않나요?", date: "2026. 12. 01.", body: "매일 밤 뉴욕 롱아일랜드의 대저택에서 화려한 불꽃놀이와 호화 파티를 열던 남자, 제이 개츠비. 정작 그는 술 한 잔 입에 대지 않은 채 어두운 부두 끝에 홀로 서서 강 건너편 데이지의 집에서 반짝이는 초록빛 불빛만을 바라봅니다. 가난 때문에 놓쳤던 5년 전 첫사랑을 되찾기 위해, 그는 시간을 되돌릴 수 있다고 믿었습니다.\n\n친구 닉 캐러웨이가 \"개츠비, 과거는 되돌릴 수 없네\"라고 말할 때, 개츠비는 \"과거를 왜 못 돌려! 물론 돌릴 수 있어!\"라고 외칩니다. 하지만 화려한 환상이 걷힌 자리에 남은 것은 공허한 신기루와 고독이었습니다. 혹시 우리 역시 이미 지나간 과거의 영광이나 타인의 인정이라는 초록빛 불빛을 쫓느라 지금 내 곁의 소중한 오늘을 소진하고 있지는 않을까요?" },
+      { id: 7, bookId: 7, category: "IV. 관계와 지혜", title: "7편. 《오만과 편견》 — 첫인상이라는 색안경 너머의 진심을 보는 법", date: "2026. 12. 01.", body: "우리는 누군가를 처음 만난 지 불과 몇 초 만에 그 사람의 성격과 됨됨이를 단정 짓곤 합니다. 제인 오스틴의 《오만과 편견》은 총명하고 자존심 강한 엘리자베스 베넷과 무뚝뚝하지만 깊은 책임감을 지닌 귀족 다아시가 서로에 대한 '오만'과 '편견'을 걷어내고 진정한 존중에 이르는 과정을 섬세하게 그려냅니다.\n\n무도회에서 들은 차가운 한마디 때문에 다아시를 냉혹한 인물로 규정했던 엘리자베스는, 그의 장문의 편지와 묵묵한 선행을 마주하며 자신이 얼마나 달콤한 거짓말(위컴)에 속고 색안경을 쓰고 있었는지 정직하게 인정합니다. 내 자존심을 꺾고 나의 편견을 인정할 용기가 있을 때 비로소 진짜 인연이 시작됩니다." },
+      { id: 8, bookId: 8, category: "IV. 관계와 지혜", title: "8편. 《크리스마스 캐럴》 — 바쁘고 차가운 일상 속에서 잃어버린 온기를 되찾는 밤", date: "2026. 12. 01.", body: "돈과 계산 외에는 아무것도 믿지 않던 구두쇠 스크루지에게 크리스마스는 그저 빚을 갚아야 할 청구서 날일 뿐이었습니다. 그런 그에게 찾아온 과거·현재·미래의 세 유령은 돈에 눈이 멀어 사랑하는 연인을 떠나보내던 젊은 날의 모습과, 가난 속에서도 서로를 아끼는 서기 크래칫 가족의 저녁 식탁, 그리고 아무도 슬퍼하지 않는 차가운 미래의 묘비를 차례로 보여줍니다.\n\n찰스 디킨스의 《크리스마스 캐럴》은 우리가 매일 바쁘다는 핑계로 닫아건 마음의 빗장을 열게 합니다. 아직 우리에게 '오늘'이라는 시간이 남아 있을 때, 스크루지가 되어 내 삶의 온도를 바꾸는 선택을 내려보세요." },
+      { id: 9, bookId: 9, category: "I. 자아와 존재", title: "9편. 《변신》 — 어느 날 갑자기 쓸모를 잃어버린다면, 나는 여전히 나일 수 있을까?", date: "2026. 12. 01.", body: "가족의 빚을 갚기 위해 하루도 쉬지 않고 일하던 성실한 영업사원 그레고르 잠자가 어느 날 아침 잠에서 깨어나 한 마리 거대한 갑충으로 변해 있습니다. 충격적인 것은 벌레가 된 그의 몸보다, 그가 더 이상 돈을 벌어오지 못하게 되자 급격히 차가워지는 가족들의 태도입니다.\n\n프란츠 카프카의 《변신》은 성과와 쓸모로 인간의 가치를 매기는 현대 사회에 서늘한 질문을 던집니다. 만약 내게서 직함과 수입, 역할을 모두 떼어낸다면 나는 여전히 나 자신으로 존재할 수 있을까요?" },
+      { id: 10, bookId: 10, category: "I. 자아와 존재", title: "10편. 《싯다르타》 — 남의 가르침이 아니라 내 상처와 강물에서 배우는 삶의 지혜", date: "2026. 12. 01.", body: "모든 것을 갖춘 브라만의 아들로 태어나 완벽한 깨달음을 찾아 떠났던 청년 싯다르타는 위대한 스승 고타마 붓다를 만나고도 \"깨달음은 말이나 가르침으로 전달될 수 없으며 오직 스스로 겪어내야 한다\"며 다시 길 위로 나섭니다. 세속의 부와 사랑, 욕망과 절망의 바닥까지 모두 통과한 뒤 뱃사공 바수데바 곁에서 듣게 된 강물의 노래는 삶의 모든 순간이 연결되어 있음을 일깨웁니다." },
+      { id: 11, bookId: 13, category: "I. 자아와 존재", title: "11편. 《인간 실격》 — 타인에게 미움받지 않으려 광대 노릇을 멈추지 못했던 날들", date: "2026. 12. 01.", body: "다자이 오사무의 《인간 실격》 속 주인공 오바 요조는 인간이라는 존재가 너무 두려워, 사람들에게 미움받지 않기 위해 일부러 우스꽝스러운 광대 연기를 하며 살아갑니다. \"부끄럼 많은 생애를 보냈습니다\"라는 고백 뒤에는, 타인의 눈치를 보느라 단 한 번도 솔직한 내 마음을 꺼내 보이지 못했던 현대인의 외로움이 겹쳐집니다." },
+      { id: 12, bookId: 15, category: "I. 자아와 존재", title: "12편. 《마음》 — 인간은 평소엔 선량하다가도 결정적 순간에 이기적으로 변할까?", date: "2026. 12. 01.", body: "나쓰메 소세키의 《마음》은 존경받던 '선생님'이 평생 가슴속에 묻어두었던 젊은 날의 배신과 죄책감을 유서로 남기며 인간 본성의 민낯을 비추는 걸작입니다. 평소에는 누구보다 도덕적이고 선량한 사람도 사랑과 욕망이 걸린 결정적 순간 앞에서는 가장 친한 벗의 등을 떠밀 수 있다는 서늘한 진실 앞에서 당신은 어떤 선택을 내리시겠습니까?" },
+      { id: 13, bookId: 17, category: "I. 자아와 존재", title: "13편. 《월든》 — 남들의 속도에 휩쓸리지 않고 나만의 호숫가에서 깨어 사는 법", date: "2026. 12. 01.", body: "헨리 데이비드 소로는 남들이 당연하게 여기는 소유와 경쟁의 삶에서 벗어나 매사추세츠주 월든 호숫가에 직접 통나무집을 짓고 2년 2개월간 자급자족하며 살아갑니다. \"나는 숲속으로 들어갔다. 인생을 의도적으로 살아보기 위해서였다.\" 지금 내 삶에서 덜어내야 할 불필요한 소음과 거품은 무엇인지 돌아보세요." },
+      { id: 14, bookId: 21, category: "I. 자아와 존재", title: "14편. 《돈 키호테》 — 모두가 불가능하다며 비웃을 때, 나만의 풍차를 향해 달릴 용기", date: "2026. 12. 01.", body: "낡은 갑옷과 비루먹은 말 로시난테를 타고 거대한 풍차를 향해 돌진하는 돈 키호테를 보며 세상은 미쳤다고 손가락질합니다. 하지만 현실의 계산만 따지던 시종 산초 판사조차 점차 그의 순수한 신념과 낭만에 물들어 갑니다. 세상의 비웃음 앞에서도 내가 믿는 가치를 끝까지 지켜낼 용기가 당신 안에 살아 있나요?" },
+      { id: 15, bookId: 32, category: "II. 양심과 정의", title: "15편. 《몬테크리스토 백작》 — 억울한 배신 앞에서 복수의 칼을 쥘 것인가, 용서할 것인가", date: "2026. 12. 01.", body: "결혼식 날 친구들의 모함으로 누명을 쓰고 14년간 절해고도의 지하 감옥에 갇혔던 젊은 선원 에드몽 당테스. 감옥에서 만난 파리아 신부의 가르침과 막대한 보물을 손에 넣은 그는 '몬테크리스토 백작'이 되어 세상으로 돌아옵니다. 복수의 끝에서 무고한 생명까지 다치는 비극을 목격한 순간, 당신이라면 칼을 거두고 용서를 택하시겠습니까?" },
+      { id: 16, bookId: 36, category: "II. 양심과 정의", title: "16편. 《사람은 무엇으로 사는가》 — 인간을 살아가게 하는 세 가지 질문에 대한 톨스토이의 답", date: "2026. 12. 01.", body: "구두장이 세묜이 추위에 떨던 낯선 나그네 미하일을 집으로 데려와 빵과 외투를 나누어 주면서 시작되는 톨스토이의 아름다운 우화. 사람의 마음속에는 무엇이 있는지, 사람에게 허락되지 않은 것은 무엇인지, 그리고 사람은 결국 무엇으로 살아가는지 따뜻한 질문의 여정을 함께 떠나보세요." },
+      { id: 17, bookId: 43, category: "II. 양심과 정의", title: "17편. 《소크라테스의 변명》 — 목숨을 구하기 위해 신념을 꺾을 것인가, 진리를 택할 것인가", date: "2026. 12. 01.", body: "아테네 법정에서 사형 선고를 앞둔 소크라테스는 목숨을 구걸하거나 추방을 택하는 대신, \"성찰하지 않는 삶은 살 가치가 없다\"며 마지막 순간까지 진리와 양심의 편에 섭니다. 타협하면 살 수 있는 순간에도 끝까지 지켜야 할 나만의 원칙은 무엇인지 마주해 보세요." },
+      { id: 18, bookId: 55, category: "III. 욕망과 그림자", title: "18편. 《도리언 그레이의 초상》 — 겉모습은 영원히 젊지만 내면의 초상화가 일그러진다면", date: "2026. 12. 01.", body: "자신의 초상화가 대신 늙고 추해지는 대신 자신은 영원한 젊음과 쾌락을 누리길 소원했던 청년 도리언 그레이. 세상 앞에서는 여전히 천사 같은 얼굴을 하고 있지만, 다락방에 숨겨둔 초상화는 그의 탐욕과 죄악이 쌓일 때마다 끔찍한 괴물로 변해갑니다. 오늘 내 마음속 다락방의 초상화는 어떤 표정을 짓고 있나요?" },
+      { id: 19, bookId: 80, category: "IV. 관계와 지혜", title: "19편. 《이반 일리치의 죽음》 — 삶의 마지막 문턱에서야 깨달은 ‘제대로 산다는 것’의 의미", date: "2026. 12. 01.", body: "평생 남들의 부러움을 사는 출세와 체면, 안락한 거실 장식에만 매달려 살았던 판사 이반 일리치. 불치병으로 죽음의 문턱에 섰을 때야 비로소 그는 자신이 지금껏 '제대로 살아본 적이 없다'는 사실에 몸부림칩니다. 하인 게라심의 순수한 연민 속에서 깨달은 진짜 삶의 의미를 지금 확인해 보세요." },
+      { id: 20, bookId: 93, category: "IV. 관계와 지혜", title: "20편. 《명상록》 — 흔들리는 세상 속에서 나만의 단단한 내면의 성채를 세우는 법", date: "2026. 12. 01.", body: "로마 제국의 황제 마르쿠스 아우렐리우스가 전장의 차가운 막사 속에서 남을 가르치기 위해서가 아니라 오직 자기 자신을 다잡기 위해 기록한 내면의 일기. 타인의 말과 세상의 소음에 휘둘릴 때마다 내 안의 단단한 성채로 돌아오는 지혜를 만나보세요." }
     ];
 
     /* =====================================================================
@@ -1205,7 +1274,7 @@
     }
 
     /* =====================================================================
-       5. 화면 상태 및 서가 렌더링 (첫 화면 8권 + 전체 100권 펼치기/검색)
+       5. 화면 상태 및 서가 렌더링
        ===================================================================== */
     let currentCategory = "ALL";
     let isFullShelfExpanded = false;
@@ -1332,7 +1401,7 @@
     }
 
     /* =====================================================================
-       6. 30초 줄거리 모달 & 시뮬레이션 (제1~4막)
+       6. 상세 핵심 줄거리 모달 & 시뮬레이션 (제1~4막)
        ===================================================================== */
     function openSynopsisModal(bookId) {
       const book = BOOKS.find(b => b.id === bookId);
@@ -1759,7 +1828,7 @@
     }
 
     /* =====================================================================
-       9. 관리자 대시보드 (하단 관리자 페이지 연결 + 회원 상세 + 블로그 원문 20선 복사)
+       9. 관리자 대시보드 (비밀 코드 cubebox2026 전용 보안 인증)
        ===================================================================== */
     function handleFooterAdminClick() {
       const isOwner = appState.currentUser && (appState.currentUser.nickname === "오너82님" || appState.currentUser.email === "admin@i2on.shop");
@@ -1767,15 +1836,15 @@
         openAdminModal();
         return;
       }
-      const pw = prompt("관리자 전용 페이지입니다. 관리자 확인 코드 또는 이메일(admin@i2on.shop)을 입력해 주세요:");
+      const pw = prompt("관리자 전용 공간입니다. 관리자 인증 코드를 입력해 주세요:");
       if (!pw) return;
-      if (pw.trim() === "admin@i2on.shop" || pw.trim() === "8282" || pw.trim() === "오너82님") {
+      if (pw.trim() === "cubebox2026") {
         appState.currentUser = { nickname: "오너82님", email: "admin@i2on.shop" };
         saveState();
         updateHeaderUI();
         openAdminModal();
       } else {
-        alert("관리자 인증 정보가 일치하지 않습니다. 상단 [로그인]에서 admin@i2on.shop 으로 로그인하실 수도 있습니다.");
+        alert("관리자 인증 코드가 올바르지 않습니다.");
       }
     }
 
@@ -1846,7 +1915,7 @@
       const bookTitle = BOOKS.find(b => b.id === post.bookId)?.title || "고전";
       const fullText = `${cleanTitle}\n\n${post.body}\n\n👉 지금 《${bookTitle}》 주인공 되어보기: https://i2on.shop`;
       navigator.clipboard.writeText(fullText).then(() => {
-        alert(`관리자 전용: [${cleanTitle}] 원문 전체와 i2on.shop 링크가 복사되었습니다. 티스토리에 바로 붙여넣기 하세요!`);
+        alert(`관리자 전용: [${cleanTitle}] 풀 에세이 원문과 i2on.shop 링크가 복사되었습니다. 티스토리에 바로 붙여넣기 하세요!`);
       });
     }
 
@@ -1974,7 +2043,7 @@
       box.innerHTML = `
         <div class="text-xs font-bold text-[#7A3818]">오늘 당신의 마음에 추천하는 고전</div>
         <div class="font-serif-kr font-bold text-base text-stone-900">《${picked.title}》 — ${picked.author}</div>
-        <p class="text-xs text-stone-700">${picked.summary}</p>
+        <p class="text-xs text-stone-700 line-clamp-3">${picked.summary}</p>
         <button onclick="closeModal('moodModal'); startBookStory(${picked.id});" class="mt-1 px-4 py-2 rounded-xl bg-[#7A3818] text-amber-50 text-xs font-bold">지금 바로 시작하기 →</button>
       `;
     }
