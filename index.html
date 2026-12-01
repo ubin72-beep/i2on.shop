@@ -9,6 +9,12 @@
   <meta property="og:title" content="나를 켜다 (i2on.shop) : 고전 속 나의 선택" />
   <meta property="og:description" content="세계 명작 고전 속 주인공이 되어 직접 선택을 내리고 나의 심리를 분석받는 인터랙티브 독서 경험" />
   <meta property="og:url" content="https://i2on.shop" />
+  <!-- PWA 앱 설치 메타 태그 -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7A3818" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="나를 켜다" />
   <title>나를 켜다 (i2on.shop) : 고전 속 나의 선택</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -77,6 +83,20 @@
     /* 가로 스크롤바 숨김 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 1단계 보안: 본문 무단 복제(드래그) 방지 (입력창은 예외 허용) */
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-amber-200/60 selection:text-amber-950">
@@ -443,6 +463,9 @@
           <button onclick="openLegalModal('terms')" class="hover:text-stone-900 underline">이용약관</button>
           <button onclick="openLegalModal('privacy')" class="hover:text-stone-900 underline">개인정보처리방침</button>
           <button onclick="openLegalModal('refund')" class="hover:text-stone-900 underline font-semibold text-stone-700">청약철회 및 환불규정</button>
+          <button id="pwaInstallFooterBtn" onclick="triggerPwaInstall()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-[#9A4B23] font-bold hover:bg-amber-200 transition">
+            <span>📲 앱으로 설치</span>
+          </button>
           <span class="text-stone-300">|</span>
           <button onclick="openAdminGate()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-stone-200/80 text-stone-700 font-semibold hover:bg-stone-800 hover:text-amber-100 transition">
             <span>🔒 관리자 페이지</span>
@@ -630,7 +653,7 @@
 
       <div class="space-y-3 mb-5">
         <!-- 옵션 1: 단건 영구 소장 -->
-        <div id="singlePurchaseCard" onclick="processPayment('SINGLE')" class="cursor-pointer p-4 rounded-2xl bg-white border-2 border-[#E8E0D2] hover:border-[#9A4B23] transition">
+        <div id="singlePurchaseCard" onclick="selectPaymentPlan('SINGLE')" class="payment-plan-card cursor-pointer p-4 rounded-2xl bg-white border-2 border-[#E8E0D2] hover:border-[#9A4B23] transition">
           <div class="flex justify-between items-center">
             <div>
               <span class="text-xs font-semibold text-stone-500">이 작품만 영구 소장</span>
@@ -644,7 +667,7 @@
         </div>
 
         <!-- 옵션 2: 10권 이용권 패키지 (5,900원) -->
-        <div onclick="processPayment('PASS')" class="cursor-pointer p-4 rounded-2xl bg-gradient-to-r from-[#262B32] to-[#1A1E24] text-amber-50 border-2 border-amber-500/60 hover:border-amber-400 transition relative">
+        <div id="passPurchaseCard" onclick="selectPaymentPlan('PASS')" class="payment-plan-card cursor-pointer p-4 rounded-2xl bg-gradient-to-r from-[#262B32] to-[#1A1E24] text-amber-50 border-2 border-amber-400 transition relative">
           <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[10px] font-extrabold">60% 할인 · 100선 상품권 챌린지 최적</span>
           <div class="flex justify-between items-center">
             <div>
@@ -659,13 +682,39 @@
         </div>
       </div>
 
+      <!-- 결제 수단 선택 & 즉시 결제 실행 패널 -->
+      <div id="pgCheckoutPanel" class="mb-4 p-4 rounded-2xl bg-white border border-[#D8CEBE] space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-stone-800">선택 상품: <strong id="selectedPlanSummary" class="text-[#9A4B23]">고전 10권 이용권 패키지 (5,900원)</strong></span>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1.5">결제 수단 선택</label>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <button type="button" onclick="selectPgMethod(this, 'TOSS_CARD')" class="pg-method-btn active py-2.5 px-2 rounded-xl border-2 border-[#9A4B23] bg-amber-50 font-bold text-stone-900">
+              💳 카드결제
+            </button>
+            <button type="button" onclick="selectPgMethod(this, 'KAKAOPAY')" class="pg-method-btn py-2.5 px-2 rounded-xl border border-[#D8CEBE] bg-white font-medium text-stone-700">
+              💬 카카오페이
+            </button>
+            <button type="button" onclick="selectPgMethod(this, 'NAVERPAY')" class="pg-method-btn py-2.5 px-2 rounded-xl border border-[#D8CEBE] bg-white font-medium text-stone-700">
+              🟢 네이버페이
+            </button>
+          </div>
+        </div>
+
+        <button id="executePayBtn" type="button" onclick="executePgPayment()" class="w-full py-3.5 rounded-xl bg-[#9A4B23] text-white font-bold text-sm hover:bg-[#7A3818] transition shadow-md">
+          5,900원 안전 결제하기 →
+        </button>
+      </div>
+
       <!-- PG 결제 수단 안내 -->
-      <div class="bg-stone-100 rounded-xl p-3 text-[11px] text-stone-500 leading-relaxed mb-4">
-        <p class="font-semibold text-stone-700 mb-0.5">안전한 간편결제 지원 (토스페이먼츠 · 카카오페이)</p>
+      <div class="bg-stone-100 rounded-xl p-3 text-[11px] text-stone-500 leading-relaxed mb-3">
+        <p class="font-semibold text-stone-700 mb-0.5">안전한 간편결제 지원 (토스페이먼츠 · 카카오페이 · 네이버페이)</p>
         <p>10권 이용권은 유효기간 없이 원하는 고전 10권을 자유롭게 열람·소장할 수 있으며, 미사용 시 7일 이내 전액 환불이 가능합니다. (운영사: 큐브박스)</p>
       </div>
 
-      <button onclick="closeModal('paywallModal')" class="w-full py-2.5 text-xs text-stone-500 hover:text-stone-800">
+      <button onclick="closeModal('paywallModal')" class="w-full py-2 text-xs text-stone-500 hover:text-stone-800">
         다음에 결정하기
       </button>
     </div>
@@ -1068,6 +1117,53 @@
   </div>
 
   <script>
+    // =========================================================================
+    // 0. 1단계 보안 방어막: i2on.shop 도메인 바인딩 & 무단 복제/크롤링 차단
+    // =========================================================================
+    (function initSecurityShield() {
+      const host = window.location.hostname.toLowerCase();
+      const allowedHosts = ["i2on.shop", "www.i2on.shop", "localhost", "127.0.0.1", ""];
+      const isTrustedPreview = host.endsWith(".github.io") || host.endsWith(".googleusercontent.com") || host.endsWith(".web.app");
+
+      // 허가되지 않은 타 도메인 무단 복제 호스팅 감지 시 즉시 잠금
+      if (!allowedHosts.includes(host) && !isTrustedPreview) {
+        document.body.innerHTML = `
+          <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#171A1E;color:#FDE68A;font-family:sans-serif;padding:24px;text-align:center;">
+            <div style="max-width:420px;border:1px solid rgba(251,191,36,0.35);border-radius:20px;padding:32px;background:#23272D;">
+              <h2 style="font-size:20px;font-weight:700;margin-bottom:10px;">⚠️ 비인가 도메인 접근 차단</h2>
+              <p style="font-size:13px;color:#D6D3D1;line-height:1.6;margin-bottom:20px;">
+                본 서비스의 콘텐츠와 시나리오 엔진은 공식 도메인(<strong>https://i2on.shop</strong>)에서만 정식 보호·운영됩니다.
+              </p>
+              <a href="https://i2on.shop" style="display:inline-block;padding:10px 20px;border-radius:12px;background:#D97706;color:#fff;font-size:13px;font-weight:700;text-decoration:none;">
+                공식 서재(i2on.shop)로 이동하기 →
+              </a>
+            </div>
+          </div>
+        `;
+        throw new Error("Unauthorized domain locked.");
+      }
+
+      // 본문 영역 우클릭 및 무단 복사(Ctrl+C/U/S) 차단 (입력 필드 제외)
+      document.addEventListener("contextmenu", (e) => {
+        if (!["INPUT", "TEXTAREA"].includes(e.target.tagName)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const isInput = ["INPUT", "TEXTAREA"].includes(e.target.tagName);
+        if (!isInput && (e.ctrlKey || e.metaKey)) {
+          const blockedKeys = ["c", "u", "s", "p"];
+          if (blockedKeys.includes(e.key.toLowerCase())) {
+            e.preventDefault();
+            if (typeof showToast === "function") {
+              showToast("🛡️ 저작권 보호를 위해 본문 복사 및 저장이 제한되어 있습니다.");
+            }
+          }
+        }
+      });
+    })();
+
     // =========================================================================
     // 1. Gemini API 설정 및 시스템 페르소나
     // =========================================================================
@@ -1783,6 +1879,9 @@
       hasCustomThoughtInRun: false,
       stats: { reason: 50, emotion: 50 },
       pendingPayBookId: null,
+      pendingPayModeAfterAuth: null,
+      selectedPayPlan: "PASS",
+      selectedPgMethod: "TOSS_CARD",
       isAdminAuthenticated: false
     };
 
@@ -1803,429 +1902,295 @@
     }
 
     // =========================================================================
-    // 5. 50선·100선 돌파 모바일 상품권 챌린지 계산 로직
+    // 10. 결제 모달 (단건 1,500원 / 10권 이용권 5,900원) & PG 결제창 실행 로직
     // =========================================================================
-    function getChallengeProgress() {
-      const verifiedList = state.collection.filter(item => item.verifiedForChallenge === true);
-      const totalVerified = verifiedList.length;
-      const todayVerified = verifiedList.filter(item => item.dateISO === todayStr).length;
-      return {
-        totalVerified,
-        todayVerified,
-        hasReached10: totalVerified >= 10,
-        hasReached50: totalVerified >= 50,
-        hasReached100: totalVerified >= 100,
-        percent: Math.min(100, Math.round((totalVerified / 100) * 100))
-      };
-    }
-
-    // =========================================================================
-    // 6. UI 렌더링 함수
-    // =========================================================================
-    function updateHeaderUI() {
-      document.getElementById("collectionCount").textContent = state.collection.length;
-      document.getElementById("passCreditsCount").textContent = `${state.passCredits}권`;
-      
-      const prog = getChallengeProgress();
-      const headerChallenge = document.getElementById("headerChallengeCount");
-      if (headerChallenge) {
-        headerChallenge.textContent = `${prog.totalVerified}/100`;
-      }
-
-      const slot = document.getElementById("authHeaderSlot");
-      if (state.user) {
-        slot.innerHTML = `
-          <div class="relative group">
-            <button onclick="logoutUser()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-amber-100/80 text-amber-950 border border-amber-300/70 flex items-center gap-1.5" title="클릭하여 로그아웃">
-              <span class="w-4 h-4 rounded-full bg-[#9A4B23] text-white text-[10px] flex items-center justify-center font-bold">${state.user.name[0]}</span>
-              <span>${state.user.name}</span>
-              <span class="text-[10px] text-amber-800/70">▾</span>
-            </button>
-          </div>
-        `;
-      } else {
-        slot.innerHTML = `
-          <button onclick="openAuthModal('login')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E8E0D2] text-stone-800 hover:border-stone-400 transition">
-            로그인
-          </button>
-          <button onclick="openAuthModal('signup')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-800 text-amber-50 hover:bg-stone-700 transition">
-            회원가입
-          </button>
-        `;
-      }
-    }
-
-    function renderBooksGrid() {
-      const grid = document.getElementById("booksGrid");
-      const allBooks = getAllBooks();
-      const totalBadge = document.getElementById("totalBooksCountBadge");
-      if (totalBadge) totalBadge.textContent = allBooks.length;
-
-      const filtered = state.currentTheme === "ALL"
-        ? allBooks
-        : allBooks.filter(b => b.theme === state.currentTheme);
-
-      grid.innerHTML = filtered.map(book => {
-        const isUnlocked = book.free || state.unlockedBooks.includes(book.id);
-        const isCompleted = state.collection.some(c => c.bookId === book.id);
-        const isCommunity = book.isCommunity === true;
-
-        return `
-          <div class="book-card rounded-2xl bg-white border border-[#E8E0D2] overflow-hidden flex flex-col justify-between">
-            <div onclick="startBook('${book.id}')" class="cursor-pointer">
-              <!-- 책 표지 상단 컬러 밴드 -->
-              <div class="h-32 bg-gradient-to-br ${book.color} p-4 text-amber-50 flex flex-col justify-between relative">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="px-2 py-0.5 rounded-full bg-black/25 backdrop-blur-xs text-amber-100 font-medium">${book.themeName}</span>
-                  ${book.free
-                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-400/90 text-stone-950 font-bold">전 구간 무료</span>`
-                    : (isUnlocked
-                      ? `<span class="px-2 py-0.5 rounded-full bg-amber-300 text-stone-950 font-bold">소장중</span>`
-                      : `<span class="px-2 py-0.5 rounded-full bg-black/35 text-stone-200">1막 무료</span>`)}
-                </div>
-                <div>
-                  <h3 class="font-serif-kr font-bold text-lg leading-snug text-white">${book.title}</h3>
-                  <p class="text-[11px] text-amber-100/80">${book.author} ${isCommunity ? '· 🏛️ 독자출간' : ''}</p>
-                </div>
-              </div>
-
-              <!-- 책 소개 본문 -->
-              <div class="p-4 pb-2 flex flex-col justify-between">
-                <p class="font-serif-kr text-xs text-stone-700 leading-relaxed mb-3 line-clamp-2">
-                  “${book.tagline}”
-                </p>
-              </div>
-            </div>
-
-            <!-- 하단 줄거리 요약 & 들어가기 액션 버튼 -->
-            <div class="px-4 pb-4 pt-2 border-t border-[#F3ECE0] flex items-center justify-between gap-2">
-              <button onclick="event.stopPropagation(); openBookSummary('${book.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#FAF5EB] border border-[#E6DAC6] text-[#9A4B23] text-[11px] font-semibold hover:bg-amber-100/70 transition flex items-center gap-1 shrink-0">
-                <span>📖 줄거리 요약</span>
-              </button>
-              <button onclick="startBook('${book.id}')" class="text-xs font-bold text-stone-800 hover:text-[#9A4B23] transition flex items-center gap-1">
-                <span>${isCompleted ? '✅ 재도전' : '들어가기 →'}</span>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // 메인 서가 하단 '독자 추천·투표 신간 제작소' 카드 렌더링
-    function renderCommunityCoCreateGrid() {
-      const container = document.getElementById("communityCoCreateGrid");
-      if (!container) return;
-
-      container.innerHTML = state.wishes.slice(0, 3).map(w => {
-        const pct = Math.min(100, Math.round((w.votes / 100) * 100));
-        return `
-          <div class="rounded-2xl bg-white border border-[#E8E0D2] p-4 sm:p-5 shadow-xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[11px] font-bold text-[#9A4B23]">${w.published ? '✅ 서가 출간 완료' : `목표 100표 중 ${w.votes}표`}</span>
-                <button onclick="voteWish('${w.id}')" class="px-2.5 py-1 rounded-full text-xs font-bold ${w.voted ? 'bg-rose-100 text-rose-700' : 'bg-stone-100 text-stone-700 hover:bg-rose-50'} transition">
-                  ♥ ${w.votes}
-                </button>
-              </div>
-              <h4 class="font-serif-kr font-bold text-base text-stone-900">${w.title}</h4>
-              <p class="text-xs text-stone-500 mt-0.5 mb-3">${w.author}</p>
-              
-              <!-- 득표 게이지 -->
-              <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden mb-3">
-                <div class="h-full bg-gradient-to-r from-[#9A4B23] to-amber-500 transition-all duration-500" style="width: ${pct}%"></div>
-              </div>
-            </div>
-
-            ${w.published
-              ? `<button onclick="startBook('${w.publishedBookId}')" class="w-full py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition">🎉 개방된 방으로 입장하기 →</button>`
-              : `<button onclick="createRoomFromWish('${w.id}')" class="w-full py-2 rounded-xl bg-[#FAF5EB] border border-[#DFCDAE] text-[#9A4B23] text-xs font-bold hover:bg-[#9A4B23] hover:text-white transition">✨ AI로 지금 이 책의 방 만들기</button>`
-            }
-          </div>
-        `;
-      }).join("");
-    }
-
-    // =========================================================================
-    // [전용 블로그 창 모달] 목록 및 에세이 읽기 렌더러 (복사 버튼 제외)
-    // =========================================================================
-    function openBlogWindowModal(postId) {
-      if (postId) {
-        state.selectedBlogId = postId;
-      }
-      renderBlogModalContent();
-      document.getElementById("blogWindowModal").classList.remove("hidden");
-    }
-
-    function filterBlogModalTheme(theme) {
-      state.activeBlogModalTheme = theme;
-      document.querySelectorAll(".blog-modal-tab").forEach(btn => {
-        if (btn.dataset.blogTab === theme) {
-          btn.className = "blog-modal-tab px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#1E242B] text-white shrink-0";
-        } else {
-          btn.className = "blog-modal-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-700 hover:bg-amber-50 shrink-0";
-        }
-      });
-      const list = theme === "ALL" ? BLOG_POSTS_20 : BLOG_POSTS_20.filter(p => p.theme === theme);
-      if (list.length > 0 && !list.some(p => p.id === state.selectedBlogId)) {
-        state.selectedBlogId = list[0].id;
-      }
-      renderBlogModalContent();
-    }
-
-    function selectBlogModalPost(id) {
-      state.selectedBlogId = id;
-      renderBlogModalContent();
-    }
-
-    function renderBlogModalContent() {
-      const listEl = document.getElementById("blogModalList");
-      const readerEl = document.getElementById("blogReaderPane");
-      if (!listEl || !readerEl) return;
-
-      const filtered = state.activeBlogModalTheme === "ALL"
-        ? BLOG_POSTS_20
-        : BLOG_POSTS_20.filter(p => p.theme === state.activeBlogModalTheme);
-
-      listEl.innerHTML = filtered.map(post => {
-        const isSelected = post.id === state.selectedBlogId;
-        return `
-          <button onclick="selectBlogModalPost('${post.id}')" class="w-full text-left p-3.5 transition ${isSelected ? 'bg-amber-50/90 border-l-4 border-[#9A4B23]' : 'hover:bg-stone-50'}">
-            <div class="text-[10px] font-bold text-[#9A4B23] mb-0.5">${post.book}</div>
-            <div class="font-serif-kr text-xs font-bold text-stone-900 line-clamp-2 leading-snug">${post.title}</div>
-          </button>
-        `;
-      }).join("");
-
-      const currentPost = BLOG_POSTS_20.find(p => p.id === state.selectedBlogId) || filtered[0];
-      if (!currentPost) return;
-
-      readerEl.innerHTML = `
-        <article class="max-w-2xl mx-auto">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#9A4B23] text-[11px] font-bold">${currentPost.themeName}</span>
-            <span class="text-xs text-stone-500">${currentPost.book}</span>
-          </div>
-          <h2 class="font-serif-kr text-xl sm:text-2xl font-bold text-stone-900 leading-snug mb-5">
-            ${currentPost.title}
-          </h2>
-          <div class="bg-white border border-[#E8E0D2] rounded-2xl p-5 sm:p-7 shadow-xs mb-6">
-            <p class="font-serif-kr text-sm sm:text-base text-stone-800 leading-loose whitespace-pre-line">
-              ${currentPost.body}
-            </p>
-            <div class="mt-6 pt-4 border-t border-[#EFE8DC] text-xs text-[#9A4B23] font-medium">
-              ${currentPost.tags}
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-[#23272D] text-amber-50 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <p class="text-[11px] text-amber-300 font-bold uppercase tracking-wider">INTERACTIVE LITERATURE</p>
-              <h4 class="font-serif-kr text-base font-bold mt-0.5">이 작품의 주인공이 되어 직접 선택해 보시겠어요?</h4>
-            </div>
-            <button onclick="closeModal('blogWindowModal'); startBook('${currentPost.id}')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500 text-stone-950 text-xs sm:text-sm font-bold hover:bg-amber-400 transition shrink-0">
-              지금 시뮬레이션 입장 →
-            </button>
-          </div>
-        </article>
-      `;
-      readerEl.scrollTop = 0;
-    }
-
-    function filterTheme(theme) {
-      state.currentTheme = theme;
-      document.querySelectorAll(".theme-tab").forEach(btn => {
-        if (btn.dataset.theme === theme) {
-          btn.className = "theme-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1E242B] text-white shadow-sm transition";
-        } else {
-          btn.className = "theme-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-[#E8E0D2] text-stone-700 hover:border-amber-800/40 transition";
-        }
-      });
-      renderBooksGrid();
-    }
-
-    // =========================================================================
-    // 7. 간단 줄거리 & 배경 가이드 모달 로직
-    // =========================================================================
-    function openBookSummary(bookId) {
-      const book = getAllBooks().find(b => b.id === bookId);
-      if (!book) return;
-      state.summaryTargetBookId = bookId;
-
-      document.getElementById("summaryModalTheme").textContent = book.themeName;
-      document.getElementById("summaryModalBadge").textContent = book.free ? "전 구간 무료 체험작" : "1막 무료 미리보기";
-      document.getElementById("summaryModalTitle").textContent = `《${book.title}》`;
-      document.getElementById("summaryModalAuthor").textContent = `${book.author} · ${book.era || "세계 명작 고전"}`;
-      document.getElementById("summaryModalPlot").textContent = book.summary || `《${book.title}》은 ${book.author}의 대표적 세계 명작으로, "${book.tagline}"라는 주제를 통해 인간 내면의 깊은 갈등을 다룹니다.`;
-      document.getElementById("summaryModalChars").textContent = book.characters || `주인공: ${book.role}`;
-      document.getElementById("summaryModalPoint").textContent = book.watchPoint || "당신이 주인공의 입장이 되어 내리는 첫 번째 선택이 이야기의 운명을 바꿉니다.";
-
-      document.getElementById("bookSummaryModal").classList.remove("hidden");
-    }
-
-    function openCurrentBookSummary() {
-      if (state.activeBook) {
-        openBookSummary(state.activeBook.id);
-      }
-    }
-
-    function startFromSummaryModal() {
-      const targetId = state.summaryTargetBookId;
-      closeModal("bookSummaryModal");
-      if (targetId) {
-        startBook(targetId);
-      }
-    }
-
-    // =========================================================================
-    // 8. 인터랙티브 시뮬레이션 엔진 (4막 구조)
-    // =========================================================================
-    function goHome() {
-      document.getElementById("storyView").classList.add("hidden");
-      document.getElementById("libraryView").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      renderBooksGrid();
-      renderCommunityCoCreateGrid();
-    }
-
-    function startBook(bookId) {
-      const book = getAllBooks().find(b => b.id === bookId);
-      if (!book) return;
-
-      state.activeBook = book;
-      state.currentAct = 1;
-      state.history = [];
-      state.hasCustomThoughtInRun = false;
-      state.stats = { reason: 50, emotion: 50 };
-
-      document.getElementById("libraryView").classList.add("hidden");
-      document.getElementById("storyView").classList.remove("hidden");
-      document.getElementById("reportPanel").classList.add("hidden");
-      document.getElementById("choicePanel").classList.remove("hidden");
-
-      document.getElementById("storyThemeBadge").textContent = book.themeName;
-      document.getElementById("storyBookTitle").textContent = `《${book.title}》 — ${book.author}`;
-      document.getElementById("storyRoleLabel").textContent = `당신의 역할: ${book.role}`;
-      updateActUI(1);
-
-      const timeline = document.getElementById("storyTimeline");
-      timeline.innerHTML = "";
-      appendSceneCard(1, book.act1.scene);
-
-      document.getElementById("choiceTextA").textContent = book.act1.choiceA;
-      document.getElementById("choiceTextB").textContent = book.act1.choiceB;
-      document.getElementById("customChoiceInput").value = "";
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function updateActUI(act) {
-      const labels = {
-        1: { text: "제1막 · 발단", width: "25%" },
-        2: { text: "제2막 · 갈등", width: "50%" },
-        3: { text: "제3막 · 위기", width: "75%" },
-        4: { text: "제4막 · 절정과 성찰", width: "100%" }
-      };
-      document.getElementById("storyActLabel").textContent = labels[act].text;
-      document.getElementById("actProgressBar").style.width = labels[act].width;
-
-      const statusEl = document.getElementById("customThoughtStatus");
-      if (statusEl) {
-        if (state.hasCustomThoughtInRun) {
-          statusEl.textContent = "✅ 사유 인증 완료";
-          statusEl.className = "font-bold text-emerald-700";
-        } else {
-          statusEl.textContent = "미작성 (0/1)";
-          statusEl.className = "font-bold text-stone-400";
-        }
-      }
-    }
-
-    function appendSceneCard(actNum, text) {
-      const timeline = document.getElementById("storyTimeline");
-      const card = document.createElement("div");
-      card.className = "bg-white border border-[#E8E0D2] rounded-2xl p-5 sm:p-7 shadow-sm animate-fade-up";
-      card.innerHTML = `
-        <div class="flex items-center gap-2 text-xs font-bold text-[#9A4B23] mb-2.5">
-          <span>제${actNum}막</span>
-          <span class="w-1 h-1 rounded-full bg-amber-700/40"></span>
-          <span class="text-stone-400 font-normal">${state.activeBook.title}</span>
-        </div>
-        <p class="font-serif-kr text-base sm:text-lg text-stone-800 leading-relaxed whitespace-pre-line">${text}</p>
-      `;
-      timeline.appendChild(card);
-    }
-
-    function appendUserChoiceBubble(choiceLabel) {
-      const timeline = document.getElementById("storyTimeline");
-      const bubble = document.createElement("div");
-      bubble.className = "flex justify-end animate-fade-up";
-      bubble.innerHTML = `
-        <div class="max-w-lg bg-[#23272D] text-amber-50 rounded-2xl rounded-tr-xs px-5 py-3.5 shadow-md">
-          <span class="block text-[10px] text-amber-300/80 font-semibold mb-1">나의 선택</span>
-          <p class="text-xs sm:text-sm leading-relaxed">${choiceLabel}</p>
-        </div>
-      `;
-      timeline.appendChild(bubble);
-    }
-
-    async function submitChoice(type) {
-      const book = state.activeBook;
-      if (!book) return;
-
-      let chosenText = "";
-      if (type === "A") {
-        chosenText = document.getElementById("choiceTextA").textContent;
-        state.stats.reason = Math.min(92, state.stats.reason + 12);
-        state.stats.emotion = 100 - state.stats.reason;
-      } else if (type === "B") {
-        chosenText = document.getElementById("choiceTextB").textContent;
-        state.stats.emotion = Math.min(92, state.stats.emotion + 14);
-        state.stats.reason = 100 - state.stats.emotion;
-      } else {
-        const input = document.getElementById("customChoiceInput");
-        chosenText = input.value.trim();
-        if (!chosenText) {
-          showToast("직접 취할 행동이나 대사를 입력해 주세요.");
-          return;
-        }
-        if (chosenText.length >= 10) {
-          state.hasCustomThoughtInRun = true;
-        }
-        state.stats.reason = Math.min(85, state.stats.reason + 6);
-        state.stats.emotion = 100 - state.stats.reason;
-      }
-
-      // 제1막 완료 후 제2막 진입 시 유료 잠금 확인 (대표 무료 3선 외 작품)
-      const isUnlocked = book.free || state.unlockedBooks.includes(book.id);
-      if (state.currentAct === 1 && !isUnlocked) {
-        state.pendingPayBookId = book.id;
-        openPaywallModal(book.id);
+    function openPaywallModal(bookIdOrMode) {
+      // 비로그인 상태일 경우 로그인/회원가입 후 자동으로 결제창으로 복귀하도록 연결
+      if (!state.user) {
+        state.pendingPayModeAfterAuth = bookIdOrMode;
+        openAuthModal("login");
+        showToast("🎟️ 이용권 충전 및 소장 기록 보관을 위해 먼저 로그인해 주세요.");
         return;
       }
 
-      appendUserChoiceBubble(chosenText);
-      state.history.push({ act: state.currentAct, choice: chosenText });
+      const singleCard = document.getElementById("singlePurchaseCard");
+      const useCreditBox = document.getElementById("useExistingCreditBox");
+      const titleEl = document.getElementById("paywallTitle");
+      const descEl = document.getElementById("paywallDesc");
 
-      const nextAct = state.currentAct + 1;
-      state.currentAct = nextAct;
-      updateActUI(nextAct);
-
-      document.getElementById("choicePanel").classList.add("hidden");
-      document.getElementById("storyLoading").classList.remove("hidden");
-
-      if (nextAct <= 3) {
-        const nextData = await generateNextActScene(book, nextAct, state.history);
-        document.getElementById("storyLoading").classList.add("hidden");
-        appendSceneCard(nextAct, nextData.scene);
-        document.getElementById("choiceTextA").textContent = nextData.choiceA;
-        document.getElementById("choiceTextB").textContent = nextData.choiceB;
-        document.getElementById("customChoiceInput").value = "";
-        document.getElementById("choicePanel").classList.remove("hidden");
+      if (bookIdOrMode === "PASS") {
+        state.pendingPayBookId = null;
+        if (singleCard) singleCard.classList.add("hidden");
+        if (useCreditBox) useCreditBox.classList.add("hidden");
+        titleEl.textContent = "고전 10권 이용권 충전하기";
+        descEl.textContent = "유효기간 없이 원하는 유료 고전 10권을 선택해 영구 소장할 수 있습니다. (권당 590원꼴)";
+        selectPaymentPlan("PASS");
       } else {
-        const reportData = await generateFinalReport(book, state.history);
-        document.getElementById("storyLoading").classList.add("hidden");
-        appendSceneCard(4, reportData.endingScene);
-        renderFinalReport(book, reportData);
+        state.pendingPayBookId = bookIdOrMode;
+        if (singleCard) singleCard.classList.remove("hidden");
+        titleEl.textContent = "운명의 다음 장을 여시겠습니까?";
+        descEl.textContent = "제1막 무료 체험이 끝났습니다. 단건 영구 소장 또는 10권 이용권으로 결말과 심층 리포트를 확인하세요.";
+        selectPaymentPlan("PASS");
+
+        if (state.passCredits > 0 && useCreditBox) {
+          useCreditBox.classList.remove("hidden");
+          document.getElementById("modalCreditBadge").textContent = `잔여 ${state.passCredits}권`;
+        } else if (useCreditBox) {
+          useCreditBox.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("paywallModal").classList.remove("hidden");
+    }
+
+    function selectPaymentPlan(plan) {
+      state.selectedPayPlan = plan;
+      const singleCard = document.getElementById("singlePurchaseCard");
+      const passCard = document.getElementById("passPurchaseCard");
+      const summaryEl = document.getElementById("selectedPlanSummary");
+      const payBtn = document.getElementById("executePayBtn");
+
+      if (plan === "SINGLE") {
+        if (singleCard) {
+          singleCard.classList.remove("border-[#E8E0D2]");
+          singleCard.classList.add("border-[#9A4B23]", "bg-amber-50/40");
+        }
+        if (passCard) {
+          passCard.classList.remove("border-amber-400");
+          passCard.classList.add("border-stone-700");
+        }
+        if (summaryEl) summaryEl.textContent = "단건 작품 전체 열람권 (1,500원)";
+        if (payBtn) payBtn.textContent = "1,500원 안전 결제하기 →";
+      } else {
+        if (passCard) {
+          passCard.classList.remove("border-stone-700");
+          passCard.classList.add("border-amber-400");
+        }
+        if (singleCard) {
+          singleCard.classList.remove("border-[#9A4B23]", "bg-amber-50/40");
+          singleCard.classList.add("border-[#E8E0D2]");
+        }
+        if (summaryEl) summaryEl.textContent = "고전 10권 이용권 패키지 (5,900원)";
+        if (payBtn) payBtn.textContent = "5,900원 안전 결제하기 →";
+      }
+    }
+
+    function selectPgMethod(btn, method) {
+      state.selectedPgMethod = method;
+      document.querySelectorAll(".pg-method-btn").forEach(el => {
+        el.classList.remove("active", "border-2", "border-[#9A4B23]", "bg-amber-50", "font-bold", "text-stone-900");
+        el.classList.add("border", "border-[#D8CEBE]", "bg-white", "font-medium", "text-stone-700");
+      });
+      btn.classList.remove("border", "border-[#D8CEBE]", "bg-white", "font-medium", "text-stone-700");
+      btn.classList.add("active", "border-2", "border-[#9A4B23]", "bg-amber-50", "font-bold", "text-stone-900");
+    }
+
+    async function executePgPayment() {
+      const payBtn = document.getElementById("executePayBtn");
+      const methodLabels = {
+        TOSS_CARD: "토스페이먼츠 카드결제",
+        KAKAOPAY: "카카오페이",
+        NAVERPAY: "네이버페이"
+      };
+      const methodName = methodLabels[state.selectedPgMethod] || "간편결제";
+      const origText = payBtn ? payBtn.textContent : "";
+
+      if (payBtn) {
+        payBtn.disabled = true;
+        payBtn.textContent = `⏳ ${methodName} 승인 요청 중...`;
+      }
+
+      await new Promise(r => setTimeout(r, 700));
+
+      if (payBtn) {
+        payBtn.disabled = false;
+        payBtn.textContent = origText;
+      }
+
+      processPayment(state.selectedPayPlan, methodName);
+    }
+
+    function redeemPassCreditForBook() {
+      const targetId = state.pendingPayBookId || state.activeBook?.id;
+      if (!targetId) return;
+      if (state.passCredits <= 0) {
+        showToast("보유 중인 이용권이 부족합니다. 10권 이용권을 충전해 주세요.");
+        return;
+      }
+
+      state.passCredits -= 1;
+      if (!state.unlockedBooks.includes(targetId)) {
+        state.unlockedBooks.push(targetId);
+      }
+      saveState();
+      closeModal("paywallModal");
+      renderBooksGrid();
+      showToast(`🎟️ 이용권 1권이 차감되었습니다! (잔여 ${state.passCredits}권) — 제2막을 이어갑니다.`);
+
+      if (state.activeBook && state.activeBook.id === targetId && state.currentAct === 1) {
+        submitChoice("A");
+      }
+    }
+
+    function processPayment(plan, methodName = "간편결제") {
+      if (plan === "SINGLE") {
+        const targetId = state.pendingPayBookId || state.activeBook?.id;
+        if (targetId && !state.unlockedBooks.includes(targetId)) {
+          state.unlockedBooks.push(targetId);
+        }
+        saveState();
+        closeModal("paywallModal");
+        renderBooksGrid();
+        showToast(`✨ [${methodName}] 단건 영구 소장 결제가 완료되었습니다! 제2막을 이어갑니다.`);
+
+        if (state.activeBook && state.activeBook.id === targetId && state.currentAct === 1) {
+          submitChoice("A");
+        }
+      } else if (plan === "PASS") {
+        state.passCredits += 10;
+        const targetId = state.pendingPayBookId || state.activeBook?.id;
+
+        if (targetId && !state.unlockedBooks.includes(targetId)) {
+          state.passCredits -= 1;
+          state.unlockedBooks.push(targetId);
+          saveState();
+          closeModal("paywallModal");
+          renderBooksGrid();
+          showToast(`🎉 [${methodName}] 10권 이용권 충전 완료! 1권 자동 차감되어 이 작품이 소장되었습니다. (잔여 ${state.passCredits}권)`);
+          if (state.activeBook && state.activeBook.id === targetId && state.currentAct === 1) {
+            submitChoice("A");
+          }
+        } else {
+          saveState();
+          closeModal("paywallModal");
+          showToast(`🎉 [${methodName}] 고전 10권 이용권(5,900원) 충전이 완료되었습니다! (보유 ${state.passCredits}권)`);
+        }
+      }
+    }
+    function resumePendingPayAfterAuth() {
+      if (state.pendingPayModeAfterAuth) {
+        const mode = state.pendingPayModeAfterAuth;
+        state.pendingPayModeAfterAuth = null;
+        setTimeout(() => openPaywallModal(mode), 250);
+      }
+    }
+
+    function startSocialAuth(provider) {
+      const existingSocialUser = state.registeredUsers.find(u => u.provider === provider);
+      if (existingSocialUser && authMode === "login") {
+        state.user = {
+          name: existingSocialUser.name,
+          email: existingSocialUser.email,
+          provider: existingSocialUser.provider
+        };
+        saveState();
+        closeModal("authModal");
+        showToast(`🕯️ ${existingSocialUser.name}님, ${provider} 계정으로 로그인되었습니다.`);
+        resumePendingPayAfterAuth();
+        return;
+      }
+
+      state.pendingSocialProvider = provider;
+      document.getElementById("authMainTabsView").classList.add("hidden");
+      document.getElementById("socialOnboardingView").classList.remove("hidden");
+      document.getElementById("socialProviderBadge").textContent = `${provider} 간편 연동`;
+      document.getElementById("socialNicknameInput").value = "";
+      document.getElementById("socialAgreeTerms").checked = false;
+      document.getElementById("socialAgreeAge").checked = false;
+    }
+
+    function cancelSocialOnboarding() {
+      state.pendingSocialProvider = null;
+      const mainView = document.getElementById("authMainTabsView");
+      const socialView = document.getElementById("socialOnboardingView");
+      if (mainView) mainView.classList.remove("hidden");
+      if (socialView) socialView.classList.add("hidden");
+    }
+
+    function completeSocialSignup() {
+      const provider = state.pendingSocialProvider || "소셜";
+      const nickname = document.getElementById("socialNicknameInput").value.trim();
+      const agreedTerms = document.getElementById("socialAgreeTerms").checked;
+      const agreedAge = document.getElementById("socialAgreeAge").checked;
+
+      if (!nickname) {
+        showToast("서재에서 사용하실 필명(닉네임)을 입력해 주세요.");
+        return;
+      }
+      if (!agreedTerms || !agreedAge) {
+        showToast("필수 이용약관, 개인정보 처리방침 및 만 14세 이상 항목에 동의해 주세요.");
+        return;
+      }
+
+      const newUser = {
+        name: nickname,
+        email: `${provider === "카카오" ? "kakao" : "naver"}_${Date.now()}@i2on.shop`,
+        provider
+      };
+
+      const idx = state.registeredUsers.findIndex(u => u.provider === provider);
+      if (idx >= 0) state.registeredUsers[idx] = newUser;
+      else state.registeredUsers.push(newUser);
+
+      state.user = newUser;
+      saveState();
+      cancelSocialOnboarding();
+      closeModal("authModal");
+      showToast(`🎉 ${nickname}님, ${provider} 회원가입이 완료되었습니다! 환영합니다.`);
+      resumePendingPayAfterAuth();
+    }
+
+    function handleEmailAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const password = document.getElementById("authPassword").value;
+      const nickname = document.getElementById("authNickname").value.trim();
+
+      if (password.length < 6) {
+        showToast("비밀번호는 6자 이상으로 입력해 주세요.");
+        return;
+      }
+
+      if (authMode === "signup") {
+        if (!nickname) {
+          showToast("서재에서 사용할 필명(닉네임)을 입력해 주세요.");
+          return;
+        }
+        const agreedTerms = document.getElementById("agreeTermsCheck").checked;
+        const agreedAge = document.getElementById("agreeAgeCheck").checked;
+        if (!agreedTerms || !agreedAge) {
+          showToast("필수 이용약관, 개인정보 처리방침 및 만 14세 이상 항목에 동의해 주세요.");
+          return;
+        }
+        if (state.registeredUsers.some(u => u.email === email)) {
+          showToast("이미 가입된 이메일입니다. 로그인 탭에서 로그인해 주세요.");
+          switchAuthTab("login");
+          return;
+        }
+
+        const newUser = { name: nickname, email, password, provider: "이메일" };
+        state.registeredUsers.push(newUser);
+        state.user = { name: nickname, email, provider: "이메일" };
+        saveState();
+        closeModal("authModal");
+        showToast(`🎉 ${nickname}님, 회원가입이 완료되었습니다! 서재에 오신 것을 환영합니다.`);
+        resumePendingPayAfterAuth();
+      } else {
+        const found = state.registeredUsers.find(u => u.email === email);
+        if (!found) {
+          showToast("가입 내역이 없는 이메일입니다. 먼저 회원가입을 진행해 주세요.");
+          switchAuthTab("signup");
+          return;
+        }
+        if (found.password && found.password !== password) {
+          showToast("비밀번호가 일치하지 않습니다.");
+          return;
+        }
+        state.user = { name: found.name, email: found.email, provider: "이메일" };
+        saveState();
+        closeModal("authModal");
+        showToast(`🕯️ ${found.name}님, 다시 오신 것을 환영합니다.`);
+        resumePendingPayAfterAuth();
       }
     }
 
@@ -3241,19 +3206,32 @@
     // =========================================================================
     // 15. 공통 유틸리티 (모달 제어 & 토스트)
     // =========================================================================
-    function closeModal(id) {
-      document.getElementById(id).classList.add("hidden");
+    // 16. PWA 서비스 워커 등록 및 홈 화면 앱 설치 안내
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
     }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById("toastMsg");
-      toast.textContent = msg;
-      toast.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 3200);
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === "accepted") {
+          showToast("📲 '나를 켜다' 앱이 홈 화면에 설치되었습니다!");
+        }
+        deferredInstallPrompt = null;
+      } else {
+        showToast("📲 브라우저 메뉴에서 [홈 화면에 추가] 또는 [앱 설치]를 누르시면 일반 앱처럼 바로 사용하실 수 있습니다!");
+      }
     }
 
     // 초기화 실행
