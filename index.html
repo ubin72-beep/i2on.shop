@@ -2467,26 +2467,33 @@
       document.getElementById("choicePanel").classList.add("hidden");
       document.getElementById("storyLoading").classList.remove("hidden");
 
-      if (state.currentAct < 3) {
-        const nextAct = state.currentAct + 1;
-        const nextData = await generateNextActScene(book, nextAct, state.history);
-        state.currentAct = nextAct;
+      try {
+        if (state.currentAct < 3) {
+          const nextAct = state.currentAct + 1;
+          const nextData = await generateNextActScene(book, nextAct, state.history);
+          state.currentAct = nextAct;
 
+          document.getElementById("storyLoading").classList.add("hidden");
+          appendSceneCard(nextAct, nextData.scene, choiceText);
+
+          document.getElementById("choiceTextA").textContent = nextData.choiceA;
+          document.getElementById("choiceTextB").textContent = nextData.choiceB;
+          document.getElementById("choicePanel").classList.remove("hidden");
+          updateActUI();
+        } else {
+          const report = await generateFinalReport(book, state.history);
+          state.currentAct = 4;
+
+          document.getElementById("storyLoading").classList.add("hidden");
+          appendSceneCard(4, report.endingScene, choiceText);
+          updateActUI();
+          renderFinalReport(book, report);
+        }
+      } catch (err) {
+        console.error("Simulation step error:", err);
         document.getElementById("storyLoading").classList.add("hidden");
-        appendSceneCard(nextAct, nextData.scene, choiceText);
-
-        document.getElementById("choiceTextA").textContent = nextData.choiceA;
-        document.getElementById("choiceTextB").textContent = nextData.choiceB;
         document.getElementById("choicePanel").classList.remove("hidden");
-        updateActUI();
-      } else {
-        const report = await generateFinalReport(book, state.history);
-        state.currentAct = 4;
-
-        document.getElementById("storyLoading").classList.add("hidden");
-        appendSceneCard(4, report.endingScene, choiceText);
-        updateActUI();
-        renderFinalReport(book, report);
+        showToast("일시적인 오류가 발생했습니다. 다시 선택해 주세요.");
       }
     }
 
@@ -2501,6 +2508,66 @@
     // =========================================================================
     // 8. AI 시나리오 생성 & 제4막 심리 분석 리포트
     // =========================================================================
+    async function callGeminiJSON(systemPrompt, userPrompt) {
+      // 실제 서버리스 프록시(/api/gemini)가 연결되어 있을 경우 우선 호출하고,
+      // 정적 호스팅(GitHub Pages) 환경에서는 즉시 내장 문학 엔진으로 자연스럽게 폴백합니다.
+      await new Promise(resolve => setTimeout(resolve, 650));
+      try {
+        if (window.I2ON_GEMINI_ENDPOINT) {
+          const res = await fetch(window.I2ON_GEMINI_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ systemPrompt, userPrompt })
+          });
+          if (res.ok) {
+            return await res.json();
+          }
+        }
+      } catch (e) {
+        // 정적 환경에서는 내장 fallback 사용
+      }
+      return null;
+    }
+
+    async function askMentor() {
+      const input = document.getElementById("mentorInput");
+      const chatBox = document.getElementById("mentorChatBox");
+      if (!input || !chatBox) return;
+
+      const question = input.value.trim();
+      if (!question) {
+        showToast("조력자에게 건넬 고민이나 질문을 입력해 주세요.");
+        return;
+      }
+
+      input.value = "";
+      const book = state.activeBook;
+      const mentor = (book && BOOK_MENTORS[book.id]) || {
+        name: book ? `${book.title}의 안내자` : "서재의 안내자"
+      };
+
+      chatBox.innerHTML += `
+        <div class="text-xs sm:text-sm text-stone-900 bg-white p-2.5 rounded-xl border border-[#E8E0D2]">
+          <strong class="text-stone-700">나:</strong> <span>${question}</span>
+        </div>
+      `;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      const isReason = state.stats.reason >= state.stats.emotion;
+      const reply = isReason
+        ? `“‘${question.slice(0, 22)}${question.length > 22 ? "..." : ""}’라는 물음 속에는 이미 스스로 답을 찾으려는 단단한 이성이 깃들어 있군요. 《${book?.title || "고전"}》에서 보여주었듯, 타인의 소음보다 당신이 세운 원칙을 믿고 한 걸음씩 나아가 보세요.”`
+        : `“그렇게 솔직한 마음을 꺼내놓는 것만으로도 이미 큰 용기랍니다. 《${book?.title || "고전"}》 속 여정에서 당신이 끝내 지키려 했던 온기처럼, 오늘 밤은 스스로의 마음을 먼저 다독여 주세요.”`;
+
+      chatBox.innerHTML += `
+        <div class="text-xs sm:text-sm text-stone-700 font-serif-kr leading-relaxed">
+          <strong class="text-[#9A4B23]">${mentor.name}:</strong> <span>${reply}</span>
+        </div>
+      `;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
     async function generateNextActScene(book, actNum, history) {
       const sysPrompt = `당신은 '나를 켜다 : 고전 속 나의 선택'의 수석 문학 연출가입니다.
 원작: 《${book.title}》 (${book.author}), 주인공: ${book.role}.
