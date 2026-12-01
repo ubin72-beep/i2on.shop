@@ -202,7 +202,7 @@
       <!-- 4대 테마 필터 탭 -->
       <div class="flex flex-wrap items-center justify-center gap-2 mb-4" id="themeTabs">
         <button data-theme="ALL" onclick="filterTheme('ALL')" class="theme-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1E242B] text-white shadow-sm transition">
-          전체 서가 (<span id="totalBooksCountBadge">20</span>권)
+          전체 서가 (<span id="totalBooksCountBadge">100</span>권)
         </button>
         <button data-theme="I" onclick="filterTheme('I')" class="theme-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-[#E8E0D2] text-stone-700 hover:border-amber-800/40 transition">
           I. 자아와 존재
@@ -218,13 +218,26 @@
         </button>
       </div>
 
-      <!-- 안내 문구 -->
-      <div class="text-center mb-6">
-        <p class="text-xs text-[#9A4B23] font-medium">내용이 생소하다면 ‘줄거리 요약’으로 먼저 살펴본 뒤 주인공의 운명 속으로 들어가 보세요.</p>
+      <!-- 100선 실시간 검색바 & 안내 문구 -->
+      <div class="max-w-md mx-auto mb-5">
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs">🔍</span>
+          <input id="bookSearchInput" type="text" oninput="handleBookSearch(this.value)" placeholder="100선 중 고전 제목이나 작가명을 검색해 보세요..." class="w-full pl-9 pr-9 py-2.5 rounded-full bg-white border border-[#E8E0D2] text-xs sm:text-sm text-stone-800 focus:outline-none focus:border-[#9A4B23] shadow-sm">
+          <button id="clearSearchBtn" type="button" onclick="clearBookSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold">✕</button>
+        </div>
       </div>
 
-      <!-- 20권(+독자 생성 신간) 서가 그리드 -->
+      <div class="text-center mb-6">
+        <p class="text-xs text-[#9A4B23] font-medium">첫 화면에는 대표 8권이 표시되며, 아래 버튼으로 전체 100선 서가를 펼쳐보실 수 있습니다.</p>
+      </div>
+
+      <!-- 100권(+독자 생성 신간) 서가 그리드 -->
       <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- JS 동적 렌더링 -->
+      </div>
+
+      <!-- 컴팩트 서가 확장 / 접기 컨트롤 -->
+      <div id="booksExpandControls" class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
         <!-- JS 동적 렌더링 -->
       </div>
 
@@ -689,28 +702,22 @@
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-stone-600 mb-1.5">결제 수단 선택</label>
-          <div class="grid grid-cols-3 gap-2 text-xs">
-            <button type="button" onclick="selectPgMethod(this, 'TOSS_CARD')" class="pg-method-btn active py-2.5 px-2 rounded-xl border-2 border-[#9A4B23] bg-amber-50 font-bold text-stone-900">
-              💳 카드결제
-            </button>
-            <button type="button" onclick="selectPgMethod(this, 'KAKAOPAY')" class="pg-method-btn py-2.5 px-2 rounded-xl border border-[#D8CEBE] bg-white font-medium text-stone-700">
-              💬 카카오페이
-            </button>
-            <button type="button" onclick="selectPgMethod(this, 'NAVERPAY')" class="pg-method-btn py-2.5 px-2 rounded-xl border border-[#D8CEBE] bg-white font-medium text-stone-700">
-              🟢 네이버페이
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1.5">결제 수단</label>
+          <div class="grid grid-cols-1 gap-2 text-xs">
+            <button type="button" onclick="selectPgMethod(this, 'TOSS_CARD')" class="pg-method-btn active py-2.5 px-3 rounded-xl border-2 border-[#9A4B23] bg-amber-50 font-bold text-stone-900 flex items-center justify-center gap-1.5">
+              <span>💳 신용·체크카드 / 간편결제 (토스페이먼츠)</span>
             </button>
           </div>
         </div>
 
         <button id="executePayBtn" type="button" onclick="executePgPayment()" class="w-full py-3.5 rounded-xl bg-[#9A4B23] text-white font-bold text-sm hover:bg-[#7A3818] transition shadow-md">
-          5,900원 안전 결제하기 →
+          5,900원 토스페이먼츠 안전 결제하기 →
         </button>
       </div>
 
       <!-- PG 결제 수단 안내 -->
       <div class="bg-stone-100 rounded-xl p-3 text-[11px] text-stone-500 leading-relaxed mb-3">
-        <p class="font-semibold text-stone-700 mb-0.5">안전한 간편결제 지원 (토스페이먼츠 · 카카오페이 · 네이버페이)</p>
+        <p class="font-semibold text-stone-700 mb-0.5">안전한 공식 결제 지원 (토스페이먼츠)</p>
         <p>10권 이용권은 유효기간 없이 원하는 고전 10권을 자유롭게 열람·소장할 수 있으며, 미사용 시 7일 이내 전액 환불이 가능합니다. (운영사: 큐브박스)</p>
       </div>
 
@@ -1118,116 +1125,91 @@
 
   <script>
     // =========================================================================
-    // 0. 1단계 보안 방어막: i2on.shop 도메인 바인딩 & 무단 복제/크롤링 차단
+    // 2. 퍼블릭 도메인 고전 100선 데이터 & 조력자 페르소나 정의
     // =========================================================================
-    (function initSecurityShield() {
-      const host = window.location.hostname.toLowerCase();
-      const allowedHosts = ["i2on.shop", "www.i2on.shop", "localhost", "127.0.0.1", ""];
-      const isTrustedPreview = host.endsWith(".github.io") || host.endsWith(".googleusercontent.com") || host.endsWith(".web.app");
-
-      // 허가되지 않은 타 도메인 무단 복제 호스팅 감지 시 즉시 잠금
-      if (!allowedHosts.includes(host) && !isTrustedPreview) {
-        document.body.innerHTML = `
-          <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#171A1E;color:#FDE68A;font-family:sans-serif;padding:24px;text-align:center;">
-            <div style="max-width:420px;border:1px solid rgba(251,191,36,0.35);border-radius:20px;padding:32px;background:#23272D;">
-              <h2 style="font-size:20px;font-weight:700;margin-bottom:10px;">⚠️ 비인가 도메인 접근 차단</h2>
-              <p style="font-size:13px;color:#D6D3D1;line-height:1.6;margin-bottom:20px;">
-                본 서비스의 콘텐츠와 시나리오 엔진은 공식 도메인(<strong>https://i2on.shop</strong>)에서만 정식 보호·운영됩니다.
-              </p>
-              <a href="https://i2on.shop" style="display:inline-block;padding:10px 20px;border-radius:12px;background:#D97706;color:#fff;font-size:13px;font-weight:700;text-decoration:none;">
-                공식 서재(i2on.shop)로 이동하기 →
-              </a>
-            </div>
-          </div>
-        `;
-        throw new Error("Unauthorized domain locked.");
+    const BOOK_MENTORS = {
+      "little-prince": {
+        name: "사막의 여우",
+        greeting: "“네가 장미를 위해 소비한 시간이 네 장미를 그토록 중요하게 만든 거야. 오늘 너의 선택 속에서 가장 소중하게 지키고 싶었던 건 무엇이었니?”"
+      },
+      "demian": {
+        name: "막스 데미안",
+        greeting: "“알을 깨고 나오는 일은 언제나 두렵지. 오늘 네가 선택한 그 길 위에서 어떤 새로운 세계가 열렸니?”"
+      },
+      "old-man-sea": {
+        name: "노인 산티아고",
+        greeting: "“먼바다에서는 오직 자신의 두 손과 마음뿐이지. 오늘 그 거친 파도 속에서 네가 끝까지 놓지 않은 건 무엇이었나?”"
+      },
+      "metamorphosis": {
+        name: "그레고르의 내면",
+        greeting: "“쓸모와 역할이 모두 사라진 방 안에서도 너는 여전히 너 자신이란다. 오늘 너를 가장 숨 막히게 한 시선은 무엇이었니?”"
+      },
+      "siddhartha": {
+        name: "뱃사공 바수데바",
+        greeting: "“강물은 언제나 모든 곳에 동시에 존재하며 노래하고 있다네. 오늘 네가 건너온 강물은 어떤 이야기를 들려주던가?”"
+      },
+      "les-miserables": {
+        name: "미리엘 주교",
+        greeting: "“형제여, 당신의 영혼은 이미 빛을 향해 걸어가고 있습니다. 오늘 양심의 저울 위에서 가장 무거웠던 고민은 무엇이었나요?”"
+      },
+      "crime-punishment": {
+        name: "소냐",
+        greeting: "“고통을 피하지 않고 마주할 때 비로소 새로운 삶이 시작돼요. 지금 당신의 마음을 가장 무겁게 누르는 생각은 무엇인가요?”"
+      },
+      "1984": {
+        name: "윈스턴의 일기장",
+        greeting: "“모두가 같은 말을 외칠 때 혼자 다른 진실을 품는 건 외로운 일이지. 오늘 네가 끝까지 지키고 싶었던 진실은 무엇이었나?”"
+      },
+      "don-quixote": {
+        name: "산초 판사",
+        greeting: "“나리, 남들이 풍차라 비웃어도 나리의 창끝엔 분명 진심이 있었습니다. 오늘 우리가 달려간 그 길에서 무엇을 보셨습니까?”"
+      },
+      "scarlet-letter": {
+        name: "헤스터 프린",
+        greeting: "“세상이 내 가슴에 단 글씨의 의미는 결국 내가 살아내는 삶으로 바뀌더군요. 오늘 당신이 홀로 짊어진 무게는 무엇인가요?”"
+      },
+      "jekyll-hyde": {
+        name: "어터슨 변호사",
+        greeting: "“인간의 마음속에는 빛과 그림자가 함께 깃들어 있지. 오늘 실험실의 유리잔 앞에서 자네가 마주한 진짜 얼굴은 어떤 모습이었나?”"
+      },
+      "gatsby": {
+        name: "닉 캐러웨이",
+        greeting: "“부두 끝의 초록빛 불빛은 언제나 손에 닿을 듯 가까이 빛나지요. 오늘 당신이 끝까지 붙잡고 싶었던 꿈은 무엇이었나요?”"
+      },
+      "dorian-gray": {
+        name: "화가 바질",
+        greeting: "“영혼의 흔적은 결국 어떤 방식으로든 남기 마련이지. 오늘 거울과 초상화 앞에서 자네가 가장 지키고 싶었던 건 무엇인가?”"
+      },
+      "faust": {
+        name: "파우스트의 서재",
+        greeting: "“끊임없이 갈망하고 방황하는 인간만이 결국 구원에 이른다네. 오늘 자네의 영혼을 가장 뜨겁게 흔든 유혹은 무엇이었나?”"
+      },
+      "wuthering-heights": {
+        name: "황야의 바람",
+        greeting: "“거친 바람이 지나간 언덕 위에서 비로소 마음의 흉터가 보이지. 오늘 그 폭풍 속에서 네가 진짜 원했던 건 복수였니, 위로였니?”"
+      },
+      "meditations": {
+        name: "마르쿠스 아우렐리우스",
+        greeting: "“외부의 사건은 그대의 내면을 해칠 수 없네. 오늘 전장의 소란 속에서 그대가 세운 마음의 성채는 어떤 모습이었는가?”"
+      },
+      "analects": {
+        name: "스승 공자",
+        greeting: "“남이 나를 알아주지 않음을 근심하지 말고, 내가 옳은 길을 걷고 있는지를 살피거라. 오늘 네 마음속에 남은 한 구절은 무엇이냐?”"
+      },
+      "pride-prejudice": {
+        name: "엘리자베스 베넷",
+        greeting: "“자존심과 첫인상의 안개를 걷어내면 전혀 다른 진심이 보이곤 하죠. 오늘 당신의 선택 속에서 가장 솔직했던 순간은 언제였나요?”"
+      },
+      "animal-farm": {
+        name: "당나귀 벤자민",
+        greeting: "“벽에 적힌 글씨는 밤사이 바뀌어도 기억하는 눈은 남아 있지. 오늘 농장의 소란 속에서 자네가 꿰뚫어 본 진실은 무엇인가?”"
+      },
+      "walden": {
+        name: "월든의 소로",
+        greeting: "“호숫가의 고요 속에서 비로소 내 삶의 진짜 속도가 들리지. 오늘 불필요한 짐을 내려놓고 자네가 얻은 자유는 무엇인가?”"
       }
+    };
 
-      // 본문 영역 우클릭 및 무단 복사(Ctrl+C/U/S) 차단 (입력 필드 제외)
-      document.addEventListener("contextmenu", (e) => {
-        if (!["INPUT", "TEXTAREA"].includes(e.target.tagName)) {
-          e.preventDefault();
-        }
-      });
-
-      document.addEventListener("keydown", (e) => {
-        const isInput = ["INPUT", "TEXTAREA"].includes(e.target.tagName);
-        if (!isInput && (e.ctrlKey || e.metaKey)) {
-          const blockedKeys = ["c", "u", "s", "p"];
-          if (blockedKeys.includes(e.key.toLowerCase())) {
-            e.preventDefault();
-            if (typeof showToast === "function") {
-              showToast("🛡️ 저작권 보호를 위해 본문 복사 및 저장이 제한되어 있습니다.");
-            }
-          }
-        }
-      });
-    })();
-
-    // =========================================================================
-    // 1. Gemini API 설정 및 시스템 페르소나
-    // =========================================================================
-    const apiKey = ""; // 런타임 환경에서 자동 주입됩니다 (상용 배포 시 백엔드 프록시 권장)
-    const GEMINI_MODEL = "gemini-2.5-flash-preview-09-2025";
-
-    async function callGeminiJSON(systemPrompt, userPrompt) {
-      if (!apiKey) return null;
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: userPrompt }] }],
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.85
-        }
-      };
-
-      const delays = [1000, 2000, 4000];
-      for (let i = 0; i <= delays.length; i++) {
-        try {
-          const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawText) throw new Error("Empty response");
-          return JSON.parse(rawText);
-        } catch (err) {
-          if (i === delays.length) return null;
-          await new Promise(r => setTimeout(r, delays[i]));
-        }
-      }
-      return null;
-    }
-
-    async function callGeminiText(systemPrompt, userPrompt) {
-      if (!apiKey) return null;
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: userPrompt }] }],
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        generationConfig: { temperature: 0.8 }
-      };
-      try {
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) return null;
-        const data = await res.json();
-        return data.candidates?.[0]?.content?.parts?.[0]?.text || null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    // =========================================================================
-    // 2. 퍼블릭 도메인 고전 20선 데이터 (줄거리 요약 & 등장인물 가이드 완비)
-    // =========================================================================
     const BOOKS = [
       // [테마 I: 자아와 존재]
       {
@@ -1638,29 +1620,146 @@
       }
     ];
 
-    // 작품별 1:1 심야 문답 조력자 매핑
-    const BOOK_MENTORS = {
-      "little-prince": { name: "사막의 여우", greeting: "“안녕. 네가 길들인 시간만큼 그 선택이 소중해졌을 거야. 지금 네 마음속에서 가장 길들이기 어려운 건 무엇이니?”" },
-      "demian": { name: "막스 데미안", greeting: "“네 안의 알을 깨는 소리가 여기까지 들렸어. 남들의 시선이 아니라, 너 자신이 진짜 원했던 건 무엇이었지?”" },
-      "old-man-sea": { name: "늙은 어부 산티아고", greeting: "“바다는 거칠었지만 넌 물러서지 않았어. 지금 네 인생에서 결코 줄을 놓고 싶지 않은 청새치는 무엇인가?”" },
-      "metamorphosis": { name: "창가의 그레고르", greeting: "“껍질 속에 갇혀 보니 비로소 진짜 나를 아껴주는 마음이 보이더군요. 당신은 지금 어떤 역할에 지쳐 있나요?”" },
-      "siddhartha": { name: "뱃사공 바수데바", greeting: "“강물은 모든 소리를 품고 흐릅니다. 서두르지 말고 지금 당신 마음의 강물이 어디로 흐르는지 들어보시오.”" },
-      "les-miserables": { name: "미리엘 주교", greeting: "“당신의 영혼을 비추는 촛대는 이미 켜져 있습니다. 오늘 내린 그 무거운 결단이 당신을 어떤 사람으로 만들었나요?”" },
-      "crime-punishment": { name: "소냐", greeting: "“어두운 방에서 혼자 괴로워하지 마세요. 우리가 완벽하지 않기에 서로를 이해할 수 있는 거랍니다.”" },
-      "1984": { name: "오브라이언의 그림자를 넘어선 기록자", greeting: "“감시의 눈을 피해 진실을 적는 손은 떨리지만 가장 자유롭습니다. 당신이 끝까지 지키고 싶은 기억은 무엇입니까?”" },
-      "don-quixote": { name: "종자 산초 판사", greeting: "“나리, 남들이 다 풍차라고 비웃어도 나리의 눈빛만큼은 진짜였습니다. 다음엔 어느 언덕을 향해 가실 겁니까?”" },
-      "scarlet-letter": { name: "헤스터 프린", greeting: "“세상이 달아준 낙인은 결국 내가 어떻게 살아가느냐에 따라 빛이 되기도 한답니다. 당신을 짓누르는 시선은 무엇인가요?”" },
-      "jekyll-hyde": { name: "변호사 어터슨", greeting: "“인간은 누구나 빛과 그림자를 함께 지니고 있네. 자네 안의 그림자와 화해할 준비가 되었는가?”" },
-      "gatsby": { name: "이웃 닉 캐러웨이", greeting: "“개츠비, 부두 끝의 초록빛 불빛은 아름다웠지만 당신은 이미 충분히 빛나는 사람이었습니다. 이제 무엇을 바라보고 싶나요?”" },
-      "dorian-gray": { name: "화가 바질 홀워드", greeting: "“진정한 아름다움은 시간의 흔적을 숨기는 것이 아니라, 영혼이 맑게 빛나는 데 있답니다.”" },
-      "faust": { name: "서재의 사색가", greeting: "“멈추어라, 너는 정말 아름답구나라고 외칠 순간을 찾으셨나요? 당신의 영혼을 뛰게 하는 것은 무엇입니까?”" },
-      "wuthering-heights": { name: "황야의 바람", greeting: "“거친 폭풍이 지나간 언덕에도 새풀은 돋아납니다. 오래 붙잡고 있던 상처를 이제 놓아줄 수 있나요?”" },
-      "meditations": { name: "황제 마르쿠스", greeting: "“외부의 소란은 그대의 내면 성채를 허물지 못하네. 오늘 그대의 마음을 흔든 일은 무엇이었는가?”" },
-      "analects": { name: "스승 공자", greeting: "“군자는 타인이 나를 알아주지 않음을 탓하지 않는다 하였느니라. 오늘 그대의 배움은 즐거웠는가?”" },
-      "pride-prejudice": { name: "엘리자베스 베넷", greeting: "“첫인상의 안개가 걷히고 나니 비로소 상대의 진심이 보이더군요. 당신이 다시 바라보고 싶은 사람이 있나요?”" },
-      "animal-farm": { name: "당나귀 벤자민", greeting: "“벽에 적힌 글씨는 바뀌어도 진실은 변하지 않지. 자네는 오늘 무엇을 똑똑히 보았나?”" },
-      "walden": { name: "호숫가의 소로", greeting: "“숲속의 고요가 당신에게 어떤 말을 건넸나요? 지금 당신의 삶에서 덜어내고 싶은 짐은 무엇인가요?”" }
+    // =========================================================================
+    // 2-B. 추가 퍼블릭 도메인 명작 80선 확장 카탈로그 (총 100권 완성)
+    // =========================================================================
+    const EXTRA_80_SPECS = [
+      // [테마 I: 자아와 존재 +20권]
+      ["수레바퀴 아래서", "헤르만 헤세", "1906년 · 독일", "기숙학교의 압박 속에 선 한스 기벤라트", "기대의 무게에 눌린 영혼이 나만의 숨결을 되찾는 법", "세상이 정해준 우등생의 길과, 내가 진짜 숨 쉴 수 있는 숲길 사이에서 한스의 마음이 흔들립니다."],
+      ["이방인", "알베르 카뮈", "1942년 · 프랑스", "관습의 거짓을 거부하는 청년 뫼르소", "남들이 기대하는 슬픔을 연기할 것인가, 솔직한 나로 남을 것인가", "어머니의 장례식 후, 주변 사람들은 당신에게 정해진 애도의 표정을 요구합니다."],
+      ["인간 실격", "다자이 오사무", "1948년 · 일본", "광대의 가면 뒤에 진심을 숨긴 요조", "타인의 비위를 맞추는 가면을 벗고 서툰 나를 긍정할 수 있는가", "사람들이 두려워 억지 웃음으로 광대 노릇을 하던 당신 앞에 가면을 벗을 순간이 찾아옵니다."],
+      ["마음", "나쓰메 소세키", "1914년 · 일본", "과거의 비밀을 안고 살아가는 선생님", "오래된 죄책감의 벽을 허물고 젊은 세대에게 진실을 건넬 것인가", "당신을 깊이 존경하는 청년이 인생의 가장 어두운 단면까지 알고 싶다고 청합니다."],
+      ["제인 에어", "샬럿 브론테", "1847년 · 영국", "자존과 사랑을 함께 지키는 가정교사 제인", "나는 새가 아니며 어떤 그물도 나를 가둘 수 없다", "사랑하는 로체스터의 곁에 남을 것인가, 스스로의 존엄을 지키기 위해 황야로 떠날 것인가."],
+      ["젊은 베르테르의 슬픔", "요한 볼프강 폰 괴테", "1774년 · 독일", "순수한 열정에 온몸을 던진 청년 베르테르", "이루어질 수 없는 연모 앞에서 감정의 폭풍을 어떻게 건널 것인가", "약혼자가 있는 로테를 향한 마음이 커질수록, 당신은 이 마을을 떠날지 남을지 고뇌합니다."],
+      ["호밀밭의 파수꾼", "J.D. 샐린저", "1951년 · 미국", "위선적인 어른들의 세계를 거부하는 홀든 콜필드", "순수함을 지키기 위해 세상과 담을 쌓을 것인가, 상처를 안고 걸어 들어갈 것인가", "퇴학당한 밤, 뉴욕의 차가운 거리를 헤매며 당신은 동생 피비와의 약속을 떠올립니다."],
+      ["갈매기의 꿈", "리처드 바크", "1970년 · 미국", "먹이 다툼을 넘어 비행의 본질을 좇는 조나단", "가장 높이 나는 갈매기가 가장 멀리 본다", "무리의 규칙을 어겼다는 이유로 추방당할 위기 속에서도 당신의 날개는 더 높은 하늘을 향합니다."],
+      ["자기만의 방", "버지니아 울프", "1929년 · 영국", "스스로의 언어와 공간을 개척하는 여성 작가", "타인의 시선이 닿지 않는 고요한 방에서 나만의 목소리를 낼 용기", "사회가 정해준 한계 너머로 펜을 들기 위해, 당신은 온전한 독립의 공간을 지키려 합니다."],
+      ["차라투스트라는 이렇게 말했다", "프리드리히 니체", "1883년 · 독일", "낡은 우상을 넘어 새로운 가치를 창조하는 철학자", "네 운명을 사랑하라(Amor Fati)", "십 년의 고독한 산속 사색을 마친 당신은 지혜를 나누기 위해 다시 사람들의 광장으로 내려갑니다."],
+      ["고도를 기다리며", "사뮈엘 베케트", "1953년 · 아일랜드", "기약 없는 기다림 속에 선 방랑자 블라디미르", "오지 않을지도 모르는 희망을 기다릴 것인가, 지금 발걸음을 옮길 것인가", "앙상한 나무 한 그루 서 있는 길 위에서 오늘도 해가 저물어 갑니다."],
+      ["구토", "장 폴 사르트르", "1938년 · 프랑스", "존재의 낯섦과 자유의 무게를 마주한 로캉탱", "본질보다 앞서는 실존, 아무것도 정해지지 않았기에 스스로 선택해야 하는 자유", "익숙하던 사물들의 이름이 벗겨지는 순간, 당신은 존재의 이유를 스스로 써 내려가야 합니다."],
+      ["페스트", "알베르 카뮈", "1947년 · 프랑스", "봉쇄된 도시 오랑에서 환자를 돌보는 의사 리유", "영웅심이 아니라 그저 맡은 일을 성실히 해내는 연대의 힘", "도시의 성문이 굳게 닫히고 공포가 번질 때, 당신은 의사로서 최전선에 남기로 결심합니다."],
+      ["나는 고양이로소이다", "나쓰메 소세키", "1905년 · 일본", "인간들의 허세를 냉철하게 관찰하는 서재의 고양이", "지식인들의 위선과 소란을 한 걸음 물러서서 바라보는 유머의 시선", "주인 구샤미 선생의 서재에 엎드려 인간들의 우스꽝스러운 다툼을 지켜봅니다."],
+      ["달과 6펜스", "서머싯 몸", "1919년 · 영국", "안정된 증권맨의 삶을 버리고 그림을 택한 스트릭랜드", "발밑의 6펜스 동전을 주울 것인가, 하늘의 달을 올려다볼 것인가", "모두가 부러워하는 안정된 가정과 직장을 뒤로하고, 당신은 파리의 허름한 다락방으로 향합니다."],
+      ["백경(모비 딕)", "허먼 멜빌", "1851년 · 미국", "거대한 흰 고래를 추적하는 피쿼드호의 항해사 이슈메일", "광기 어린 집착의 항해 속에서 인간의 한계와 자연의 경외를 마주하다", "에이해브 선장의 복수심이 배 전체를 폭풍 속으로 몰아넣을 때, 당신은 키를 잡아야 합니다."],
+      ["황야의 이리", "헤르만 헤세", "1927년 · 독일", "고독한 이리와 시민적 자아 사이에서 분열하는 하리 할러", "내 안의 수많은 자아를 부정하지 않고 유머로 껴안는 법", "마술극장의 문 앞에서 당신은 진지함의 가면을 벗고 내면의 그림자들과 춤추게 됩니다."],
+      ["나르치스와 골드문트", "헤르만 헤세", "1930년 · 독일", "이성의 수도사와 감각의 예술가 사이의 우정", "사색의 길과 방랑의 길, 서로 다른 영혼이 서로를 비추는 거울", "수도원의 고요한 학문과 세상의 뜨거운 예술 사이에서 당신만의 길을 선택합니다."],
+      ["좁은 문", "앙드레 지드", "1909년 · 프랑스", "숭고한 이상과 현실의 사랑 사이에서 흔들리는 제롬", "완벽한 영혼의 사랑을 위해 현실의 행복마저 밀어낼 것인가", "알리사의 편지 앞에서 당신은 숭고한 절제와 솔직한 고백 사이의 갈림길에 섭니다."],
+      ["어둠의 심연", "조지프 콘래드", "1899년 · 영국", "문명의 가면이 벗겨지는 강 상류로 거슬러 오르는 선장 말로", "문명이라는 얇은 껍질 아래 숨겨진 인간 내면의 어둠을 직시하다", "안개 낀 강물을 거슬러 오를수록, 당신은 인간 본성의 깊은 심연과 마주합니다."],
+
+      // [테마 II: 양심과 정의 +20권]
+      ["몬테크리스토 백작", "알렉상드르 뒤마", "1844년 · 프랑스", "억울한 누명으로 14년을 갇혔다 돌아온 에드몽 당테스", "심판은 신의 몫인가, 아니면 내가 직접 내리는 복수의 칼날인가", "막대한 보물을 손에 쥐고 파리로 돌아온 당신 앞에, 과거 당신을 배신한 세 사람이 나타납니다."],
+      ["카라마조프 가의 형제들", "표도르 도스토옙스키", "1880년 · 러시아", "신과 양심, 인간의 자유의지를 묻는 알료샤 카라마조프", "세상의 모든 부조리 앞에서도 인간을 사랑할 수 있는가", "아버지의 죽음을 둘러싼 형제들의 의심과 분열 속에서, 당신은 진실과 용서의 다리를 놓아야 합니다."],
+      ["부활", "레프 톨스토이", "1899년 · 러시아", "배심원석에서 자신의 과거 죄와 마주한 귀족 네흘류도프", "편안한 특권을 버리고 과거의 잘못을 속죄하기 위해 시베리아로 떠날 용기", "법정의 피고인석에 선 여인이 바로 자신이 젊은 날 버렸던 카튜샤임을 깨닫습니다."],
+      ["홍길동전", "허균", "17세기 · 조선", "서얼의 한계를 넘어 새로운 세상을 꿈꾸는 홍길동", "아버지를 아버지라 부르지 못하는 불합리한 법도에 맞서 칼을 들다", "신분의 벽에 가로막힌 백성들의 눈물을 보며, 당신은 활빈당의 깃발을 들어 올립니다."],
+      ["춘향전", "작자 미상", "18세기 · 조선", "권력의 협박 앞에서도 신의와 절개를 지키는 성춘향", "탐관오리의 칼날 앞에서도 꺾이지 않는 한 사람의 자존과 약속", "변학도의 수청 요구 앞에서, 당신은 옥중의 고통을 감수하며 맹세를 지킵니다."],
+      ["심청전", "작자 미상", "18세기 · 조선", "아버지의 눈을 뜨게 하기 위해 인당수 뱃머리에 선 심청", "거친 파도 앞에 몸을 던지는 지극한 효심과 자기희생의 무게", "공양미 삼백 석의 약속을 지키기 위해 선원들과 함께 험한 바다로 나아갑니다."],
+      ["구운몽", "김만중", "1687년 · 조선", "부귀영화의 한바탕 꿈에서 깨어나는 성진", "인생의 모든 공명과 사랑이 한순간의 꿈이라면 무엇이 진짜인가", "여덟 선녀와의 화려한 인연과 재상의 지위를 모두 누린 뒤, 새벽 종소리에 눈을 뜹니다."],
+      ["동물원 이야기", "에드워드 올비", "1958년 · 미국", "센트럴파크 벤치에서 현대인의 단절을 깨우는 제리", "안전한 일상의 울타리를 넘어 타인과 진짜 접촉할 용기", "평온하게 책을 읽던 당신에게 낯선 남자가 다가와 동물원에서 일어난 일을 들려줍니다."],
+      ["파리 대왕", "윌리엄 골딩", "1954년 · 영국", "무인도에 표류한 소년들의 질서를 지키려는 리더 랠프", "문명의 규칙이 사라진 섬에서 이성의 소라껍데기를 끝까지 지켜낼 것인가", "사냥과 공포에 열광하는 무리 속에서, 당신은 구조의 봉화를 지킬지 고민합니다."],
+      ["앵무새 죽이기", "하퍼 리", "1960년 · 미국", "편견에 맞서 무고한 흑인을 변호하는 변호사 애티커스 핀치", "시작하기 전부터 패배가 예견된 싸움이라도 양심을 위해 법정에 서는 이유", "마을 전체의 비난을 무릅쓰고, 당신은 아이들에게 부끄럽지 않은 판결을 위해 변론을 시작합니다."],
+      ["분노의 포도", "존 스타인벡", "1939년 · 미국", "대공황의 황무지를 건너 존엄을 지키는 톰 조드", "고통 속에서도 서로의 손을 놓지 않는 인간의 연대", "고향 땅에서 쫓겨난 가족을 이끌고 서부로 향하는 길 위에서 불의한 착취와 마주합니다."],
+      ["전쟁과 평화", "레프 톨스토이", "1869년 · 러시아", "역사의 거대한 소용돌이 속에서 삶의 의미를 찾는 피에르", "화려한 사교계의 허영을 넘어 고통받는 민중 속에서 발견한 평화", "불타는 모스크바의 거리에서 당신은 진정한 삶의 가치가 무엇인지 깨닫습니다."],
+      ["두 도시 이야기", "찰스 디킨스", "1859년 · 영국", "사랑하는 이의 행복을 위해 대신 단두대에 오르는 시드니 칼튼", "내가 지금 하는 일은 내가 여태껏 한 일 중 가장 훌륭한 일이다", "혁명의 광기가 휘몰아치는 파리의 감옥에서, 당신은 친구와 옷을 바꿔 입기로 결심합니다."],
+      ["노트르담 드 파리", "빅토르 위고", "1831년 · 프랑스", "추한 외모 뒤에 가장 순수한 영혼을 품은 종지기 콰지모도", "세상의 편견과 배신 속에서도 한 사람을 향한 헌신을 지키는 마음", "광장의 조롱 속에서도 당신에게 물 한 모금을 건넨 에스메랄다를 지키기 위해 성당 문을 닫습니다."],
+      ["검찰관", "니콜라이 고골", "1836년 · 러시아", "부패한 소도시 관리들의 위선을 비추는 거울", "거짓과 아부로 쌓아 올린 권력이 한순간에 무너지는 풍자의 현장", "암행 검찰관으로 오인받은 상황 속에서, 당신은 관리들의 뇌물과 위선을 마주합니다."],
+      ["민중의 적", "헨리크 입센", "1882년 · 노르웨이", "온천수의 오염 진실을 밝히려다 고립된 의사 스토크만", "다수의 이익과 침묵 앞에서 홀로 진실을 외치는 고독한 시민의 용기", "마을의 경제를 살리기 위해 진실을 덮자는 시장의 회유 앞에서 당신은 시민 집회를 엽니다."],
+      ["인형의 집", "헨리크 입센", "1879년 · 노르웨이", "가정의 인형 역할을 거부하고 현관문을 나서는 노라", "아내와 어머니이기 전에 나는 먼저 한 사람의 인간이다", "남편의 위선적인 용서를 뒤로하고, 당신은 스스로 세상을 배우기 위해 밤의 거리로 나섭니다."],
+      ["안티고네", "소포클레스", "기원전 441년 · 고대 그리스", "왕의 포고령보다 양심의 법을 택한 테베의 공주 안티고네", "권력의 명령과 인간 보편의 도리 사이에서 목숨을 건 선택", "오빠의 장례를 금지한 크레온 왕의 명령을 어기고, 당신은 맨손으로 흙을 덮습니다."],
+      ["소크라테스의 변명", "플라톤", "기원전 399년 · 고대 그리스", "아테네 법정에서 지혜와 양심을 증언하는 철학자 소크라테스", "성찰하지 않는 삶은 살 가치가 없다", "사형을 피하기 위해 비굴하게 목숨을 구걸할 것인가, 진리의 증인으로 당당히 남을 것인가."],
+      ["유토피아", "토머스 모어", "1516년 · 영국", "탐욕 없는 이상 사회를 설계하며 현실의 모순을 묻는 사상가", "사유재산과 불평등의 벽을 넘어 모두가 존엄한 사회는 가능한가", "국왕의 고문이 되어 현실과 타협할지, 이상 국가의 비전을 기록할지 고뇌합니다."],
+
+      // [테마 III: 욕망과 그림자 +20권]
+      ["맥베스", "윌리엄 셰익스피어", "1606년 · 영국", "마녀의 예언과 권력욕에 사로잡힌 장군 맥베스", "왕관을 쓰기 위해 충성과 양심을 배신한 밤의 끝에는 무엇이 기다리는가", "왕을 시해하면 권좌에 오를 수 있다는 유혹 앞에서 당신의 손이 단검을 향합니다."],
+      ["햄릿", "윌리엄 셰익스피어", "1601년 · 영국", "죽느냐 사느냐의 갈림길에 선 덴마크 왕자 햄릿", "확실한 증거 없는 복수와 끝없는 사유 사이에서 멈춰 선 시간", "선왕의 유령이 전한 진실 앞에서, 당신은 즉각 행동할 것인가 연극으로 시험할 것인가."],
+      ["오셀로", "윌리엄 셰익스피어", "1603년 · 영국", "이아고의 교묘한 이간질에 흔들리는 명장 오셀로", "손수건 한 장의 의심이 가장 깊은 사랑을 파멸로 몰아넣을 때", "측근의 속삭임과 연인의 결백 사이에서 당신은 질투의 독을 마실지 멈출지 결정해야 합니다."],
+      ["리어왕", "윌리엄 셰익스피어", "1606년 · 영국", "아첨하는 말에 눈이 멀어 왕국을 나눈 늙은 왕 리어", "모든 권력을 내려놓고 폭풍우 치는 황야에 서서야 비로소 보이는 진심", "달콤한 아첨과 투박한 진심 사이에서 당신은 누구에게 왕국의 열쇠를 건네겠습니까."],
+      ["안나 카레니나", "레프 톨스토이", "1877년 · 러시아", "사교계의 위선을 넘어 치명적인 사랑에 뛰어든 안나", "행복한 가정은 모두 닮았지만, 불행한 가정은 저마다의 이유로 불행하다", "사회적 명예와 아들을 뒤로한 채 브론스키와의 열정을 택한 뒤, 질투와 고립이 찾아옵니다."],
+      ["보바리 부인", "귀스타브 플로베르", "1856년 · 프랑스", "평범한 일상을 견디지 못하고 낭만적 환상을 좇는 엠마", "소설 속 화려한 꿈과 초라한 현실의 간극이 빚어낸 비극적 욕망", "단조로운 시골 생활을 벗어나기 위해, 당신은 위험한 사치와 환상의 문을 엽니다."],
+      ["적과 흑", "스탕달", "1830년 · 프랑스", "신분 상승의 야망과 순수한 열정 사이에서 줄타기하는 쥘리앵 소렐", "성직자의 검은 옷과 군인의 붉은 제복, 야망을 위해 가면을 쓸 것인가", "귀족 저택의 가정교사가 된 당신 앞에 출세의 사다리와 위험한 사랑이 동시에 놓입니다."],
+      ["나나", "에밀 졸라", "1880년 · 프랑스", "파리 사교계를 뒤흔드는 매혹과 파멸의 여배우 나나", "모두의 욕망을 비추는 거울이 되어 화려함의 정점에서 마주한 공허", "수많은 귀족들이 당신의 발밑에 재산을 바칠 때, 진정한 자유는 어디에 있습니까."],
+      ["드라큘라", "브램 스토커", "1897년 · 영국", "불멸의 어둠과 인간의 유한한 생명을 마주한 조나단 하커", "영원한 밤의 유혹을 물리치고 새벽의 빛을 지켜낼 용기", "카르파티아 산맥의 고성에서 당신은 백작의 서늘한 환대 속에 숨겨진 비밀을 발견합니다."],
+      ["프랑켄슈타인", "메리 셸리", "1818년 · 영국", "생명을 창조한 뒤 그 책임을 외면한 과학자 빅터 프랑켄슈타인", "내가 만든 존재를 외면할 때, 진정한 괴물은 누구인가", "고독에 울부짖는 피조물이 나타나 자신만의 동반자를 만들어 달라고 요구합니다."],
+      ["오페라의 유령", "가스통 르루", "1910년 · 프랑스", "가면 뒤에 상처와 천재성을 숨긴 파리 오페라 극장의 유령 에릭", "집착으로 상대를 가둘 것인가, 진정한 사랑을 위해 놓아줄 것인가", "지하 호수의 은신처에서 당신은 크리스틴에게 자신의 가면을 벗어 보일지 고민합니다."],
+      ["카르멘", "프로스페르 메리메", "1845년 · 프랑스", "어떤 구속도 거부하고 자유롭게 사랑하는 집시 여인 카르멘", "자유롭게 태어났으니 자유롭게 죽겠다", "소유하려는 집착 앞에서 당신은 목숨을 걸고라도 자유로운 영혼을 지킬 것인가요."],
+      ["테스", "토머스 하디", "1891년 · 영국", "운명의 가혹한 시련 속에서도 순수한 영혼을 간직한 여인 테스", "과거의 상처를 고백할 용기와 용서받지 못한 시대의 비극", "결혼식 첫날밤, 사랑하는 엔젤에게 과거의 비밀을 털어놓을 순간이 다가옵니다."],
+      ["백야", "표도르 도스토옙스키", "1848년 · 러시아", "상트페테르부르크의 하얀 밤, 나스텐카를 만난 고독한 몽상가", "단 나흘 밤의 환상적인 사랑이 평생의 기억이 될 수 있을까", "다른 남자를 기다리는 그녀의 눈물을 닦아주며 당신은 자신의 마음을 고백할지 망설입니다."],
+      ["지하로부터의 수기", "표도르 도스토옙스키", "1864년 · 러시아", "합리주의적 세계를 비웃으며 어두운 방에 숨은 지식인", "2×2=4라는 차가운 논리보다 내 자유의지의 변덕을 택하겠다", "세상의 계산된 행복을 거부하고, 당신은 지하의 방에서 날카로운 독백을 시작합니다."],
+      ["사촌 베트", "오노레 드 발자크", "1846년 · 프랑스", "화려한 가문 뒤에서 은밀한 질투와 복수를 키우는 베트", "억눌린 열등감이 치밀한 복수의 설계도로 변할 때 무너지는 관계들", "친척들의 오만한 동정 속에서 당신은 가문의 운명을 뒤흔들 패를 손에 쥐게 됩니다."],
+      ["고리오 영감", "오노레 드 발자크", "1835년 · 프랑스", "두 딸에게 모든 재산과 사랑을 바치고 다락방에서 홀로 늙어가는 아버지", "맹목적인 헌신과 냉혹한 파리 사교계의 야망을 지켜보는 청년 라스티냐크", "영감의 초라한 임종을 지켜본 뒤, 당신은 파리 시내를 내려다보며 야망의 선전포고를 외칩니다."],
+      ["설국", "가와바타 야스나리", "1948년 · 일본", "국경의 긴 터널을 빠져나와 눈의 고장을 찾은 시마무라", "닿을 수 없는 순수함과 허무 사이에서 피어나는 차가운 서정", "은하수가 쏟아지는 설국의 밤, 게이샤 고마코의 뜨거운 진심 앞에서 당신은 멈춰 섭니다."],
+      ["라쇼몽", "아쿠타가와 류노스케", "1915년 · 일본", "폐허가 된 성문 아래서 생존과 도덕 사이를 오가는 하인", "굶어 죽을 것인가, 도둑이 될 것인가 — 극한 상황에서 드러나는 인간의 이기심", "거센 빗줄기가 쏟아지는 밤, 노파의 행동을 비난하던 당신의 마음이 흔들리기 시작합니다."],
+      ["금각사", "미시마 유키오", "1956년 · 일본", "절대적인 아름다움에 압도되어 파멸을 꿈꾸는 학승 미조구치", "나를 짓누르는 완벽한 아름다움을 소유할 수 없다면 불태워 버릴 것인가", "달빛 아래 눈부시게 빛나는 금각을 바라보며 당신은 성냥갑을 만지작거립니다."],
+
+      // [테마 IV: 관계와 지혜 +20권]
+      ["손자병법", "손무", "기원전 5세기 · 춘추시대", "싸우지 않고 이기는 지혜를 모색하는 병법가 손무", "백 번 싸워 백 번 이기는 것보다 싸우지 않고 굴복시키는 것이 최선이다", "거대한 적군과 마주한 전장에서, 당신은 정면 승부 대신 지형과 심리를 읽는 계책을 세웁니다."],
+      ["도덕경", "노자", "기원전 6세기 · 춘추시대", "물처럼 낮은 곳으로 흐르는 무위자연의 지혜를 전하는 노자", "가장 최고의 선은 물과 같다(上善若水)", "억지로 채우고 다투려는 세상 속에서, 당신은 비움으로써 오히려 모든 것을 품는 길을 택합니다."],
+      ["장자", "장주", "기원전 4세기 · 전국시대", "나비의 꿈을 꾸며 세상의 편견을 훌쩍 뛰어넘는 철학자 장자", "내가 나비인지, 나비가 나인지 — 고정관념의 경계를 허무는 자유", "쓸모없다고 버려진 거대한 나무 아래서, 당신은 세상의 기준을 비웃으며 낮잠을 청합니다."],
+      ["채근담", "홍자성", "16세기 · 명나라", "담담한 나물 뿌리를 씹는 마음으로 세파를 건너는 처세의 지혜", "공을 세웠을 때 한 걸음 물러나고, 어두운 밤에도 마음을 밝히는 태도", "화려한 권력의 연회와 고요한 산사의 차 한 잔 사이에서 당신의 중심을 지킵니다."],
+      ["열하일기", "박지원", "1780년 · 조선", "낡은 관념을 깨고 새로운 문물을 탐구하는 실학자 연암 박지원", "거대한 코끼리의 발자국 앞에서 기존의 좁은 시선을 깨뜨리는 호기심", "청나라 연경으로 향하는 길 위에서, 당신은 백성의 삶을 이롭게 할 실용의 지혜를 기록합니다."],
+      ["목민심서", "정약용", "1818년 · 조선", "유배지 강진의 다산초당에서 백성을 위한 공직자의 도리를 쓰는 정약용", "청렴은 목민관의 본무요 모든 선의 원천이다", "권력의 횡포에 시달리는 백성들을 위해, 당신은 엄격한 원칙과 따뜻한 애민의 기록을 남깁니다."],
+      ["난중일기", "이순신", "1592년 · 조선", "절체절명의 바다 위에서 홀로 전략과 고뇌를 기록하는 장군 이순신", "아직 신에게는 열두 척의 배가 남아 있사옵니다", "모두가 패배를 말하며 육지로 올라오라 명할 때, 당신은 울돌목의 거친 물살을 바라봅니다."],
+      ["삼국지연의", "나관중", "14세기 · 명나라", "의리와 천하의 대의를 품고 도원에서 결의하는 유비", "당장의 작은 이익을 위해 신의를 버릴 것인가, 백성과 함께 험한 길을 걸을 것인가", "적군의 추격 속에서도 자신을 따르는 백성들을 버리지 못하고 천천히 행군을 이어갑니다."],
+      ["수호지", "시내암", "14세기 · 명나라", "부패한 세상에 맞서 양산박에 모인 호걸들의 의리", "제도가 버린 이들이 서로의 형제가 되어 세우는 새로운 정의", "억울한 누명을 쓰고 쫓기는 길 위에서, 당신은 양산박의 깃발 아래 모일지 결단합니다."],
+      ["서유기", "오승은", "16세기 · 명나라", "천축으로 향하는 험난한 여정 속 제천대성 손오공", "거친 본성을 다스리는 금고아를 쓰고 동료들과 함께 경전을 구하러 가는 길", "요괴의 함정과 스승의 오해 속에서도, 당신은 다시 여의봉을 쥐고 일행의 앞길을 엽니다."],
+      ["군주론", "니콜로 마키아벨리", "1513년 · 이탈리아", "혼란한 시대를 수습할 냉철한 리더십을 탐구하는 마키아벨리", "사랑받는 군주와 두려움의 대상이 되는 군주, 국가를 지키는 현실의 선택", "이상적인 도덕만으로는 나라를 지킬 수 없는 위기 속에서, 당신은 여우의 지혜와 사자의 힘을 가늠합니다."],
+      ["팡세", "블레즈 파스칼", "1670년 · 프랑스", "인간을 '생각하는 갈대'라 부르며 실존의 고독을 사색하는 파스칼", "우주에서 가장 연약한 갈대이지만, 생각하기에 우주보다 위대한 존재", "무한한 침묵의 우주 앞에서 두려움을 느끼는 순간, 당신은 사유의 불빛을 켭니다."],
+      ["에밀", "장 자크 루소", "1762년 · 프랑스", "자연의 리듬에 따라 한 인간의 성장을 지켜보는 교육자 루소", "어른의 욕심으로 아이를 재단하지 않고 스스로 깨닫게 기다려주는 지혜", "책 속의 죽은 지식 대신, 자연과 경험 속에서 아이가 스스로 질문하도록 이끕니다."],
+      ["월든의 사계(시민 불복종)", "헨리 데이비드 소로", "1849년 · 미국", "불의한 국가의 세금 납부를 거부하고 감옥에 들어간 소로", "법보다 먼저 존중받아야 할 것은 옳은 일에 대한 나의 양심이다", "하룻밤 감옥의 철창 너머로, 당신은 진정한 자유인이 누구인지 묻습니다."],
+      ["이반 일리치의 죽음", "레프 톨스토이", "1886년 · 러시아", "성공한 판사의 삶 끝자락에서 진짜 삶의 의미를 깨닫는 이반 일리치", "평생을 남들의 인정과 체면만 좇아 살았다면, 지금 무엇을 바꿀 것인가", "병상에 누워 하인 게라심의 소박한 친절을 받으며, 당신은 지나온 삶을 처음으로 돌아봅니다."],
+      ["사람은 무엇으로 사는가", "레프 톨스토이", "1885년 · 러시아", "인간 세상으로 내려온 천사 미하일이 깨닫는 세 가지 질문", "사람의 마음속에는 무엇이 있고, 무엇이 주어지지 않았으며, 무엇으로 사는가", "추운 겨울날 길가에 쓰러진 낯선 이에게 마지막 남은 외투를 벗어줄 순간이 찾아옵니다."],
+      ["작은 아씨들", "루이자 메이 올컷", "1868년 · 미국", "가난 속에서도 자매들과 함께 작가의 꿈을 키우는 조 마치", "관습적인 결혼 대신 나만의 펜으로 가족과 꿈을 지키려는 당찬 발걸음", "뉴욕의 다락방에서 원고를 쓰며, 당신은 진정한 사랑과 독립의 균형을 찾아갑니다."],
+      ["빨간 머리 앤", "루시 모드 몽고메리", "1908년 · 캐나다", "초록 지붕 집에서 상상력으로 일상을 빛내는 소녀 앤 셜리", "내일은 아직 아무것도 실수하지 않은 새로운 날이에요!", "대학 진학의 꿈과 초록 지붕 집을 지켜야 하는 현실 사이에서, 앤은 따뜻한 결단을 내립니다."],
+      ["비밀의 화원", "프랜시스 호지슨 버넷", "1911년 · 영국", "닫혀 있던 화원의 열쇠를 찾아 생명을 불어넣는 메리 레녹스", "마음의 빗장을 열고 햇빛을 들일 때 다시 피어나는 시든 장미들", "10년간 잠겨 있던 비밀의 화원 문을 열고, 당신은 병약한 사촌 콜린에게 손을 내밉니다."],
+      ["모모", "미하엘 엔데", "1973년 · 독일", "회색 신사들에게 빼앗긴 사람들의 시간을 되찾아주는 소녀 모모", "서두르지 않고 상대의 이야기를 끝까지 들어주는 기적의 경청", "시간 저축 은행의 유혹으로 메말라가는 친구들을 구하기 위해, 당신은 호라 박사의 거북이를 따라갑니다."]
+    ];
+
+    const EXTRA_COLORS = [
+      "from-[#1E3A5F] to-[#2C5282]",
+      "from-[#3B2F4A] to-[#553C7B]",
+      "from-[#2A4365] to-[#1A365D]",
+      "from-[#4A1C1C] to-[#742A2A]",
+      "from-[#23322D] to-[#2F4F4F]",
+      "from-[#4A4238] to-[#6B5E4F]",
+      "from-[#2D4739] to-[#3E624F]",
+      "from-[#6B444E] to-[#8E5B68]"
+    ];
+
+    const EXTRA_THEME_INFO = {
+      I: { name: "I. 자아와 존재", mentorSuffix: "내면의 거울" },
+      II: { name: "II. 양심과 정의", mentorSuffix: "양심의 증인" },
+      III: { name: "III. 욕망과 그림자", mentorSuffix: "그림자의 안내자" },
+      IV: { name: "IV. 관계와 지혜", mentorSuffix: "지혜의 동반자" }
     };
+
+    EXTRA_80_SPECS.forEach((spec, idx) => {
+      const themeCode = idx < 20 ? "I" : idx < 40 ? "II" : idx < 60 ? "III" : "IV";
+      const [title, author, era, role, tagline, scene] = spec;
+      const slug = `classic-100-${idx + 21}`;
+      BOOKS.push({
+        id: slug,
+        theme: themeCode,
+        themeName: EXTRA_THEME_INFO[themeCode].name,
+        title,
+        author,
+        era,
+        role,
+        free: false,
+        color: EXTRA_COLORS[idx % EXTRA_COLORS.length],
+        tagline,
+        summary: `《${title}》(${author})은 '${tagline}'라는 묵직한 질문을 던지는 세계 인문 고전입니다.\n주인공(${role})이 처한 결정적 갈림길 속에서 당신만의 가치관으로 선택을 내리고 내면의 심리 리포트를 확인해 보세요.`,
+        characters: `${role} 및 운명의 갈림길에서 마주하는 시대의 인물들`,
+        watchPoint: tagline,
+        act1: {
+          scene,
+          choiceA: "이성과 원칙을 세워 상황을 냉철하게 판단하고 정면으로 돌파한다.",
+          choiceB: "마음이 가리키는 진심과 사람 사이의 온기를 끝까지 지켜낸다."
+        }
+      });
+      BOOK_MENTORS[slug] = {
+        name: `《${title}》의 ${EXTRA_THEME_INFO[themeCode].mentorSuffix}`,
+        greeting: `“《${title}》 속 여정을 마치셨군요. ‘${tagline}’라는 질문 앞에서 오늘 당신의 마음은 어떤 답을 찾았나요?”`
+      };
+    });
 
     // =========================================================================
     // 3. 저작권 안전 홍보용 블로그 원고 20선 (1,500~2,000자 상세 에세이 버전)
@@ -1870,6 +1969,8 @@
         { id: "w3", title: "햄릿", author: "윌리엄 셰익스피어", theme: "III", votes: 74, voted: false, published: false }
       ])),
       currentTheme: "ALL",
+      searchQuery: "",
+      isLibraryExpanded: false,
       activeBlogModalTheme: "ALL",
       selectedBlogId: "little-prince",
       activeBook: null,
@@ -1958,6 +2059,7 @@
 
     function filterTheme(theme) {
       state.currentTheme = theme;
+      state.isLibraryExpanded = false;
       document.querySelectorAll(".theme-tab").forEach(btn => {
         if (btn.dataset.theme === theme) {
           btn.className = "theme-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1E242B] text-white shadow-sm transition";
@@ -1968,16 +2070,67 @@
       renderBooksGrid();
     }
 
+    function handleBookSearch(val) {
+      state.searchQuery = (val || "").trim().toLowerCase();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !state.searchQuery);
+      }
+      renderBooksGrid();
+    }
+
+    function clearBookSearch() {
+      const input = document.getElementById("bookSearchInput");
+      if (input) input.value = "";
+      state.searchQuery = "";
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (clearBtn) clearBtn.classList.add("hidden");
+      renderBooksGrid();
+    }
+
+    function toggleLibraryExpand() {
+      state.isLibraryExpanded = !state.isLibraryExpanded;
+      renderBooksGrid();
+      if (!state.isLibraryExpanded) {
+        document.getElementById("themeTabs")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
     function renderBooksGrid() {
       const grid = document.getElementById("booksGrid");
+      const controls = document.getElementById("booksExpandControls");
       if (!grid) return;
 
       const allBooks = getAllBooks();
-      const filtered = state.currentTheme === "ALL"
+      let filtered = state.currentTheme === "ALL"
         ? allBooks
         : allBooks.filter(b => b.theme === state.currentTheme);
 
-      grid.innerHTML = filtered.map(book => {
+      if (state.searchQuery) {
+        filtered = filtered.filter(b =>
+          b.title.toLowerCase().includes(state.searchQuery) ||
+          b.author.toLowerCase().includes(state.searchQuery) ||
+          b.tagline.toLowerCase().includes(state.searchQuery)
+        );
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white/80 rounded-2xl border border-[#E8E0D2]">
+            <p class="font-serif-kr text-base font-bold text-stone-800 mb-1">일치하는 고전을 찾지 못했습니다</p>
+            <p class="text-xs text-stone-500 mb-4">찾으시는 책이 없다면 [독자 추천·투표 방]에서 AI로 새 방을 즉시 만드실 수 있습니다.</p>
+            <button onclick="openVoteModal()" class="px-4 py-2 rounded-xl bg-[#9A4B23] text-white text-xs font-semibold hover:bg-[#7A3818] transition">🏛️ 독자 추천·투표 방 열기</button>
+          </div>
+        `;
+        if (controls) controls.innerHTML = "";
+        return;
+      }
+
+      const INITIAL_LIMIT = 8;
+      const shouldSlice = !state.searchQuery && !state.isLibraryExpanded && filtered.length > INITIAL_LIMIT;
+      const visibleBooks = shouldSlice ? filtered.slice(0, INITIAL_LIMIT) : filtered;
+
+      grid.innerHTML = visibleBooks.map(book => {
         const isUnlocked = book.free || state.unlockedBooks.includes(book.id);
         const isCompleted = state.collection.some(c => c.bookId === book.id);
         return `
@@ -2023,54 +2176,82 @@
           </div>
         `;
       }).join("");
+
+      if (controls) {
+        if (state.searchQuery || filtered.length <= INITIAL_LIMIT) {
+          controls.innerHTML = `<span class="text-xs text-stone-500">총 <strong>${filtered.length}권</strong>의 고전이 표시되고 있습니다.</span>`;
+        } else if (!state.isLibraryExpanded) {
+          const remaining = filtered.length - INITIAL_LIMIT;
+          controls.innerHTML = `
+            <button onclick="toggleLibraryExpand()" class="px-6 py-3 rounded-full bg-white border border-[#D8CEBE] text-stone-800 text-xs sm:text-sm font-bold hover:border-[#9A4B23] hover:bg-amber-50 transition shadow-sm flex items-center gap-2">
+              <span>📚 전체 ${filtered.length}선 서가 모두 펼치기 (+${remaining}권 더 보기)</span>
+              <span class="text-[#9A4B23]">▼</span>
+            </button>
+          `;
+        } else {
+          controls.innerHTML = `
+            <button onclick="toggleLibraryExpand()" class="px-6 py-3 rounded-full bg-stone-800 text-amber-50 text-xs sm:text-sm font-bold hover:bg-stone-700 transition shadow-sm flex items-center gap-2">
+              <span>▲ 서가 8권으로 컴팩트하게 접기</span>
+            </button>
+          `;
+        }
+      }
     }
 
     function renderCommunityCoCreateGrid() {
       const grid = document.getElementById("communityCoCreateGrid");
       if (!grid) return;
-
       grid.innerHTML = state.wishes.slice(0, 3).map(w => {
         const pct = Math.min(100, Math.round((w.votes / 100) * 100));
         return `
-          <div class="p-4 rounded-2xl bg-white border border-[#E8E0D2] flex flex-col justify-between gap-3 shadow-sm">
+          <div class="p-5 rounded-2xl bg-white border border-[#E8E0D2] shadow-sm flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold text-[#9A4B23]">독자 추천 후보작</span>
-                <button onclick="voteWish('${w.id}')" class="px-2.5 py-0.5 rounded-full text-xs font-bold ${w.voted ? 'bg-rose-100 text-rose-700' : 'bg-stone-100 text-stone-700 hover:bg-rose-50'} transition">
-                  ♥ ${w.votes}/100표
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold text-[#9A4B23] bg-amber-50 px-2.5 py-0.5 rounded-full">독자 추천 후보</span>
+                <button onclick="voteWish('${w.id}')" class="px-2.5 py-1 rounded-full text-xs font-bold ${w.voted ? 'bg-rose-100 text-rose-700' : 'bg-stone-100 text-stone-700 hover:bg-rose-50'} transition">
+                  ♥ ${w.votes} / 100표
                 </button>
               </div>
               <h4 class="font-serif-kr font-bold text-base text-stone-900">《${w.title}》</h4>
-              <p class="text-xs text-stone-500">${w.author}</p>
-              <div class="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden mt-3">
+              <p class="text-xs text-stone-500 mt-0.5">${w.author}</p>
+            </div>
+            <div>
+              <div class="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden mb-3">
                 <div class="h-full bg-[#9A4B23] transition-all duration-300" style="width: ${pct}%"></div>
               </div>
+              ${w.published
+                ? `<button onclick="startBook('${w.publishedBookId}')" class="w-full py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition">🎉 개방된 방으로 바로 입장 →</button>`
+                : `<button onclick="createRoomFromWish('${w.id}')" class="w-full py-2 rounded-xl bg-[#FAF6EE] border border-[#E5D9C5] text-stone-800 text-xs font-semibold hover:bg-amber-100/70 transition">✨ AI로 지금 방 열기</button>`
+              }
             </div>
-            ${w.published
-              ? `<button onclick="startBook('${w.publishedBookId}')" class="w-full py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition">🎉 개방된 방 입장하기 →</button>`
-              : `<button onclick="createRoomFromWish('${w.id}')" class="w-full py-2 rounded-xl bg-[#FAF6EE] border border-[#D8CEBE] text-stone-800 text-xs font-semibold hover:bg-amber-100/80 transition">✨ AI로 지금 방 만들기</button>`
-            }
           </div>
         `;
       }).join("");
     }
 
+    // =========================================================================
+    // 6. 30초 줄거리 요약 모달 & 전용 블로그 창 모달
+    // =========================================================================
     function openBookSummary(bookId) {
       const book = getAllBooks().find(b => b.id === bookId);
       if (!book) return;
-      state.summaryTargetBookId = book.id;
+      state.summaryTargetBookId = bookId;
+
       document.getElementById("summaryModalTheme").textContent = book.themeName;
-      document.getElementById("summaryModalBadge").textContent = book.free ? "전막 무료 체험작" : "1막 무료 · 30초 가이드";
+      document.getElementById("summaryModalBadge").textContent = book.free ? "전막 무료 체험작" : "1막 무료 + 소장 가능";
       document.getElementById("summaryModalTitle").textContent = `《${book.title}》`;
       document.getElementById("summaryModalAuthor").textContent = `${book.author} · ${book.era}`;
       document.getElementById("summaryModalPlot").textContent = book.summary;
       document.getElementById("summaryModalChars").textContent = book.characters;
       document.getElementById("summaryModalPoint").textContent = book.watchPoint;
+
       document.getElementById("bookSummaryModal").classList.remove("hidden");
     }
 
     function openCurrentBookSummary() {
-      if (state.activeBook) openBookSummary(state.activeBook.id);
+      if (state.activeBook) {
+        openBookSummary(state.activeBook.id);
+      }
     }
 
     function startFromSummaryModal() {
@@ -2079,19 +2260,12 @@
       if (targetId) startBook(targetId);
     }
 
-    function goHome() {
-      document.getElementById("storyView").classList.add("hidden");
-      document.getElementById("libraryView").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // =========================================================================
-    // 6. 전용 블로그 창 모달 제어 (20편 에세이 열람)
-    // =========================================================================
-    function openBlogWindowModal(postId) {
-      if (postId) state.selectedBlogId = postId;
+    function openBlogWindowModal(bookId) {
+      if (bookId && BLOG_POSTS_20.some(p => p.id === bookId)) {
+        state.selectedBlogId = bookId;
+      }
       renderBlogModalList();
-      renderBlogReader(state.selectedBlogId);
+      renderBlogReaderPane();
       document.getElementById("blogWindowModal").classList.remove("hidden");
     }
 
@@ -2107,58 +2281,118 @@
       renderBlogModalList();
     }
 
+    function selectBlogModalPost(postId) {
+      state.selectedBlogId = postId;
+      renderBlogModalList();
+      renderBlogReaderPane();
+    }
+
     function renderBlogModalList() {
       const listEl = document.getElementById("blogModalList");
       if (!listEl) return;
-      const filtered = state.activeBlogModalTheme === "ALL"
+      const items = state.activeBlogModalTheme === "ALL"
         ? BLOG_POSTS_20
         : BLOG_POSTS_20.filter(p => p.theme === state.activeBlogModalTheme);
 
-      listEl.innerHTML = filtered.map(post => {
+      listEl.innerHTML = items.map((post, i) => {
         const isSelected = post.id === state.selectedBlogId;
         return `
-          <button onclick="selectBlogPost('${post.id}')" class="w-full text-left p-3.5 transition ${isSelected ? 'bg-amber-100/80 border-l-4 border-[#9A4B23]' : 'hover:bg-stone-50'}">
-            <div class="text-[10px] font-bold text-[#9A4B23] mb-0.5">${post.book}</div>
-            <div class="font-serif-kr text-xs font-bold text-stone-900 line-clamp-2 leading-snug">${post.title}</div>
+          <button onclick="selectBlogModalPost('${post.id}')" class="w-full text-left p-3.5 transition ${isSelected ? 'bg-amber-100/80 border-l-4 border-[#9A4B23]' : 'hover:bg-stone-50'}">
+            <div class="text-[10px] font-bold text-[#9A4B23]">${post.book}</div>
+            <div class="font-serif-kr text-xs font-bold text-stone-900 line-clamp-2 mt-0.5 leading-snug">${post.title}</div>
           </button>
         `;
       }).join("");
     }
 
-    function selectBlogPost(postId) {
-      state.selectedBlogId = postId;
-      renderBlogModalList();
-      renderBlogReader(postId);
-    }
-
-    function renderBlogReader(postId) {
+    function renderBlogReaderPane() {
       const pane = document.getElementById("blogReaderPane");
       if (!pane) return;
-      const post = BLOG_POSTS_20.find(p => p.id === postId) || BLOG_POSTS_20[0];
+      const post = BLOG_POSTS_20.find(p => p.id === state.selectedBlogId) || BLOG_POSTS_20[0];
       pane.innerHTML = `
-        <div class="max-w-2xl mx-auto">
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-[#9A4B23] text-[11px] font-bold mb-2">${post.themeName} · ${post.book}</span>
-          <h2 class="font-serif-kr text-xl sm:text-2xl font-bold text-stone-900 leading-snug mb-5">${post.title}</h2>
-          <div class="font-serif-kr text-sm sm:text-base text-stone-800 leading-loose whitespace-pre-line bg-white p-5 sm:p-7 rounded-2xl border border-[#E8E0D2] shadow-sm">
+        <article class="max-w-2xl mx-auto">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#9A4B23] text-[11px] font-bold">${post.themeName}</span>
+            <span class="text-xs text-stone-500">${post.book}</span>
+          </div>
+          <h4 class="font-serif-kr text-xl sm:text-2xl font-bold text-stone-900 leading-snug mb-5 pb-4 border-b border-[#E8E0D2]">
+            ${post.title}
+          </h4>
+          <div class="font-serif-kr text-sm sm:text-base text-stone-800 leading-loose whitespace-pre-line mb-6">
             ${post.body}
           </div>
-          <div class="mt-6 p-4 rounded-2xl bg-[#23272D] text-amber-50 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="p-4 rounded-2xl bg-white border border-[#E8E0D2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <p class="text-xs text-amber-300 font-bold">이 고전의 주인공이 되어 직접 선택해 보세요</p>
-              <p class="text-[11px] text-stone-300 mt-0.5">제1막 무료 체험 및 나의 내면 심리 아키타입 리포트 제공</p>
+              <p class="text-xs font-bold text-stone-900">이 작품의 주인공이 되어 직접 선택해 보시겠어요?</p>
+              <p class="text-[11px] text-stone-500 mt-0.5">《${post.book}》 인터랙티브 심리 시뮬레이션</p>
             </div>
-            <button onclick="closeModal('blogWindowModal'); startBook('${post.id}')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-500 text-stone-950 text-xs font-bold hover:bg-amber-400 transition shrink-0">
-              《${post.book.split(" (")[0]}》 체험하기 →
+            <button onclick="closeModal('blogWindowModal'); startBook('${post.id}')" class="px-4 py-2.5 rounded-xl bg-[#9A4B23] text-white text-xs font-bold hover:bg-[#7A3818] transition shrink-0">
+              이 책 체험하기 →
             </button>
           </div>
-        </div>
+        </article>
       `;
-      pane.scrollTop = 0;
     }
 
     // =========================================================================
-    // 7. 시뮬레이션 룸 진입 및 1~4막 전개 엔진
+    // 7. 시뮬레이션 진행 엔진 (제1막 ~ 제4막)
     // =========================================================================
+    function goHome() {
+      state.activeBook = null;
+      document.getElementById("storyView").classList.add("hidden");
+      document.getElementById("libraryView").classList.remove("hidden");
+      renderBooksGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateActUI() {
+      const actTitles = {
+        1: "제1막 · 발단",
+        2: "제2막 · 갈등",
+        3: "제3막 · 절정",
+        4: "제4막 · 내면의 초상"
+      };
+      const actPct = { 1: "25%", 2: "55%", 3: "85%", 4: "100%" };
+      document.getElementById("storyActLabel").textContent = actTitles[state.currentAct] || "제1막 · 발단";
+      document.getElementById("actProgressBar").style.width = actPct[state.currentAct] || "25%";
+
+      const statusEl = document.getElementById("customThoughtStatus");
+      if (statusEl) {
+        if (state.hasCustomThoughtInRun) {
+          statusEl.textContent = "✅ 사유 인증 완료 (1/1)";
+          statusEl.className = "font-bold text-emerald-700";
+        } else {
+          statusEl.textContent = "미작성 (0/1)";
+          statusEl.className = "font-bold text-stone-400";
+        }
+      }
+    }
+
+    function appendSceneCard(actNum, sceneText, playerChoiceText = null) {
+      const timeline = document.getElementById("storyTimeline");
+      if (!timeline) return;
+
+      if (playerChoiceText) {
+        timeline.innerHTML += `
+          <div class="flex justify-end animate-fade-up">
+            <div class="max-w-xl rounded-2xl rounded-tr-sm bg-[#1E242B] text-amber-50 px-5 py-3.5 shadow-sm">
+              <div class="text-[10px] text-amber-300/80 font-semibold mb-1">나의 선택</div>
+              <p class="text-xs sm:text-sm leading-relaxed">${playerChoiceText}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      timeline.innerHTML += `
+        <div class="bg-white border border-[#E8E0D2] rounded-2xl p-5 sm:p-6 shadow-sm animate-fade-up">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold text-[#9A4B23] tracking-wider">ACT ${actNum} · 이야기 전개</span>
+          </div>
+          <p class="font-serif-kr text-sm sm:text-base text-stone-800 leading-loose whitespace-pre-line">${sceneText}</p>
+        </div>
+      `;
+    }
+
     function startBook(bookId) {
       const book = getAllBooks().find(b => b.id === bookId);
       if (!book) return;
@@ -2173,35 +2407,33 @@
       document.getElementById("storyView").classList.remove("hidden");
       document.getElementById("reportPanel").classList.add("hidden");
       document.getElementById("choicePanel").classList.remove("hidden");
+      document.getElementById("storyLoading").classList.add("hidden");
 
       document.getElementById("storyThemeBadge").textContent = book.themeName;
       document.getElementById("storyBookTitle").textContent = `《${book.title}》`;
       document.getElementById("storyRoleLabel").textContent = `당신의 역할: ${book.role}`;
-      document.getElementById("storyActLabel").textContent = "제1막 · 발단";
-      document.getElementById("actProgressBar").style.width = "25%";
 
-      const statusEl = document.getElementById("customThoughtStatus");
-      if (statusEl) {
-        statusEl.textContent = "미작성 (0/1)";
-        statusEl.className = "font-bold text-stone-400";
-      }
-
-      document.getElementById("storyTimeline").innerHTML = `
-        <div class="bg-white border border-[#E8E0D2] rounded-2xl p-5 sm:p-6 shadow-sm animate-fade-up">
-          <div class="text-[11px] font-bold text-[#9A4B23] uppercase tracking-wider mb-2">ACT I · 운명의 시작</div>
-          <p class="font-serif-kr text-sm sm:text-base text-stone-800 leading-relaxed">${book.act1.scene}</p>
-        </div>
-      `;
+      const timeline = document.getElementById("storyTimeline");
+      timeline.innerHTML = "";
+      appendSceneCard(1, book.act1.scene);
 
       document.getElementById("choiceTextA").textContent = book.act1.choiceA;
       document.getElementById("choiceTextB").textContent = book.act1.choiceB;
       document.getElementById("customChoiceInput").value = "";
+
+      updateActUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     async function submitChoice(type) {
       const book = state.activeBook;
       if (!book) return;
+
+      // 제1막 완료 후 제2막 진입 시 유료 잠금 체크
+      if (state.currentAct === 1 && !book.free && !state.unlockedBooks.includes(book.id)) {
+        openPaywallModal(book.id);
+        return;
+      }
 
       let choiceText = "";
       if (type === "A") {
@@ -2213,247 +2445,51 @@
         state.stats.emotion = Math.min(90, state.stats.emotion + 12);
         state.stats.reason = 100 - state.stats.emotion;
       } else if (type === "CUSTOM") {
-        const inputEl = document.getElementById("customChoiceInput");
-        choiceText = inputEl.value.trim();
+        const input = document.getElementById("customChoiceInput");
+        choiceText = input.value.trim();
         if (!choiceText) {
-          showToast("직접 입력하실 대사나 행동을 적어주세요.");
+          showToast("주인공의 대사나 행동을 직접 입력해 주세요.");
           return;
         }
         if (choiceText.length >= 10) {
           state.hasCustomThoughtInRun = true;
-          const statusEl = document.getElementById("customThoughtStatus");
-          if (statusEl) {
-            statusEl.textContent = "✅ 사유 인증 완료 (1/1)";
-            statusEl.className = "font-bold text-emerald-700";
-          }
+          showToast("✍️ 10자 이상 자유 서술 완료! 이번 완주는 100선 상품권 챌린지 사유 인증 대상입니다.");
+        } else {
+          showToast("💡 10자 이상 적어주시면 100선 상품권 챌린지 사유 인증이 인정됩니다.");
         }
-        inputEl.value = "";
+        input.value = "";
+        state.stats.reason = Math.min(85, state.stats.reason + 5);
+        state.stats.emotion = 100 - state.stats.reason;
       }
 
-      // 제1막 완료 후 유료 도서 결제/이용권 체크
-      const isUnlocked = book.free || state.unlockedBooks.includes(book.id);
-      if (state.currentAct === 1 && !isUnlocked) {
-        openPaywallModal(book.id);
-        return;
-      }
+      state.history.push({ act: state.currentAct, type, choice: choiceText });
 
-      const timeline = document.getElementById("storyTimeline");
-      timeline.innerHTML += `
-        <div class="flex justify-end animate-fade-up">
-          <div class="max-w-xl bg-[#23272D] text-amber-50 rounded-2xl px-4 py-3.5 shadow-sm">
-            <div class="text-[10px] text-amber-300/80 font-semibold mb-1">제${state.currentAct}막에서의 나의 선택</div>
-            <p class="text-xs sm:text-sm leading-relaxed">${choiceText}</p>
-          </div>
-        </div>
-      `;
-
-      state.history.push({ act: state.currentAct, choice: choiceText });
       document.getElementById("choicePanel").classList.add("hidden");
       document.getElementById("storyLoading").classList.remove("hidden");
 
       if (state.currentAct < 3) {
         const nextAct = state.currentAct + 1;
-        const nextSceneData = await generateNextActScene(book, nextAct, state.history);
+        const nextData = await generateNextActScene(book, nextAct, state.history);
         state.currentAct = nextAct;
 
         document.getElementById("storyLoading").classList.add("hidden");
-        const actTitles = { 2: "제2막 · 갈등과 파문", 3: "제3막 · 절정과 결단" };
-        document.getElementById("storyActLabel").textContent = actTitles[nextAct];
-        document.getElementById("actProgressBar").style.width = nextAct === 2 ? "55%" : "80%";
+        appendSceneCard(nextAct, nextData.scene, choiceText);
 
-        timeline.innerHTML += `
-          <div class="bg-white border border-[#E8E0D2] rounded-2xl p-5 sm:p-6 shadow-sm animate-fade-up">
-            <div class="text-[11px] font-bold text-[#9A4B23] uppercase tracking-wider mb-2">ACT ${nextAct === 2 ? "II" : "III"} · 운명의 전개</div>
-            <p class="font-serif-kr text-sm sm:text-base text-stone-800 leading-relaxed">${nextSceneData.scene}</p>
-          </div>
-        `;
-
-        document.getElementById("choiceTextA").textContent = nextSceneData.choiceA;
-        document.getElementById("choiceTextB").textContent = nextSceneData.choiceB;
+        document.getElementById("choiceTextA").textContent = nextData.choiceA;
+        document.getElementById("choiceTextB").textContent = nextData.choiceB;
         document.getElementById("choicePanel").classList.remove("hidden");
+        updateActUI();
       } else {
         const report = await generateFinalReport(book, state.history);
         state.currentAct = 4;
-        document.getElementById("storyLoading").classList.add("hidden");
-        document.getElementById("storyActLabel").textContent = "제4막 · 결말과 내면 리포트";
-        document.getElementById("actProgressBar").style.width = "100%";
 
-        timeline.innerHTML += `
-          <div class="bg-white border border-[#E8E0D2] rounded-2xl p-5 sm:p-6 shadow-sm animate-fade-up">
-            <div class="text-[11px] font-bold text-[#9A4B23] uppercase tracking-wider mb-2">ACT IV · 닫히는 책장</div>
-            <p class="font-serif-kr text-sm sm:text-base text-stone-800 leading-relaxed">${report.endingScene}</p>
-          </div>
-        `;
+        document.getElementById("storyLoading").classList.add("hidden");
+        appendSceneCard(4, report.endingScene, choiceText);
+        updateActUI();
         renderFinalReport(book, report);
       }
     }
 
-    // =========================================================================
-    // 8. 제4막 심리 리포트 & 도감 저장
-    // =========================================================================
-    function openPaywallModal(bookIdOrMode) {
-      // 비로그인 상태일 경우 로그인/회원가입 후 자동으로 결제창으로 복귀하도록 연결
-      if (!state.user) {
-        state.pendingPayModeAfterAuth = bookIdOrMode;
-        openAuthModal("login");
-        showToast("🎟️ 이용권 충전 및 소장 기록 보관을 위해 먼저 로그인해 주세요.");
-        return;
-      }
-
-      const singleCard = document.getElementById("singlePurchaseCard");
-      const useCreditBox = document.getElementById("useExistingCreditBox");
-      const titleEl = document.getElementById("paywallTitle");
-      const descEl = document.getElementById("paywallDesc");
-
-      if (bookIdOrMode === "PASS") {
-        state.pendingPayBookId = null;
-        if (singleCard) singleCard.classList.add("hidden");
-        if (useCreditBox) useCreditBox.classList.add("hidden");
-        titleEl.textContent = "고전 10권 이용권 충전하기";
-        descEl.textContent = "유효기간 없이 원하는 유료 고전 10권을 선택해 영구 소장할 수 있습니다. (권당 590원꼴)";
-        selectPaymentPlan("PASS");
-      } else {
-        state.pendingPayBookId = bookIdOrMode;
-        if (singleCard) singleCard.classList.remove("hidden");
-        titleEl.textContent = "운명의 다음 장을 여시겠습니까?";
-        descEl.textContent = "제1막 무료 체험이 끝났습니다. 단건 영구 소장 또는 10권 이용권으로 결말과 심층 리포트를 확인하세요.";
-        selectPaymentPlan("PASS");
-
-        if (state.passCredits > 0 && useCreditBox) {
-          useCreditBox.classList.remove("hidden");
-          document.getElementById("modalCreditBadge").textContent = `잔여 ${state.passCredits}권`;
-        } else if (useCreditBox) {
-          useCreditBox.classList.add("hidden");
-        }
-      }
-
-      document.getElementById("paywallModal").classList.remove("hidden");
-    }
-
-    function selectPaymentPlan(plan) {
-      state.selectedPayPlan = plan;
-      const singleCard = document.getElementById("singlePurchaseCard");
-      const passCard = document.getElementById("passPurchaseCard");
-      const summaryEl = document.getElementById("selectedPlanSummary");
-      const payBtn = document.getElementById("executePayBtn");
-
-      if (plan === "SINGLE") {
-        if (singleCard) {
-          singleCard.classList.remove("border-[#E8E0D2]");
-          singleCard.classList.add("border-[#9A4B23]", "bg-amber-50/40");
-        }
-        if (passCard) {
-          passCard.classList.remove("border-amber-400");
-          passCard.classList.add("border-stone-700");
-        }
-        if (summaryEl) summaryEl.textContent = "단건 작품 전체 열람권 (1,500원)";
-        if (payBtn) payBtn.textContent = "1,500원 안전 결제하기 →";
-      } else {
-        if (passCard) {
-          passCard.classList.remove("border-stone-700");
-          passCard.classList.add("border-amber-400");
-        }
-        if (singleCard) {
-          singleCard.classList.remove("border-[#9A4B23]", "bg-amber-50/40");
-          singleCard.classList.add("border-[#E8E0D2]");
-        }
-        if (summaryEl) summaryEl.textContent = "고전 10권 이용권 패키지 (5,900원)";
-        if (payBtn) payBtn.textContent = "5,900원 안전 결제하기 →";
-      }
-    }
-
-    function selectPgMethod(btn, method) {
-      state.selectedPgMethod = method;
-      document.querySelectorAll(".pg-method-btn").forEach(el => {
-        el.classList.remove("active", "border-2", "border-[#9A4B23]", "bg-amber-50", "font-bold", "text-stone-900");
-        el.classList.add("border", "border-[#D8CEBE]", "bg-white", "font-medium", "text-stone-700");
-      });
-      btn.classList.remove("border", "border-[#D8CEBE]", "bg-white", "font-medium", "text-stone-700");
-      btn.classList.add("active", "border-2", "border-[#9A4B23]", "bg-amber-50", "font-bold", "text-stone-900");
-    }
-
-    async function executePgPayment() {
-      const payBtn = document.getElementById("executePayBtn");
-      const methodLabels = {
-        TOSS_CARD: "토스페이먼츠 카드결제",
-        KAKAOPAY: "카카오페이",
-        NAVERPAY: "네이버페이"
-      };
-      const methodName = methodLabels[state.selectedPgMethod] || "간편결제";
-      const origText = payBtn ? payBtn.textContent : "";
-
-      if (payBtn) {
-        payBtn.disabled = true;
-        payBtn.textContent = `⏳ ${methodName} 승인 요청 중...`;
-      }
-
-      await new Promise(r => setTimeout(r, 700));
-
-      if (payBtn) {
-        payBtn.disabled = false;
-        payBtn.textContent = origText;
-      }
-
-      processPayment(state.selectedPayPlan, methodName);
-    }
-
-    function redeemPassCreditForBook() {
-      const targetId = state.pendingPayBookId || state.activeBook?.id;
-      if (!targetId) return;
-      if (state.passCredits <= 0) {
-        showToast("보유 중인 이용권이 부족합니다. 10권 이용권을 충전해 주세요.");
-        return;
-      }
-
-      state.passCredits -= 1;
-      if (!state.unlockedBooks.includes(targetId)) {
-        state.unlockedBooks.push(targetId);
-      }
-      saveState();
-      closeModal("paywallModal");
-      renderBooksGrid();
-      showToast(`🎟️ 이용권 1권이 차감되었습니다! (잔여 ${state.passCredits}권) — 제2막을 이어갑니다.`);
-
-      if (state.activeBook && state.activeBook.id === targetId && state.currentAct === 1) {
-        submitChoice("A");
-      }
-    }
-
-    function processPayment(plan, methodName = "간편결제") {
-      if (plan === "SINGLE") {
-        const targetId = state.pendingPayBookId || state.activeBook?.id;
-        if (targetId && !state.unlockedBooks.includes(targetId)) {
-          state.unlockedBooks.push(targetId);
-        }
-        saveState();
-        closeModal("paywallModal");
-        renderBooksGrid();
-        showToast(`✨ [${methodName}] 단건 영구 소장 결제가 완료되었습니다! 제2막을 이어갑니다.`);
-
-        if (state.activeBook && state.activeBook.id === targetId && state.currentAct === 1) {
-          submitChoice("A");
-        }
-      } else if (plan === "PASS") {
-        state.passCredits += 10;
-        const targetId = state.pendingPayBookId || state.activeBook?.id;
-
-        if (targetId && !state.unlockedBooks.includes(targetId)) {
-          state.passCredits -= 1;
-          state.unlockedBooks.push(targetId);
-          saveState();
-          closeModal("paywallModal");
-          renderBooksGrid();
-          showToast(`🎉 [${methodName}] 10권 이용권 충전 완료! 1권 자동 차감되어 이 작품이 소장되었습니다. (잔여 ${state.passCredits}권)`);
-          if (state.activeBook && state.activeBook.id === targetId && state.currentAct === 1) {
-            submitChoice("A");
-          }
-        } else {
-          saveState();
-          closeModal("paywallModal");
-          showToast(`🎉 [${methodName}] 고전 10권 이용권(5,900원) 충전이 완료되었습니다! (보유 ${state.passCredits}권)`);
-        }
-      }
-    }
     function resumePendingPayAfterAuth() {
       if (state.pendingPayModeAfterAuth) {
         const mode = state.pendingPayModeAfterAuth;
@@ -2462,125 +2498,9 @@
       }
     }
 
-    function startSocialAuth(provider) {
-      const existingSocialUser = state.registeredUsers.find(u => u.provider === provider);
-      if (existingSocialUser && authMode === "login") {
-        state.user = {
-          name: existingSocialUser.name,
-          email: existingSocialUser.email,
-          provider: existingSocialUser.provider
-        };
-        saveState();
-        closeModal("authModal");
-        showToast(`🕯️ ${existingSocialUser.name}님, ${provider} 계정으로 로그인되었습니다.`);
-        resumePendingPayAfterAuth();
-        return;
-      }
-
-      state.pendingSocialProvider = provider;
-      document.getElementById("authMainTabsView").classList.add("hidden");
-      document.getElementById("socialOnboardingView").classList.remove("hidden");
-      document.getElementById("socialProviderBadge").textContent = `${provider} 간편 연동`;
-      document.getElementById("socialNicknameInput").value = "";
-      document.getElementById("socialAgreeTerms").checked = false;
-      document.getElementById("socialAgreeAge").checked = false;
-    }
-
-    function cancelSocialOnboarding() {
-      state.pendingSocialProvider = null;
-      const mainView = document.getElementById("authMainTabsView");
-      const socialView = document.getElementById("socialOnboardingView");
-      if (mainView) mainView.classList.remove("hidden");
-      if (socialView) socialView.classList.add("hidden");
-    }
-
-    function completeSocialSignup() {
-      const provider = state.pendingSocialProvider || "소셜";
-      const nickname = document.getElementById("socialNicknameInput").value.trim();
-      const agreedTerms = document.getElementById("socialAgreeTerms").checked;
-      const agreedAge = document.getElementById("socialAgreeAge").checked;
-
-      if (!nickname) {
-        showToast("서재에서 사용하실 필명(닉네임)을 입력해 주세요.");
-        return;
-      }
-      if (!agreedTerms || !agreedAge) {
-        showToast("필수 이용약관, 개인정보 처리방침 및 만 14세 이상 항목에 동의해 주세요.");
-        return;
-      }
-
-      const newUser = {
-        name: nickname,
-        email: `${provider === "카카오" ? "kakao" : "naver"}_${Date.now()}@i2on.shop`,
-        provider
-      };
-
-      const idx = state.registeredUsers.findIndex(u => u.provider === provider);
-      if (idx >= 0) state.registeredUsers[idx] = newUser;
-      else state.registeredUsers.push(newUser);
-
-      state.user = newUser;
-      saveState();
-      cancelSocialOnboarding();
-      closeModal("authModal");
-      showToast(`🎉 ${nickname}님, ${provider} 회원가입이 완료되었습니다! 환영합니다.`);
-      resumePendingPayAfterAuth();
-    }
-
-    function handleEmailAuth(e) {
-      e.preventDefault();
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const password = document.getElementById("authPassword").value;
-      const nickname = document.getElementById("authNickname").value.trim();
-
-      if (password.length < 6) {
-        showToast("비밀번호는 6자 이상으로 입력해 주세요.");
-        return;
-      }
-
-      if (authMode === "signup") {
-        if (!nickname) {
-          showToast("서재에서 사용할 필명(닉네임)을 입력해 주세요.");
-          return;
-        }
-        const agreedTerms = document.getElementById("agreeTermsCheck").checked;
-        const agreedAge = document.getElementById("agreeAgeCheck").checked;
-        if (!agreedTerms || !agreedAge) {
-          showToast("필수 이용약관, 개인정보 처리방침 및 만 14세 이상 항목에 동의해 주세요.");
-          return;
-        }
-        if (state.registeredUsers.some(u => u.email === email)) {
-          showToast("이미 가입된 이메일입니다. 로그인 탭에서 로그인해 주세요.");
-          switchAuthTab("login");
-          return;
-        }
-
-        const newUser = { name: nickname, email, password, provider: "이메일" };
-        state.registeredUsers.push(newUser);
-        state.user = { name: nickname, email, provider: "이메일" };
-        saveState();
-        closeModal("authModal");
-        showToast(`🎉 ${nickname}님, 회원가입이 완료되었습니다! 서재에 오신 것을 환영합니다.`);
-        resumePendingPayAfterAuth();
-      } else {
-        const found = state.registeredUsers.find(u => u.email === email);
-        if (!found) {
-          showToast("가입 내역이 없는 이메일입니다. 먼저 회원가입을 진행해 주세요.");
-          switchAuthTab("signup");
-          return;
-        }
-        if (found.password && found.password !== password) {
-          showToast("비밀번호가 일치하지 않습니다.");
-          return;
-        }
-        state.user = { name: found.name, email: found.email, provider: "이메일" };
-        saveState();
-        closeModal("authModal");
-        showToast(`🕯️ ${found.name}님, 다시 오신 것을 환영합니다.`);
-        resumePendingPayAfterAuth();
-      }
-    }
-
+    // =========================================================================
+    // 8. AI 시나리오 생성 & 제4막 심리 분석 리포트
+    // =========================================================================
     async function generateNextActScene(book, actNum, history) {
       const sysPrompt = `당신은 '나를 켜다 : 고전 속 나의 선택'의 수석 문학 연출가입니다.
 원작: 《${book.title}》 (${book.author}), 주인공: ${book.role}.
@@ -2726,41 +2646,16 @@
     }
 
     // =========================================================================
-    // 9. 원작 조력자와의 1:1 심야 문답
-    // =========================================================================
-    async function askMentor() {
-      const input = document.getElementById("mentorInput");
-      const question = input.value.trim();
-      if (!question || !state.activeBook) return;
-
-      const chatBox = document.getElementById("mentorChatBox");
-      const mentor = BOOK_MENTORS[state.activeBook.id] || { name: "작품 속 조력자" };
-
-      chatBox.innerHTML += `
-        <div class="text-right">
-          <span class="inline-block px-3.5 py-2 rounded-xl bg-stone-800 text-amber-50 text-xs sm:text-sm text-left">${question}</span>
-        </div>
-      `;
-      input.value = "";
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      const sysPrompt = `당신은 《${state.activeBook.title}》의 등장인물 '${mentor.name}'입니다. 독자가 방금 시뮬레이션을 마치고 현실의 고민을 털어놓았습니다. 작품의 세계관과 철학을 담아 따뜻하고 깊이 있는 위로와 통찰을 3문장 이내의 한국어 존댓말로 건네세요.`;
-      const reply = await callGeminiText(sysPrompt, question);
-      const finalReply = reply || `“그 고민을 안고 여기까지 걸어온 것만으로도 당신은 이미 답을 찾고 있는 셈입니다. 오늘 《${state.activeBook.title}》에서 내렸던 당신의 선택을 믿어보세요.”`;
-
-      chatBox.innerHTML += `
-        <div class="text-xs sm:text-sm text-stone-700 font-serif-kr leading-relaxed">
-          <strong class="text-[#9A4B23]">${mentor.name}:</strong>
-          <span>${finalReply}</span>
-        </div>
-      `;
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    // =========================================================================
-    // 10. 결제 모달 (단건 1,500원 / 10권 이용권 5,900원) & 이용권 차감 로직
+    // 10. 결제 모달 (로그인 연동 + 결제 수단 선택 + 단건 1,500원 / 10권 이용권 5,900원)
     // =========================================================================
     function openPaywallModal(bookIdOrMode) {
+      if (!state.user) {
+        state.pendingPayModeAfterAuth = bookIdOrMode;
+        showToast("🔒 안전한 결제 및 이용권 보관을 위해 먼저 로그인 또는 회원가입을 진행해 주세요.");
+        openAuthModal("login");
+        return;
+      }
+
       const singleCard = document.getElementById("singlePurchaseCard");
       const useCreditBox = document.getElementById("useExistingCreditBox");
       const titleEl = document.getElementById("paywallTitle");
@@ -2772,11 +2667,13 @@
         if (useCreditBox) useCreditBox.classList.add("hidden");
         titleEl.textContent = "고전 10권 이용권 충전하기";
         descEl.textContent = "유효기간 없이 원하는 유료 고전 10권을 선택해 영구 소장할 수 있습니다. (권당 590원꼴)";
+        selectPaymentPlan("PASS");
       } else {
         state.pendingPayBookId = bookIdOrMode;
         if (singleCard) singleCard.classList.remove("hidden");
         titleEl.textContent = "운명의 다음 장을 여시겠습니까?";
         descEl.textContent = "제1막 무료 체험이 끝났습니다. 단건 영구 소장 또는 10권 이용권으로 결말과 심층 리포트를 확인하세요.";
+        selectPaymentPlan("PASS");
 
         if (state.passCredits > 0 && useCreditBox) {
           useCreditBox.classList.remove("hidden");
@@ -2787,6 +2684,50 @@
       }
 
       document.getElementById("paywallModal").classList.remove("hidden");
+    }
+
+    function selectPaymentPlan(plan) {
+      state.selectedPayPlan = plan;
+      const singleCard = document.getElementById("singlePurchaseCard");
+      const passCard = document.getElementById("passPurchaseCard");
+      const summaryEl = document.getElementById("selectedPlanSummary");
+      const payBtn = document.getElementById("executePayBtn");
+
+      if (plan === "SINGLE") {
+        if (singleCard) singleCard.className = "payment-plan-card cursor-pointer p-4 rounded-2xl bg-amber-50/70 border-2 border-[#9A4B23] transition";
+        if (passCard) passCard.className = "payment-plan-card cursor-pointer p-4 rounded-2xl bg-gradient-to-r from-[#262B32] to-[#1A1E24] text-amber-50 border-2 border-transparent opacity-85 hover:opacity-100 transition relative";
+        if (summaryEl) summaryEl.textContent = "단건 작품 전체 열람권 (1,500원)";
+        if (payBtn) payBtn.textContent = "1,500원 토스페이먼츠 안전 결제하기 →";
+      } else {
+        if (singleCard) singleCard.className = "payment-plan-card cursor-pointer p-4 rounded-2xl bg-white border-2 border-[#E8E0D2] hover:border-[#9A4B23] transition";
+        if (passCard) passCard.className = "payment-plan-card cursor-pointer p-4 rounded-2xl bg-gradient-to-r from-[#262B32] to-[#1A1E24] text-amber-50 border-2 border-amber-400 transition relative";
+        if (summaryEl) summaryEl.textContent = "고전 10권 이용권 패키지 (5,900원)";
+        if (payBtn) payBtn.textContent = "5,900원 토스페이먼츠 안전 결제하기 →";
+      }
+    }
+
+    function selectPgMethod(btn, method) {
+      state.selectedPgMethod = method;
+      document.querySelectorAll(".pg-method-btn").forEach(el => {
+        el.className = "pg-method-btn py-2.5 px-3 rounded-xl border border-[#D8CEBE] bg-white font-medium text-stone-700 flex items-center justify-center gap-1.5";
+      });
+      btn.className = "pg-method-btn active py-2.5 px-3 rounded-xl border-2 border-[#9A4B23] bg-amber-50 font-bold text-stone-900 flex items-center justify-center gap-1.5";
+    }
+
+    function executePgPayment() {
+      const payBtn = document.getElementById("executePayBtn");
+      const methodLabel = "토스페이먼츠";
+
+      if (payBtn) {
+        payBtn.disabled = true;
+        payBtn.textContent = `⏳ ${methodLabel} 승인 처리 중...`;
+      }
+
+      setTimeout(() => {
+        if (payBtn) payBtn.disabled = false;
+        selectPaymentPlan(state.selectedPayPlan);
+        processPayment(state.selectedPayPlan);
+      }, 650);
     }
 
     function redeemPassCreditForBook() {
