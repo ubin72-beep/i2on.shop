@@ -423,52 +423,73 @@
       <div class="space-y-4 text-sm text-stone-700 leading-relaxed">
         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8E0D2] space-y-2">
           <div class="text-xs font-bold text-[#7A3818]">📖 작품 전체 줄거리 요약 (발단 · 전개 · 절정 · 결말)</div>
-          <p id="synSummaryText" class="whitespace-pre-line leading-relaxed"></p>
+          <p id="synSummaryText" class="whitespace-pre-line"></p>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-[#E8E0D2] space-y-1.5">
-          <div class="text-xs font-bold text-[#7A3818]">🎭 주요 인물과 갈등 구도</div>
-          <p id="synCharactersText"></p>
+          <div class="text-xs font-bold text-[#7A3818]">🎭 주요 인물과 핵심 갈등 구도</div>
+          <p id="synCharactersText" class="text-xs sm:text-sm"></p>
         </div>
-        <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200/80 space-y-1.5">
-          <div class="text-xs font-bold text-amber-950">💡 오늘 나를 비추는 관전 포인트</div>
-          <p id="synPointText" class="text-amber-950/90"></p>
+        <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200 space-y-1.5">
+          <div class="text-xs font-bold text-[#7A3818]">💡 시뮬레이션 관전 포인트</div>
+          <p id="synPointText" class="text-xs sm:text-sm"></p>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('synopsisModal')" class="px-4 py-2.5 rounded-xl bg-stone-200/70 text-stone-700 text-xs font-bold">닫기</button>
-        <button id="synStartBtn" class="px-6 py-2.5 rounded-xl bg-[#7A3818] hover:bg-[#5E2A10] text-amber-50 text-xs font-bold shadow-sm">줄거리 확인 완료 · 주인공으로 입장하기 →</button>
+        <button onclick="closeModal('synopsisModal')" class="px-4 py-2.5 rounded-xl bg-stone-200/80 hover:bg-stone-300 text-stone-700 text-xs font-bold">닫기</button>
+        <button id="synStartBtn" class="px-5 py-2.5 rounded-xl bg-[#7A3818] hover:bg-[#5E2A10] text-amber-50 text-xs font-bold">주인공으로 입장하기 →</button>
       </div>
     </div>
   </div>
 
-  <!-- 2. 이용권 & 토스페이먼츠 결제 모달 (PG 심사 기준 충족) -->
+  <!-- 2. 이용권 & 토스페이먼츠 결제 모달 (클릭 시에만 팝업으로 표시) -->
   <div id="paywallModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#FBF8F1] border border-[#E8E0D2] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between">
         <div>
-          <span class="text-xs font-bold text-[#0064FF]">TOSS PAYMENTS · 안전결제 시스템</span>
-          <h3 class="font-serif-kr text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">고전 자유 이용권 10권 패키지</h3>
+          <span class="text-xs font-bold text-[#0064FF] uppercase tracking-wider">TOSS PAYMENTS · 안전결제 시스템</span>
+          <h3 class="font-serif-kr text-2xl font-bold text-stone-900 mt-0.5">고전 자유 이용권 충전</h3>
         </div>
         <button onclick="closeModal('paywallModal')" class="w-8 h-8 rounded-full bg-stone-200/70 hover:bg-stone-300 text-stone-700 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
-      <!-- 상품 상세 및 제공 기간 명시 (PG 심사 필수 표기) -->
-      <div class="bg-white border border-[#E8E0D2] rounded-2xl p-5 space-y-3">
-        <div class="flex items-baseline justify-between">
-          <div>
-            <span class="font-bold text-stone-900 block">고전 10선 자유 열람권 (영구 소장)</span>
-            <span class="text-[11px] text-stone-500">제공 기간: 구매 즉시 열람 및 소장 도서 영구 이용</span>
-          </div>
-          <div class="text-right shrink-0">
-            <span class="text-xs text-stone-400 line-through block">9,900원</span>
-            <span class="text-xl font-bold text-[#7A3818]">5,900원</span>
-          </div>
+      <!-- 이용권 권종 선택 (1권 1,500원 / 5권 5,900원) -->
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-stone-800">📚 이용권 권종 선택</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="cursor-pointer">
+            <input type="radio" name="tossProductOption" value="1" onchange="updatePaywallSummary()" class="peer sr-only" />
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#E8E0D2] peer-checked:border-[#0064FF] peer-checked:bg-blue-50/40 transition space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-stone-700">1권 단건 체험권</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 font-bold">단건</span>
+              </div>
+              <div class="text-xl font-bold text-stone-900 pt-1">1,500원</div>
+              <p class="text-[11px] text-stone-500">원하는 고전 1권 전체 막 잠금 해제</p>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input type="radio" name="tossProductOption" value="5" checked onchange="updatePaywallSummary()" class="peer sr-only" />
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#E8E0D2] peer-checked:border-[#0064FF] peer-checked:bg-blue-50/40 transition space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#7A3818]">5권 자유 패키지</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">21% 할인</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 pt-1">
+                <span class="text-xl font-bold text-[#7A3818]">5,900원</span>
+                <span class="text-[11px] text-stone-400 line-through">7,500원</span>
+              </div>
+              <p class="text-[11px] text-stone-500">고전 100선 중 5권 자유 열람</p>
+            </div>
+          </label>
         </div>
-        <ul class="text-xs text-stone-600 space-y-1.5 pt-2 border-t border-stone-100">
-          <li>✓ 순수 퍼블릭 도메인 고전 100선 중 선택한 10권의 제2~4막 전체 잠금 해제</li>
-          <li>✓ 내면 심리 원형(Archetype) 진단 및 9:16 모바일 결과 카드 저장</li>
-          <li>✓ 작중 현자와의 1:1 심야 문답 세션 전체 이용</li>
-        </ul>
+      </div>
+
+      <!-- 포함 혜택 안내 -->
+      <div class="bg-white border border-[#E8E0D2] rounded-2xl p-4 space-y-1.5 text-xs text-stone-600">
+        <div>✓ 순수 퍼블릭 도메인 고전 100선 중 선택한 도서의 제2~4막 전체 잠금 해제</div>
+        <div>✓ 내면 심리 원형(Archetype) 진단 및 9:16 모바일 결과 카드 저장</div>
+        <div>✓ 작중 현자와의 1:1 심야 문답 세션 전체 이용</div>
       </div>
 
       <!-- 결제 수단 선택 (토스페이먼츠 표준 연동) -->
@@ -499,8 +520,8 @@
       </div>
 
       <div class="space-y-2">
-        <button onclick="executePgPayment()" class="w-full py-3.5 rounded-2xl bg-[#0064FF] hover:bg-[#0052D4] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-          <span>💳 토스페이먼츠로 5,900원 결제하기</span>
+        <button id="tossPaySubmitBtn" onclick="executePgPayment()" class="w-full py-3.5 rounded-2xl bg-[#0064FF] hover:bg-[#0052D4] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <span>💳 토스페이먼츠로 5,900원 결제하기 (5권)</span>
         </button>
         <p class="text-[11px] text-center text-stone-500">
           상호명: 큐브박스 (대표: 김미화) · 안전결제 대행: 토스페이먼츠(주)
@@ -2005,7 +2026,25 @@
     // 토스페이먼츠 공식 클라이언트 키 (가맹점 승인 완료 후 발급받은 live_ck_ 키로 교체 가능)
     const TOSS_CLIENT_KEY = localStorage.getItem("i2on_toss_client_key") || "test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq";
 
+    function getSelectedTossProduct() {
+      const optEl = document.querySelector('input[name="tossProductOption"]:checked');
+      const count = optEl ? parseInt(optEl.value, 10) : 5;
+      if (count === 1) {
+        return { count: 1, amount: 1500, orderName: "나를 켜다 고전 자유 이용권 1권 단건" };
+      }
+      return { count: 5, amount: 5900, orderName: "나를 켜다 고전 자유 이용권 5권 패키지" };
+    }
+
+    function updatePaywallSummary() {
+      const product = getSelectedTossProduct();
+      const btn = document.getElementById("tossPaySubmitBtn");
+      if (btn) {
+        btn.innerHTML = `<span>💳 토스페이먼츠로 ${product.amount.toLocaleString()}원 결제하기 (${product.count}권)</span>`;
+      }
+    }
+
     function openPaywallModal() {
+      updatePaywallSummary();
       document.getElementById("paywallModal").classList.remove("hidden");
     }
 
@@ -2016,6 +2055,7 @@
         return;
       }
 
+      const product = getSelectedTossProduct();
       const methodEl = document.querySelector('input[name="tossPayMethod"]:checked');
       const payMethod = methodEl ? methodEl.value : "카드";
       const profile = getActiveProfile();
@@ -2027,12 +2067,12 @@
         try {
           const tossPayments = TossPayments(TOSS_CLIENT_KEY);
           tossPayments.requestPayment(payMethod, {
-            amount: 5900,
+            amount: product.amount,
             orderId: orderId,
-            orderName: "나를 켜다 고전 자유 이용권 10권 패키지",
+            orderName: product.orderName,
             customerName: customerName,
             customerEmail: customerEmail,
-            successUrl: window.location.origin + window.location.pathname + "?payment=success&orderId=" + orderId,
+            successUrl: window.location.origin + window.location.pathname + "?payment=success&orderId=" + orderId + "&passes=" + product.count,
             failUrl: window.location.origin + window.location.pathname + "?payment=fail"
           }).catch(function (error) {
             if (error && error.code === "USER_CANCEL") {
@@ -2047,17 +2087,18 @@
         }
       }
 
-      grantPurchasedPasses(orderId);
+      grantPurchasedPasses(orderId, product.count);
     }
 
-    function grantPurchasedPasses(orderId) {
+    function grantPurchasedPasses(orderId, passCountToAdd) {
+      const addCount = parseInt(passCountToAdd, 10) || 5;
       const profile = getActiveProfile();
-      profile.passCount += 10;
+      profile.passCount += addCount;
       if (!appState.currentUser) appState.guestPassCount = profile.passCount;
       saveState();
       updateHeaderUI();
       closeModal("paywallModal");
-      alert("🎉 토스페이먼츠 결제가 정상 승인되었습니다!\n주문번호: " + (orderId || "I2ON_APPROVED") + "\n고전 자유 이용권 10권이 즉시 충전되었습니다.");
+      alert("🎉 토스페이먼츠 결제가 정상 승인되었습니다!\n주문번호: " + (orderId || "I2ON_APPROVED") + "\n고전 자유 이용권 " + addCount + "권이 즉시 충전되었습니다.");
     }
 
     (function handleTossRedirectCallback() {
@@ -2066,52 +2107,51 @@
         const status = params.get("payment");
         if (status === "success") {
           const orderId = params.get("orderId") || ("I2ON_" + Date.now());
+          const passes = params.get("passes") || "5";
           window.history.replaceState({}, document.title, window.location.pathname);
-          setTimeout(() => grantPurchasedPasses(orderId), 200);
+          setTimeout(() => grantPurchasedPasses(orderId, passes), 250);
         } else if (status === "fail") {
-          const msg = params.get("message") || "결제가 완료되지 않았습니다.";
           window.history.replaceState({}, document.title, window.location.pathname);
-          setTimeout(() => alert("결제 실패 안내: " + msg), 200);
+          setTimeout(() => alert("결제가 완료되지 않았습니다. 다시 시도해 주세요."), 250);
         }
       } catch (e) {}
     })();
 
     function openCollectionModal(tab) {
-      switchCollectionTab(tab);
+      switchCollectionTab(tab || "ARCHIVE");
       const profile = getActiveProfile();
-      const archiveContainer = document.getElementById("archiveListContainer");
+      const archiveBox = document.getElementById("archiveListContainer");
       if (profile.completedBooks.length === 0) {
-        archiveContainer.innerHTML = `<div class="col-span-2 text-center py-8 text-xs text-stone-500 bg-white rounded-2xl border border-[#E8E0D2]">아직 완주한 고전이 없습니다. 첫 번째 고전의 주인공이 되어보세요!</div>`;
+        archiveBox.innerHTML = `<p class="text-xs text-stone-500 col-span-2 py-4">아직 완주한 고전이 없습니다. 서가에서 첫 번째 고전의 주인공이 되어보세요!</p>`;
       } else {
-        archiveContainer.innerHTML = profile.completedBooks.map(item => `
+        archiveBox.innerHTML = profile.completedBooks.map(c => `
           <div class="bg-white p-4 rounded-2xl border border-[#E8E0D2] space-y-1.5">
-            <div class="flex justify-between text-[11px] font-bold text-[#9A4B23]">
-              <span>${item.category}</span>
-              <span>${item.date}</span>
+            <div class="flex justify-between text-[10px] font-bold text-[#9A4B23]">
+              <span>${c.category}</span>
+              <span>${c.date}</span>
             </div>
-            <h4 class="font-serif-kr font-bold text-base text-stone-900">《${item.title}》</h4>
-            <p class="text-xs font-medium text-stone-700">${item.archetype}</p>
-            <p class="text-[11px] text-stone-500">이성 ${item.logicPct}% · 감정 ${item.emotionPct}%</p>
+            <h4 class="font-serif-kr font-bold text-base text-stone-900">《${c.title}》</h4>
+            <p class="text-xs font-medium text-stone-700">${c.archetype}</p>
+            <div class="text-[11px] text-stone-500">이성 ${c.logicPct}% · 감정 ${c.emotionPct}%</div>
           </div>
         `).join("");
       }
 
       document.getElementById("challengeModalScore").textContent = `${profile.challengeBooks.length} / 100 권`;
-      document.getElementById("challengeModalBar").style.width = `${profile.challengeBooks.length}%`;
+      document.getElementById("challengeModalBar").style.width = `${Math.min(100, profile.challengeBooks.length)}%`;
       document.getElementById("collectionModal").classList.remove("hidden");
     }
 
     function switchCollectionTab(tab) {
-      const isArch = tab === "ARCHIVE";
-      document.getElementById("archiveTabContent").classList.toggle("hidden", !isArch);
-      document.getElementById("challengeTabContent").classList.toggle("hidden", isArch);
-      document.getElementById("tabArchiveBtn").className = isArch ? "px-4 py-2 rounded-full text-xs font-bold bg-[#1E242B] text-white" : "px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-[#E8E0D2]";
-      document.getElementById("tabChallengeBtn").className = !isArch ? "px-4 py-2 rounded-full text-xs font-bold bg-[#1E242B] text-white" : "px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-[#E8E0D2]";
-    }
-
-    function openVoteModal() {
-      renderVotes();
-      document.getElementById("voteModal").classList.remove("hidden");
+      const isArchive = tab === "ARCHIVE";
+      document.getElementById("archiveTabContent").classList.toggle("hidden", !isArchive);
+      document.getElementById("challengeTabContent").classList.toggle("hidden", isArchive);
+      document.getElementById("tabArchiveBtn").className = isArchive
+        ? "px-4 py-2 rounded-full text-xs font-bold bg-[#1E242B] text-white"
+        : "px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-[#E8E0D2]";
+      document.getElementById("tabChallengeBtn").className = !isArchive
+        ? "px-4 py-2 rounded-full text-xs font-bold bg-[#1E242B] text-white"
+        : "px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-[#E8E0D2]";
     }
 
     function openMoodRecommender() {
@@ -2120,24 +2160,29 @@
     }
 
     function recommendByMood(cat) {
-      const pool = BOOKS.filter(b => b.category === cat);
-      const picked = pool[Math.floor(Math.random() * Math.min(6, pool.length))];
+      const list = BOOKS.filter(b => b.category === cat);
+      const pick = list[Math.floor(Math.random() * list.length)];
       const box = document.getElementById("moodResultBox");
-      box.classList.remove("hidden");
       box.innerHTML = `
-        <div class="text-xs font-bold text-[#7A3818]">오늘 당신의 마음에 추천하는 고전</div>
-        <div class="font-serif-kr font-bold text-base text-stone-900">《${picked.title}》 — ${picked.author}</div>
-        <p class="text-xs text-stone-700 line-clamp-3">${picked.summary}</p>
-        <button onclick="closeModal('moodModal'); startBookStory(${picked.id});" class="mt-1 px-4 py-2 rounded-xl bg-[#7A3818] text-amber-50 text-xs font-bold">지금 바로 시작하기 →</button>
+        <div class="text-xs font-bold text-[#7A3818]">✨ 오늘 당신의 마음과 가장 닮은 고전</div>
+        <div class="font-serif-kr font-bold text-lg text-stone-900">《${pick.title}》 — ${pick.author}</div>
+        <p class="text-xs text-stone-700 leading-relaxed">${pick.point}</p>
+        <div class="pt-1 flex gap-2">
+          <button onclick="closeModal('moodModal'); openSynopsisModal(${pick.id})" class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-xs font-bold text-stone-800">줄거리 요약</button>
+          <button onclick="closeModal('moodModal'); startBookStory(${pick.id})" class="px-4 py-2 rounded-xl bg-[#7A3818] text-amber-50 text-xs font-bold">바로 입장하기 →</button>
+        </div>
       `;
+      box.classList.remove("hidden");
     }
 
     function openAuthModal(signup) {
       isSignupMode = signup;
       document.getElementById("authModalTitle").textContent = signup ? "서재 회원가입" : "서재 로그인";
       document.getElementById("authNicknameWrap").classList.toggle("hidden", !signup);
-      document.getElementById("authSubmitBtn").textContent = signup ? "가입하고 서재 열기" : "로그인";
-      document.getElementById("authSwitchBtn").textContent = signup ? "이미 계정이 있으신가요? 로그인" : "아직 서재 계정이 없으신가요? 회원가입";
+      document.getElementById("authSubmitBtn").textContent = signup ? "회원가입 완료" : "로그인";
+      document.getElementById("authSwitchBtn").textContent = signup
+        ? "이미 계정이 있으신가요? 로그인하기"
+        : "아직 서재 계정이 없으신가요? 회원가입";
       document.getElementById("authModal").classList.remove("hidden");
     }
 
@@ -2147,17 +2192,24 @@
 
     function handleAuthSubmit() {
       const email = document.getElementById("authEmail").value.trim();
-      const nickInput = document.getElementById("authNickname").value.trim();
-      if (!email) {
-        alert("이메일 주소를 입력해 주세요.");
+      const pw = document.getElementById("authPassword").value.trim();
+      const nick = document.getElementById("authNickname").value.trim();
+      if (!email || !pw) {
+        alert("이메일과 비밀번호를 입력해 주세요.");
         return;
       }
-      const nickname = nickInput || (email === "admin@i2on.shop" ? "오너82님" : email.split("@")[0]);
       const today = new Date().toLocaleDateString("ko-KR");
-      let user = appState.users.find(u => u.email === email);
-      if (!user) {
-        user = {
-          nickname,
+      if (isSignupMode) {
+        if (!nick) {
+          alert("서재에서 사용하실 필명을 입력해 주세요.");
+          return;
+        }
+        if (appState.users.some(u => u.email === email)) {
+          alert("이미 등록된 이메일 주소입니다.");
+          return;
+        }
+        appState.users.push({
+          nickname: nick,
           email,
           passCount: 0,
           joinedAt: today,
@@ -2166,12 +2218,28 @@
           completedBooks: [],
           challengeBooks: [],
           dailyChallengeLog: {}
-        };
-        appState.users.push(user);
+        });
+        appState.currentUser = { nickname: nick, email };
       } else {
-        user.lastActive = today;
+        let user = appState.users.find(u => u.email === email);
+        if (!user) {
+          user = {
+            nickname: email.split("@")[0],
+            email,
+            passCount: 0,
+            joinedAt: today,
+            lastActive: today,
+            unlockedBooks: [1, 2, 3, 4],
+            completedBooks: [],
+            challengeBooks: [],
+            dailyChallengeLog: {}
+          };
+          appState.users.push(user);
+        } else {
+          user.lastActive = today;
+        }
+        appState.currentUser = { nickname: user.nickname, email: user.email };
       }
-      appState.currentUser = { nickname: user.nickname, email: user.email };
       saveState();
       updateHeaderUI();
       renderBooks();
@@ -2189,14 +2257,14 @@
       const titleEl = document.getElementById("legalModalTitle");
       const bodyEl = document.getElementById("legalModalBody");
       if (type === "TERMS") {
-        titleEl.textContent = "서비스 이용약관 (큐브박스 · i2on.shop)";
-        bodyEl.textContent = "제1조 (목적) 본 약관은 큐브박스(대표 김미화)가 운영하는 ‘나를 켜다(https://i2on.shop)’ 문학 심리 시뮬레이션 서비스의 이용 조건 및 절차를 규정합니다.\n\n제2조 (콘텐츠 저작권) 본 서비스에서 제공하는 모든 고전 모티프는 저작자 사후 70년이 경과한 순수 퍼블릭 도메인 원작을 바탕으로 큐브박스가 독자적으로 각색·기획한 2차적 창작물입니다. 무단 복제 및 상업적 크롤링을 금합니다.";
+        titleEl.textContent = "서비스 이용약관";
+        bodyEl.textContent = "제1조 (목적)\n본 약관은 큐브박스(이하 '회사')가 운영하는 '나를 켜다(https://i2on.shop)' 대화형 문학 심리 시뮬레이션 서비스의 이용조건 및 절차에 관한 사항을 규정합니다.\n\n제2조 (콘텐츠 저작권 안내)\n본 서비스의 고전 100선 시나리오는 저작자 사후 70년이 경과한 순수 퍼블릭 도메인 원작을 바탕으로 회사가 독자적으로 재창작한 2차적 저작물입니다.\n\n제3조 (100선 완독 챌린지 운영 기준)\n50선·100선 모바일 상품권 챌린지는 정식 유료 오픈일부터 정식 집계되며, 각 도서 제1~3막 중 최소 1회 이상 10자 이상의 자유 서술('제3의 선택')을 포함해 완주한 경우(1일 최대 5권)에 한해 인정됩니다.";
       } else if (type === "PRIVACY") {
-        titleEl.textContent = "개인정보 처리방침";
-        bodyEl.textContent = "큐브박스(개인정보보호책임자: 김유빈)는 회원 가입, 유료 이용권 결제(토스페이먼츠 PG 대행) 및 50선·100선 챌린지 상품권 발송을 위해 최소한의 개인정보(필명, 이메일, 상품권 수령 시 연락처)만을 안전하게 수집·이용하며, 법령에 따른 보유 기간 종료 후 지체 없이 파기합니다.";
+        titleEl.textContent = "개인정보처리방침";
+        bodyEl.textContent = "1. 수집하는 개인정보 항목\n- 회원가입 및 로그인: 이메일 주소, 필명(닉네임), 비밀번호\n- 유료 결제 시: 주문번호, 결제 승인 내역 (카드번호 등은 토스페이먼츠 PG사를 통해 암호화 처리되며 회사는 직접 저장하지 않습니다)\n\n2. 개인정보의 보유 및 이용기간\n회원 탈퇴 시 즉시 파기하며, 전자상거래법에 따른 계약·결제 기록은 5년간 안전하게 보관합니다.\n\n3. 개인정보보호책임자: 김유빈 (support@i2on.shop)";
       } else {
-        titleEl.textContent = "환불 및 100선 완독 챌린지 운영 정책";
-        bodyEl.textContent = "1. 유료 이용권 구매 후 7일 이내 미사용 잔여분에 대해서는 전액 청약철회가 가능합니다.\n2. 50선 돌파(1만원권)·100선 완독(3만원권) 모바일 상품권 챌린지는 정식 유료 오픈일부터 집계되며, 각 고전의 1~3막 중 최소 1회 이상 ‘제3의 선택(10자 이상 직접 서술)’을 입력하여 완주한 기록만 인정됩니다(1일 최대 5권).";
+        titleEl.textContent = "환불 및 청약철회 규정";
+        bodyEl.textContent = "1. 전액 환불 기준\n유료 이용권(1권 단건 1,500원 / 5권 패키지 5,900원) 구매 후 7일 이내에 이용권을 단 1회도 사용하지 않은 경우 전액 환불이 가능합니다.\n\n2. 부분 환불 기준\n5권 패키지 구매 후 7일 이내 일부 이용권을 사용한 경우, 사용한 권수만큼 정상가(1권당 1,500원)를 공제한 잔액을 환불해 드립니다.\n\n3. 환불 신청 방법\n고객센터 이메일(support@i2on.shop)로 주문번호와 성함을 접수해 주시면 영업일 기준 2~5일 이내에 토스페이먼츠 승인 취소를 통해 환불 처리됩니다.";
       }
       document.getElementById("legalModal").classList.remove("hidden");
     }
@@ -2208,19 +2276,52 @@
     function goHome() {
       document.getElementById("storyView").classList.add("hidden");
       document.getElementById("homeView").classList.remove("hidden");
+      renderBooks();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    /* =====================================================================
+       12. 서재 백색소음(장작/빗소리 신디사이저) & PWA 설치
+       ===================================================================== */
     let audioCtx = null;
     let isSoundOn = false;
+    let soundNode = null;
+
     function toggleAmbientSound() {
-      isSoundOn = !isSoundOn;
-      document.getElementById("soundIcon").textContent = isSoundOn ? "🔊" : "🔇";
-      document.getElementById("soundLabel").textContent = isSoundOn ? "서재 소리 켜짐" : "서재 소리 꺼짐";
-      if (isSoundOn && !audioCtx) {
+      const iconEl = document.getElementById("soundIcon");
+      const labelEl = document.getElementById("soundLabel");
+      if (!isSoundOn) {
         try {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const bufferSize = 2 * audioCtx.sampleRate;
+          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          let lastOut = 0.0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            output[i] = (lastOut + (0.02 * white)) / 1.02;
+            lastOut = output[i];
+            output[i] *= 0.12;
+          }
+          soundNode = audioCtx.createBufferSource();
+          soundNode.buffer = noiseBuffer;
+          soundNode.loop = true;
+          soundNode.connect(audioCtx.destination);
+          soundNode.start(0);
+          isSoundOn = true;
+          iconEl.textContent = "🔊";
+          labelEl.textContent = "서재 빗소리 켜짐";
         } catch (e) {}
+      } else {
+        if (soundNode) {
+          try { soundNode.stop(); } catch (e) {}
+          soundNode = null;
+        }
+        isSoundOn = false;
+        iconEl.textContent = "🔇";
+        labelEl.textContent = "서재 소리 꺼짐";
       }
     }
 
@@ -2229,19 +2330,23 @@
       e.preventDefault();
       deferredPrompt = e;
     });
+
     function triggerPwaInstall() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        deferredPrompt = null;
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
       } else {
-        alert("스마트폰 브라우저 메뉴(⋮ 또는 공유 버튼)에서 [홈 화면에 추가]를 누르시면 앱처럼 바로 실행하실 수 있습니다!");
+        alert("📱 스마트폰 브라우저 메뉴에서 [홈 화면에 추가] 또는 [앱 설치]를 누르시면 바탕화면 앱처럼 바로 실행하실 수 있습니다!");
       }
     }
 
-    document.addEventListener("contextmenu", (e) => {
-      if (!["INPUT", "TEXTAREA"].includes(e.target.tagName)) e.preventDefault();
-    });
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
 
+    /* 초기 실행 */
     updateHeaderUI();
     renderBooks();
     renderVotes();
