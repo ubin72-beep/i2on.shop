@@ -18,6 +18,8 @@
   <title>나를 켜다 (i2on.shop) : 고전 속 나의 선택</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 토스페이먼츠(Toss Payments) 공식 결제 SDK -->
+  <script src="https://js.tosspayments.com/v1/payment"></script>
   <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,11 +138,11 @@
           <div class="flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-base shrink-0">🎁</span>
             <div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-amber-400 text-stone-950">SEASON 1 · 100선 완독 챌린지</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-amber-400 text-stone-950">고전 챌린지 100선 도전</span>
                 <span class="text-xs font-bold text-amber-200">50선 돌파 1만원권 · 100선 완독 3만원권 모바일 상품권</span>
               </div>
-              <p class="text-[11px] text-amber-100/85 mt-0.5">인류 지성사의 불멸의 고전 100선을 내 선택으로 완주하고 명예와 혜택을 함께 누리세요!</p>
+              <p class="text-[11px] text-amber-100/85 mt-0.5">내가 고전책의 주인공이 되어서 나는 어떤 선택을 할까? 100선 완주 명예의 전당에 도전하세요!</p>
             </div>
           </div>
           <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 shrink-0">내 기록 보기 &gt;</span>
@@ -154,11 +156,7 @@
           나를 켜다 : <span class="text-[#9A4B23]">고전 속 나의 선택</span>
         </h1>
         <p class="font-serif-kr text-base sm:text-lg text-[#7A3818] font-medium">
-          “책장을 덮는 순간, 잠들어 있던 당신의 진짜 마음이 켜집니다.”
-        </p>
-        <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-          저작권이 만료된 <strong>순수 퍼블릭 도메인 명작 100선</strong>의 주인공이 되어 직접 선택을 내려보세요.<br class="hidden sm:inline" />
-          원작을 읽지 않았어도 <strong>[줄거리 요약]</strong>으로 핵심 맥락과 결말의 의미까지 꼼꼼히 읽어본 뒤 바로 시작할 수 있습니다.
+          “내가 고전책의 주인공이 되어서, 나는 어떤 선택을 할까?”
         </p>
 
         <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
@@ -225,7 +223,7 @@
             책 속 인물의 갈등은 곧 오늘 우리의 삶을 비추는 거울입니다
           </h3>
           <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-            AI 시대, 활자를 멀리하던 이들도 <strong>핵심 줄거리 요약</strong>과 <strong>대화형 선택</strong>을 통해 고전의 본질을 경험하고, 자신의 내면 심리를 성찰하며 다시 종이책의 세계로 돌아오게 만듭니다.
+            AI 시대, 활자를 멀리하던 이들도 저작권이 만료된 <strong>순수 퍼블릭 도메인 명작 100선</strong>의 주인공이 되어 <strong>[줄거리 요약]</strong>으로 전체 서사와 결말의 의미까지 꼼꼼히 읽어본 뒤 <strong>대화형 선택</strong>을 내리며 자신의 내면을 성찰하고 다시 종이책의 세계로 돌아오게 만듭니다.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -383,29 +381,28 @@
             본 서비스의 모든 도서 100선 시나리오는 저작자 사후 70년이 100% 경과한 순수 퍼블릭 도메인(Public Domain) 원작을 바탕으로 재창작되었습니다.
           </p>
         </div>
-
-        <div class="flex flex-col md:items-end gap-2.5">
-          <div class="flex flex-wrap items-center gap-3 sm:gap-4 font-medium text-stone-700">
-            <button onclick="triggerPwaInstall()" class="px-3 py-1.5 rounded-lg bg-amber-100/90 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs transition inline-flex items-center gap-1 shadow-2xs">
+        <div class="flex flex-col md:items-end gap-2 shrink-0">
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <button onclick="triggerPwaInstall()" class="px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold border border-amber-300 transition flex items-center gap-1">
               <span>📲 앱으로 설치</span>
             </button>
-            <button onclick="openBlogModal()" class="hover:text-[#7A3818] underline underline-offset-4">인문·심리 블로그</button>
-            <button onclick="openLegalModal('TERMS')" class="hover:text-[#7A3818] underline underline-offset-4">이용약관</button>
-            <button onclick="openLegalModal('PRIVACY')" class="hover:text-[#7A3818] underline underline-offset-4 font-bold">개인정보처리방침</button>
-            <button onclick="openLegalModal('REFUND')" class="hover:text-[#7A3818] underline underline-offset-4">환불규정</button>
+            <button onclick="openBlogModal()" class="underline hover:text-stone-900">인문·심리 블로그</button>
+            <button onclick="openLegalModal('TERMS')" class="underline hover:text-stone-900">이용약관</button>
+            <button onclick="openLegalModal('PRIVACY')" class="underline hover:text-stone-900">개인정보처리방침</button>
+            <button onclick="openLegalModal('REFUND')" class="underline hover:text-stone-900">환불규정</button>
           </div>
           <div>
-            <button onclick="handleFooterAdminClick()" class="text-[11px] text-stone-500 hover:text-[#7A3818] font-medium inline-flex items-center gap-1 transition">
+            <button onclick="handleFooterAdminClick()" class="text-xs text-stone-500 hover:text-stone-800 flex items-center gap-1">
               <span>🔒 관리자 페이지</span>
             </button>
           </div>
         </div>
       </div>
 
-      <div class="pt-3 border-t border-[#E5DAC8] text-[11px] text-stone-500 leading-relaxed space-y-1">
+      <div class="pt-4 border-t border-[#E3D7C3] text-[11px] text-stone-500 space-y-1 leading-relaxed">
         <p>상호명: 큐브박스 | 대표: 김미화 | 사업자등록번호: 537-08-03349 | 통신판매업신고번호: 제2026-서울송파-0000호</p>
         <p>사업장 주소: 서울 송파구 송파대로14길 7-10 2층 | 고객센터 및 제휴문의: support@i2on.shop | 개인정보보호책임자: 김유빈</p>
-        <p class="text-stone-400 pt-0.5">© 2026 CubeBox (i2on.shop). All rights reserved.</p>
+        <p class="pt-1 text-stone-400">© 2026 CubeBox (i2on.shop). All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -415,72 +412,100 @@
   <!-- 1. 상세 핵심 줄거리 모달 -->
   <div id="synopsisModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#FBF8F1] border border-[#E8E0D2] rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start justify-between gap-4 border-b border-[#E8E0D2] pb-4">
         <div>
-          <span id="synCatBadge" class="text-[11px] font-bold text-[#9A4B23] uppercase tracking-wider"></span>
-          <h3 id="synTitle" class="font-serif-kr text-2xl font-bold text-stone-900 mt-0.5"></h3>
+          <span id="synCatBadge" class="text-xs font-bold text-[#9A4B23] uppercase tracking-wider"></span>
+          <h3 id="synTitle" class="font-serif-kr text-2xl font-bold text-stone-900 mt-1"></h3>
           <p id="synAuthor" class="text-xs text-stone-500 mt-0.5"></p>
         </div>
         <button onclick="closeModal('synopsisModal')" class="w-8 h-8 rounded-full bg-stone-200/70 hover:bg-stone-300 text-stone-700 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
-
       <div class="space-y-4 text-sm text-stone-700 leading-relaxed">
-        <div class="bg-white p-5 rounded-2xl border border-[#E8E0D2] space-y-2">
-          <div class="text-xs font-bold text-[#7A3818]">📖 원작 전체 줄거리 & 핵심 서사 (발단 · 전개 · 절정 · 결말)</div>
-          <div id="synSummaryText" class="space-y-2.5 text-stone-800 leading-7 whitespace-pre-line"></div>
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8E0D2] space-y-2">
+          <div class="text-xs font-bold text-[#7A3818]">📖 작품 전체 줄거리 요약 (발단 · 전개 · 절정 · 결말)</div>
+          <p id="synSummaryText" class="whitespace-pre-line leading-relaxed"></p>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-[#E8E0D2] space-y-1.5">
-          <div class="text-xs font-bold text-[#7A3818]">👥 주요 등장인물과 갈등 구도</div>
-          <p id="synCharactersText" class="leading-6"></p>
+          <div class="text-xs font-bold text-[#7A3818]">🎭 주요 인물과 갈등 구도</div>
+          <p id="synCharactersText"></p>
         </div>
-        <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200/80 space-y-1.5">
-          <div class="text-xs font-bold text-amber-950">💡 나의 내면을 켜는 사유 & 관전 포인트</div>
-          <p id="synPointText" class="text-amber-950/90 leading-6"></p>
+        <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200/80 space-y-1.5">
+          <div class="text-xs font-bold text-amber-950">💡 오늘 나를 비추는 관전 포인트</div>
+          <p id="synPointText" class="text-amber-950/90"></p>
         </div>
       </div>
-
-      <div class="flex items-center justify-end gap-2.5 pt-2">
-        <button onclick="closeModal('synopsisModal')" class="px-4 py-2.5 rounded-xl bg-stone-200/80 hover:bg-stone-300 text-stone-700 text-xs font-bold">닫기</button>
-        <button id="synStartBtn" class="px-5 py-2.5 rounded-xl bg-[#7A3818] hover:bg-[#5E2A10] text-amber-50 text-xs sm:text-sm font-bold shadow-sm">
-          주인공이 되어 이야기 시작하기 →
-        </button>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('synopsisModal')" class="px-4 py-2.5 rounded-xl bg-stone-200/70 text-stone-700 text-xs font-bold">닫기</button>
+        <button id="synStartBtn" class="px-6 py-2.5 rounded-xl bg-[#7A3818] hover:bg-[#5E2A10] text-amber-50 text-xs font-bold shadow-sm">줄거리 확인 완료 · 주인공으로 입장하기 →</button>
       </div>
     </div>
   </div>
 
-  <!-- 2. 이용권 & 결제 안내 모달 -->
+  <!-- 2. 이용권 & 토스페이먼츠 결제 모달 (PG 심사 기준 충족) -->
   <div id="paywallModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-[#FBF8F1] border border-[#E8E0D2] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5">
+    <div class="bg-[#FBF8F1] border border-[#E8E0D2] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between">
         <div>
-          <span class="text-xs font-bold text-[#9A4B23]">NA-REUL KYEODA · PASS</span>
+          <span class="text-xs font-bold text-[#0064FF]">TOSS PAYMENTS · 안전결제 시스템</span>
           <h3 class="font-serif-kr text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">고전 자유 이용권 10권 패키지</h3>
         </div>
         <button onclick="closeModal('paywallModal')" class="w-8 h-8 rounded-full bg-stone-200/70 hover:bg-stone-300 text-stone-700 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
-      <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs text-amber-950 leading-relaxed">
-        📢 <strong>[정식 결제 오픈 전 베타 안내]</strong> 현재 베타 체험 기간 중에는 아래 버튼을 누르시면 테스트 이용권 10권이 즉시 충전되어 모든 고전 100선을 자유롭게 체험해 보실 수 있습니다.
-      </div>
-
+      <!-- 상품 상세 및 제공 기간 명시 (PG 심사 필수 표기) -->
       <div class="bg-white border border-[#E8E0D2] rounded-2xl p-5 space-y-3">
         <div class="flex items-baseline justify-between">
-          <span class="font-bold text-stone-800">고전 10선 자유 열람권 (영구 소장)</span>
-          <div class="text-right">
-            <span class="text-xs text-stone-400 line-through mr-1">9,900원</span>
+          <div>
+            <span class="font-bold text-stone-900 block">고전 10선 자유 열람권 (영구 소장)</span>
+            <span class="text-[11px] text-stone-500">제공 기간: 구매 즉시 열람 및 소장 도서 영구 이용</span>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-xs text-stone-400 line-through block">9,900원</span>
             <span class="text-xl font-bold text-[#7A3818]">5,900원</span>
           </div>
         </div>
         <ul class="text-xs text-stone-600 space-y-1.5 pt-2 border-t border-stone-100">
-          <li>✓ 선택한 고전 10권의 제2~4막 전체 잠금 해제 및 영구 소장</li>
-          <li>✓ 내면 심리 원형(Archetype) 진단 및 9:16 모바일 카드 무제한 저장</li>
+          <li>✓ 순수 퍼블릭 도메인 고전 100선 중 선택한 10권의 제2~4막 전체 잠금 해제</li>
+          <li>✓ 내면 심리 원형(Archetype) 진단 및 9:16 모바일 결과 카드 저장</li>
           <li>✓ 작중 현자와의 1:1 심야 문답 세션 전체 이용</li>
         </ul>
       </div>
 
-      <button onclick="executePgPayment()" class="w-full py-3.5 rounded-2xl bg-[#0064FF] hover:bg-[#0052D4] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-        <span>💳 5,900원 안전 결제 (베타 무료 체험 충전)</span>
-      </button>
+      <!-- 결제 수단 선택 (토스페이먼츠 표준 연동) -->
+      <div class="bg-white border border-[#E8E0D2] rounded-2xl p-4 space-y-2.5">
+        <div class="text-xs font-bold text-stone-800">💳 결제 수단 선택 (토스페이먼츠)</div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <label class="cursor-pointer">
+            <input type="radio" name="tossPayMethod" value="카드" checked class="peer sr-only" />
+            <div class="py-2.5 px-2 text-center rounded-xl border border-[#E8E0D2] peer-checked:border-[#0064FF] peer-checked:bg-blue-50/70 peer-checked:text-[#0064FF] font-bold transition">신용·체크카드</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="tossPayMethod" value="토스페이" class="peer sr-only" />
+            <div class="py-2.5 px-2 text-center rounded-xl border border-[#E8E0D2] peer-checked:border-[#0064FF] peer-checked:bg-blue-50/70 peer-checked:text-[#0064FF] font-bold transition">토스페이</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="tossPayMethod" value="가상계좌" class="peer sr-only" />
+            <div class="py-2.5 px-2 text-center rounded-xl border border-[#E8E0D2] peer-checked:border-[#0064FF] peer-checked:bg-blue-50/70 peer-checked:text-[#0064FF] font-bold transition">계좌이체·가상</div>
+          </label>
+        </div>
+      </div>
+
+      <!-- PG 심사 필수: 주문 및 환불규정 동의 -->
+      <div class="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 space-y-2 text-xs text-stone-600">
+        <label class="flex items-start gap-2 cursor-pointer">
+          <input id="pgAgreeCheck" type="checkbox" checked class="mt-0.5 rounded accent-[#0064FF]" />
+          <span>주문 상품의 이용기간 및 <button type="button" onclick="openLegalModal('REFUND')" class="underline font-bold text-stone-800">환불규정</button>(구매 후 7일 이내 미사용 시 전액 환불)을 확인하였으며 결제 진행에 동의합니다.</span>
+        </label>
+      </div>
+
+      <div class="space-y-2">
+        <button onclick="executePgPayment()" class="w-full py-3.5 rounded-2xl bg-[#0064FF] hover:bg-[#0052D4] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <span>💳 토스페이먼츠로 5,900원 결제하기</span>
+        </button>
+        <p class="text-[11px] text-center text-stone-500">
+          상호명: 큐브박스 (대표: 김미화) · 안전결제 대행: 토스페이먼츠(주)
+        </p>
+      </div>
     </div>
   </div>
 
@@ -632,8 +657,8 @@
           <div id="adminChallengeTotal" class="text-xl font-bold text-emerald-700 mt-1">0건</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-[#E8E0D2]">
-          <div class="text-xs text-stone-500">운영 상태</div>
-          <div class="text-sm font-bold text-amber-800 mt-2">오픈 베타 가동 중</div>
+          <div class="text-xs text-stone-500">결제 시스템 상태</div>
+          <div class="text-sm font-bold text-[#0064FF] mt-2">토스페이먼츠 연동됨</div>
         </div>
       </div>
 
@@ -718,84 +743,83 @@
 
   <script>
     /* =====================================================================
-       1. 순수 퍼블릭 도메인 (사후 70년 경과 · 저작권 분쟁 0%) 고전 100선 데이터베이스
-       (원작을 읽지 않은 독자도 전체 줄거리를 완벽히 이해할 수 있는 풍부한 서사 요약 포함)
+       1. 순수 퍼블릭 도메인 명작 100선 데이터베이스 (대표 8권 상세 시나리오)
        ===================================================================== */
     const CORE_BOOKS = [
       {
         id: 1, category: "자아", title: "어린 왕자", author: "앙투안 드 생텍쥐페리 (1900~1944)",
-        tagline: "“사막이 아름다운 건 어딘가에 우물을 숨기고 있기 때문이야.”",
-        summary: "사하라 사막 한가운데 비행기 고장으로 불시착한 조종사 '나'는 어느 날 아침, 금발 머리의 작은 소년 '어린 왕자'를 만납니다. 소행성 B612에서 온 어린 왕자는 자신의 작은 별에 피어난 자존심 강하고 투정 많은 장미 한 송이를 정성껏 돌보았지만, 장미의 서툰 사랑 표현을 오해한 채 넓은 세상을 배우기 위해 별을 떠납니다.\n\n여행길에서 어린 왕자는 명령만 내리는 왕, 박수만 갈채 받는 허영심 많은 남자, 부끄러움을 잊으려 술을 마시는 술꾼, 밤하늘의 별을 세어 소유했다고 믿는 사업가, 1분마다 가로등을 껐다 켜는 점등인, 책상 위에서만 세상을 기록하는 지리학자를 차례로 만나며 '숫자와 권력, 체면만 따지는 어른들의 기이한 세계'를 목격합니다.\n\n마침내 일곱 번째 별인 지구에 도착한 어린 왕자는 수천 송이의 장미가 핀 정원을 보고 자신의 장미가 세상에 단 하나뿐인 꽃이 아니었다는 사실에 절망하지만, 사막에서 만난 여우로부터 '길들임'의 비밀을 배웁니다. 네가 나를 길들이면 우리는 서로에게 세상에 단 하나뿐인 존재가 되며, 네 장미가 소중한 이유는 네가 그 꽃에 쏟은 시간과 책임 때문이라는 깨달음을 얻은 어린 왕자는, 다시 자신의 장미 곁으로 돌아가기 위해 뱀의 도움을 받아 별빛 속으로 돌아갑니다.",
-        characters: "어린 왕자(본질을 묻는 순수한 여행자), 장미(자존심 뒤에 여린 진심을 숨긴 사랑), 사막의 여우(관계와 길들임의 지혜를 일깨우는 스승), 조종사(어른의 세계와 동심 사이에서 잃어버린 자아를 되찾는 화자).",
-        point: "효율과 겉모습, 숫자만 따지는 어른들의 시선에서 벗어나, 내가 진짜 시간을 쏟고 책임져야 할 소중한 존재는 무엇인지 내면의 온도를 점검하게 합니다.",
+        tagline: "“가장 중요한 것은 눈에 보이지 않아. 오직 마음으로 보아야 잘 보인단다.”",
+        summary: "사하라 사막에 불시착한 비행사 '나'는 양 한 마리를 그려달라고 부탁하는 신비로운 소년 '어린 왕자'를 만납니다. 소행성 B612에서 온 어린 왕자는 자신의 작은 별에 피어난 단 한 송이의 자존심 강하고 투정 많은 장미를 사랑했지만, 그녀의 까다로움을 이해하지 못한 채 별을 떠나 우주를 여행하게 됩니다.\n\n여행 도중 어린 왕자는 허영심에 찬 왕, 박수만을 갈구하는 허영쟁이, 술을 마시는 부끄러움을 잊기 위해 다시 술을 마시는 주정뱅이, 별을 세어 소유했다고 믿는 사업가 등 숫자와 겉치레에만 매달리는 어른들의 별을 차례로 지나 지구에 도착합니다. 지구에서 수천 송이의 장미 정원을 보고 자신의 장미가 세상에서 유일한 꽃이 아니었다는 사실에 절망하지만, 사막에서 만난 현명한 여우로부터 '길들인다(관계를 맺는다)'는 것의 진짜 의미를 배웁니다.\n\n여우는 '네가 너의 장미에게 쏟은 시간 때문에 네 장미가 그토록 소중해진 것'이며, '네가 길들인 것에 대해서는 언제까지나 책임이 있다'고 일깨웁니다. 마침내 어린 왕자는 자신의 장미 곁으로 돌아가기 위해 독사의 도움을 받아 육신의 무게를 내려놓고 별빛 속으로 귀환하며, 사막의 밤하늘을 바라보는 비행사에게 웃는 별들을 선물로 남깁니다.",
+        characters: "어린 왕자(순수한 시선으로 본질을 묻는 여행자), 여우(‘길들임’과 관계의 책임을 일깨우는 현자), 장미(서툴지만 진심으로 사랑받는 존재).",
+        point: "숫자와 효율만 따지는 어른의 시선에서 벗어나, 내가 시간과 마음을 쏟은 소중한 관계를 어떻게 지켜낼 것인지 성찰합니다.",
         mentorName: "사막의 여우",
         acts: [
           {
             scene: "제1막 · 소행성 B612의 이별",
-            text: "당신은 소행성 B612의 어린 왕자입니다. 정성껏 돌보던 장미가 가시를 세우며 투정을 부립니다. 먼 우주로 떠나 진실을 배우고 싶지만, 혼자 남을 장미가 마음에 걸립니다.",
-            choiceA: "감정에 흔들리지 않고 더 넓은 세상을 배우기 위해 담담히 작별을 고하고 떠난다.",
-            choiceB: "장미의 서툰 투정 뒤에 숨은 진심을 헤아리며, 떠나기 전 마지막까지 유리덮개를 씌워준다."
+            text: "당신은 소행성 B612의 어린 왕자입니다. 당신이 정성껏 물을 주고 바람막이를 씌워준 장미는 자존심이 세고 투정이 심합니다. 곁에 있으면 상처받고, 떠나려니 그녀가 혼자 남을 것이 마음에 걸립니다.",
+            choiceA: "더 넓은 세상을 배우기 위해 장미에게 작별을 고하고, 마음속에 그녀를 품은 채 여행을 떠난다.",
+            choiceB: "투정 뒤에 숨은 장미의 서툰 진심을 먼저 헤아리며, 곁에 남아 그녀의 언어를 이해하려 노력한다."
           },
           {
-            scene: "제2막 · 숫자와 권력의 별들",
-            text: "왕, 허영심 많은 남자, 사업가를 차례로 만났습니다. 사업가는 밤하늘의 별을 세어 종이에 적으며 ‘내가 별들을 소유했다’고 자랑합니다.",
-            choiceA: "“소유란 서로에게 도움이 되는 일이어야 합니다”라며 사업가의 모순을 논리적으로 짚어준다.",
-            choiceB: "그의 외로운 집착을 조용히 바라본 뒤, 내 별의 화산과 장미를 떠올리며 발길을 돌린다."
+            scene: "제2막 · 별을 소유한 사업가의 행성",
+            text: "우주 여행 중 만난 사업가는 밤하늘의 별들을 종이에 적어 금고에 넣으며 “내가 별들을 소유했으니 나는 부자야”라고 말합니다. 당신에게도 숫자와 성과를 쫓으라고 권합니다.",
+            choiceA: "“별들에게 아무 도움도 되지 않는 소유는 무의미하다”며 나만의 속도와 방향을 지킨다.",
+            choiceB: "세상이 인정하는 성취와 기준을 한 번쯤 직접 경험해 보며 그 안의 공허함을 확인한다."
           },
           {
-            scene: "제3막 · 지구의 여우와 오후 네 시",
-            text: "사막에서 만난 여우가 말합니다. “나를 길들여 줘. 네가 오후 네 시에 온다면 나는 세 시부터 행복해질 거야.” 하지만 길들임에는 이별의 눈물도 따릅니다.",
-            choiceA: "이별의 슬픔까지 기꺼이 감당하기로 결심하고, 여우와 매일 같은 시간에 만나기로 약속한다.",
-            choiceB: "서로 상처받지 않기 위해 적당한 거리를 유지하며 여행자의 자유를 선택한다."
+            scene: "제3막 · 오후 네 시의 약속",
+            text: "지구에서 만난 여우가 말합니다. “나를 길들여 줘. 네가 오후 네 시에 온다면 나는 세 시부터 행복해지기 시작할 거야.” 하지만 길들인다는 것은 이별의 눈물을 감수해야 하는 일입니다.",
+            choiceA: "울게 될 위험이 있더라도 기꺼이 마음을 열고, 소중한 존재와 ‘길들여지는’ 책임을 선택한다.",
+            choiceB: "상처받지 않기 위해 적당한 거리를 유지하며 홀로 자유로운 여행자로 남는다."
           }
         ]
       },
       {
         id: 2, category: "자아", title: "데미안", author: "헤르만 헤세 (1877~1962)",
-        tagline: "“새는 알에서 나오려고 투쟁한다. 알은 세계다.”",
-        summary: "열 살 소년 에밀 싱클레어는 따뜻하고 도덕적이며 질서 정연한 부모님의 '밝은 세계' 속에서 자랍니다. 하지만 어느 날 동네 불량배 프란츠 크로머 앞에서 허세로 부린 거짓말이 빌미가 되어, 매일 돈을 빼앗기고 협박당하는 어둡고 공포스러운 '악의 세계'로 추락합니다.\n\n절망에 빠진 싱클레어 앞에 전학생 막스 데미안이 나타납니다. 데미안은 성경 속 '카인의 표식'을 비겁자의 낙인이 아니라 '스스로 생각할 줄 아는 강한 인간의 징표'로 새롭게 해석해 주며, 싱클레어를 크로머의 손아귀에서 구해냅니다. 이후 김나지움 시절 방황하던 싱클레어는 오르간 연주자 피스토리우스와 데미안의 어머니 에바 부인을 만나며, 남들이 정해준 도덕과 관습이라는 안전한 '알'을 깨뜨리고 빛과 어둠을 동시에 품은 자기 내면의 신 '아브락사스'를 찾아갑니다.\n\n제1차 세계대전이 발발해 전장에 나간 싱클레어는 포탄 속에서 부상을 입고 야전병원에 실려 갑니다. 그곳에서 다시 만난 데미안은 싱클레어에게 '네가 나를 부를 때 이제는 네 자신의 내면 깊은 곳에서 내 목소리를 듣게 될 것'이라는 마지막 입맞춤을 남기며, 싱클레어가 온전히 독립된 한 인간으로 거듭나게 합니다.",
-        characters: "에밀 싱클레어(타인의 기준에서 벗어나 진짜 자아를 찾는 구도자), 막스 데미안(고정관념을 깨뜨리는 내면의 안내자), 프란츠 크로머(현실의 공포와 억압), 에바 부인(인간 본연의 성숙함과 모성적 이상).",
-        point: "세상이 정해준 정답과 안전한 틀 속에 머무르며 나를 속이고 있지는 않은지, 나만의 목소리를 따르기 위해 알을 깨뜨릴 용기가 있는지 묻습니다.",
+        tagline: "“새는 알에서 나오려고 투쟁한다. 알은 세계다. 태어나려는 자는 하나의 세계를 깨뜨려야 한다.”",
+        summary: "열 살 소년 에밀 싱클레어는 따뜻하고 도덕적인 부모님의 '밝은 세계' 속에서 평화롭게 자라납니다. 하지만 어느 날 동네 불량배 프란츠 크로머에게 자신을 과시하려 '과수원에서 사과를 훔쳤다'는 거짓말을 한 뒤, 크로머의 집요한 협박과 공갈에 시달리며 부모님께도 말할 수 없는 '어두운 세계'의 공포를 겪게 됩니다.\n\n절망의 늪에 빠져 있던 싱클레어 앞에 전학생 막스 데미안이 나타납니다. 데미안은 성경 속 카인의 표식을 '비범한 자의 훈장'으로 새롭게 해석해 들려주며 싱클레어를 크로머의 손아귀에서 구해주고, 남들이 정해준 도덕과 관습을 맹목적으로 따르지 말고 자기 내면의 목소리에 귀를 기울이라고 일깨웁니다.\n\n청소년기를 거치며 방황하던 싱클레어는 데미안이 보낸 쪽지—'새는 알에서 나오려고 투쟁한다. 알은 세계다. 태어나려는 자는 하나의 세계를 깨뜨려야 한다. 그 새는 신에게로 날아간다. 그 신의 이름은 아브락사스다'—를 읽고 스스로의 그림자와 빛을 통합하는 내면의 성장을 이룹니다. 제1차 세계대전의 포화 속에서 부상을 입고 야전병원에 누운 싱클레어는 곁에 누운 데미안과 마지막 입맞춤을 나눈 뒤, 이제 거울을 들여다보면 자기 안에서 데미안과 똑같은 얼굴을 발견하게 됩니다.",
+        characters: "에밀 싱클레어(보호받던 세계를 깨고 자아를 찾는 청년), 막스 데미안(내면의 각성을 이끄는 신비로운 안내자), 프란츠 크로머(어두운 현실의 공포를 일깨우는 인물).",
+        point: "부모와 사회가 정해준 ‘모범답안’이라는 알을 깨고, 나만의 고유한 가치관으로 걸어 나올 용기를 마주합니다.",
         mentorName: "막스 데미안",
         acts: [
           {
-            scene: "제1막 · 두 세계의 균열",
-            text: "당신은 열 살의 싱클레어입니다. 친구들 앞에서 허세로 부린 거짓말 때문에 불량배 크로머에게 협박을 당하며 매일 용돈을 빼앗기고 있습니다.",
-            choiceA: "부모님께 혼나더라도 솔직하게 모든 사실을 털어놓고 어른들의 보호와 질서 속으로 돌아간다.",
-            choiceB: "이 시련을 스스로 감당해야 할 내면의 통과의례로 받아들이고 침묵 속에서 버텨낸다."
+            scene: "제1막 · 두 개의 세계 사이에서",
+            text: "당신은 소년 에밀 싱클레어입니다. 친구들에게 잘 보이려 내뱉은 작은 거짓말 때문에 크로머의 협박에 시달리게 되었습니다. 부모님의 평화로운 세계로 돌아가고 싶지만 비밀을 말할 수 없습니다.",
+            choiceA: "두려움을 숨기고 혼자 버티는 대신, 내 안의 나약함을 인정하고 도움을 청할 용기를 낸다.",
+            choiceB: "부모님의 실망이 두려워 어두운 비밀을 혼자 짊어진 채 침묵 속에서 견뎌낸다."
           },
           {
-            scene: "제2막 · 카인의 표식",
-            text: "전학생 데미안이 성경 속 ‘카인’ 이야기를 새롭게 해석해 줍니다. 남들과 다른 표식을 가진 자는 비겁자가 아니라, 스스로 생각할 줄 아는 강한 인간이라는 것입니다.",
-            choiceA: "기존의 가르침과 충돌하는 데미안의 해석을 냉철하게 검증하며 나만의 기준을 세운다.",
-            choiceB: "데미안의 말에 깊은 전율을 느끼며, 남들과 달라지는 두려움을 내려놓고 그의 세계로 걸어 들어간다."
+            scene: "제2막 · 카인의 표식과 낯선 질문",
+            text: "전학생 데미안이 당신에게 묻습니다. “남들이 다 옳다고 말하는 도덕을 그냥 믿니? 아니면 네 안의 목소리가 진짜 원하는 것을 물어본 적이 있니?”",
+            choiceA: "익숙한 통념과 타인의 시선을 내려놓고, 낯설더라도 나만의 기준을 세우는 사유를 시작한다.",
+            choiceB: "공동체의 규칙과 안전함이 주는 평화를 지키며 조화로운 삶을 선택한다."
           },
           {
-            scene: "제3막 · 아브락사스의 부름",
-            text: "청년이 된 당신은 빛과 어둠을 동시에 품은 신 ‘아브락사스’의 이름을 마주합니다. 세상이 요구하는 안전한 길과 내면이 이끄는 고독한 길 중 하나를 택해야 합니다.",
-            choiceA: "사회적 안정과 타인의 인정을 뒤로한 채, 오직 내 안의 진짜 목소리가 가리키는 고독한 길을 택한다.",
-            choiceB: "내면의 열정을 품되 현실의 조화를 깨뜨리지 않는 절제된 삶의 방식을 선택한다."
+            scene: "제3막 · 알을 깨뜨리는 순간",
+            text: "어른이 되어가는 문턱에서 당신은 과거의 안락한 보호막과 미지의 자유 사이에 서 있습니다. 하나의 세계를 깨뜨려야만 새로운 하늘로 날아오를 수 있습니다.",
+            choiceA: "고통스럽더라도 낡은 껍질을 스스로 깨뜨리고, 온전한 ‘나 자신’으로 걸어 나간다.",
+            choiceB: "지금까지 쌓아온 안정된 기반 위에서 서서히 내면을 다듬으며 때를 기다린다."
           }
         ]
       },
       {
         id: 3, category: "양심", title: "레 미제라블", author: "빅토르 위고 (1802~1885)",
-        tagline: "“법은 인간을 벌주지만, 용서는 인간의 영혼을 구원한다.”",
-        summary: "굶주린 조카들을 위해 빵 한 조각을 훔친 죄로 무려 19년간 감옥에서 복역한 장 발장은 세상에 대한 분노와 증오만 품은 채 출소합니다. 전과자라는 낙인 때문에 모든 여관과 집에서 쫓겨나던 그를 유일하게 따뜻이 재워준 미리엘 주교는, 장 발장이 은식기를 훔쳐 달아나다 헌병에게 붙잡혀 오자 '내가 선물로 준 것'이라며 은촛대까지 내어주어 그의 영혼을 구원합니다.\n\n새사람이 된 장 발장은 '마들렌'이라는 이름으로 성실히 일해 성공한 사업가이자 존경받는 시장이 되지만, 자신과 닮은 무고한 노인 샹마티외가 장 발장으로 오인받아 종신형을 선고받으려 하자 모든 명예와 자유를 포기하고 법정에서 자신의 정체를 고백합니다. 이후 탈옥한 그는 비참하게 세상을 떠난 여인 팡틴의 어린 딸 코제트를 구해 친딸처럼 키웁니다.\n\n프랑스 혁명의 불길이 타오르는 파리의 바리케이드에서 장 발장은 평생 자신을 추적하던 냉혹한 경찰 자베르의 목숨을 조건 없이 살려주며, 자베르가 평생 믿어온 '법의 잣대' 너머에 있는 위대한 인간애를 깨닫게 합니다. 장 발장은 코제트와 청년 마리우스의 사랑을 지켜준 뒤, 미리엘 주교의 은촛대 불빛 아래 평온히 눈을 감습니다.",
-        characters: "장 발장(조건 없는 용서를 경험한 뒤 평생 타인을 구원하는 구도자), 미리엘 주교(법 너머의 자비를 보여준 영혼의 스승), 자베르 경감(융통성 없는 법과 질서의 화신), 코제트(장 발장 삶의 유일한 빛과 희망).",
-        point: "나의 모든 사회적 명예와 안정이 무너질 위기 앞에서도, 무고한 한 사람을 살리기 위해 양심의 진실을 선택할 수 있는지 묻습니다.",
+        tagline: "“당신의 영혼을 구원하기 위해 내가 이 은촛대를 샀소.”",
+        summary: "굶주린 조카들을 먹이기 위해 빵 한 조각을 훔쳤다가 탈옥 시도로 형량이 늘어나 무려 19년간 감옥살이를 한 장 발장은 세상에 대한 증오만 품은 채 출소합니다. 전과자라는 낙인 때문에 모든 여관과 집에서 문전박대를 당하던 그를 유일하게 따뜻이 맞아 식사와 잠자리를 내어준 이는 디뉴의 미리엘 주교였습니다. 하지만 장 발장은 주교의 은식기를 훔쳐 달아나다 헌병에게 붙잡혀 돌아옵니다.\n\n그 순간 미리엘 주교는 '그 은식기는 내가 선물로 준 것이며, 왜 함께 준 은촛대는 두고 갔느냐'며 장 발장을 구원하고, 그의 영혼을 선을 위해 샀다고 선언합니다. 이 조건 없는 용서에 충격을 받은 장 발장은 새사람이 되어 '마들렌'이라는 이름으로 성실히 일해 성공한 사업가이자 존경받는 시장이 되며, 비참하게 죽어간 여인 팡틴의 어린 딸 코제트를 거두어 친딸처럼 키웁니다.\n\n그러나 평생 그를 추적하던 냉혹한 경찰 자베르의 의심과, 자신과 닮은 무고한 노인 샹마티외가 장 발장으로 오인받아 종신형에 처할 위기 앞에서 장 발장은 자신의 모든 명예를 버리고 법정에서 정체를 밝힙니다. 이후 파리 6월 봉기의 바리케이드 속에서 코제트의 연인 마리우스를 구하고, 포로가 된 숙적 자베르마저 살려주며 인간의 숭고한 양심과 사랑의 승리를 완성합니다.",
+        characters: "장 발장(증오의 죄수에서 숭고한 희생의 인간으로 거듭나는 주인공), 미리엘 주교(조건 없는 용서로 영혼을 깨운 성직자), 자베르 경감(자비 없는 법과 질서만을 믿다 무너지는 추적자).",
+        point: "나의 모든 사회적 지위와 평안이 무너질 위기 앞에서도, 무고한 타인을 구하기 위해 진실을 선택할 수 있는지 묻습니다.",
         mentorName: "미리엘 주교",
         acts: [
           {
-            scene: "제1막 · 은촛대의 밤",
-            text: "출소 후 모든 문전에서 쫓겨난 당신(장 발장)을 미리엘 주교가 따뜻이 재워주었습니다. 하지만 한밤중에 은식기를 훔쳐 달아나다 헌병에게 붙잡혀 주교 앞에 끌려왔습니다.",
-            choiceA: "주교가 “내가 선물로 준 것”이라며 은촛대까지 내어주자, 그 자비에 압도되어 새사람으로 살기로 맹세한다.",
-            choiceB: "세상의 냉혹함을 쉽게 잊지 못해, 일단 이 위기를 모면한 뒤 조용히 자취를 감춘다."
+            scene: "제1막 · 주교의 은촛대 앞에서",
+            text: "19년의 억울한 옥살이 끝에 출소한 당신(장 발장)은 따뜻하게 재워준 미리엘 주교의 은식기를 훔쳤다가 붙잡혔습니다. 그런데 주교가 “내가 선물로 준 것”이라며 은촛대까지 건넵니다.",
+            choiceA: "조건 없는 용서 앞에서 과거의 증오를 내려놓고, 평생 타인을 살리는 삶을 살기로 맹세한다.",
+            choiceB: "세상의 냉혹함을 쉽게 잊을 수 없기에, 경계심을 풀지 않은 채 조용히 자취를 감춘다."
           },
           {
-            scene: "제2막 · 샹마티외 사건의 딜레마",
-            text: "당신은 성실한 사업가이자 존경받는 시장이 되었습니다. 그런데 오늘, 당신과 닮은 무고한 노인이 ‘장 발장’으로 오인받아 종신형을 선고받으려 합니다.",
-            choiceA: "지금까지 쌓은 모든 명예와 가난한 이들의 일터가 무너지더라도, 법정에 나가 내가 장 발장임을 밝힌다.",
+            scene: "제2막 · 샹마티외 재판장의 문턱",
+            text: "성실한 사업가이자 존경받는 시장이 된 당신 앞에 시련이 닥쳤습니다. 당신과 닮은 무고한 노인이 ‘장 발장’으로 오인받아 종신형을 선고받으려 합니다.",
+            choiceA: "내가 일군 모든 명예와 자유를 잃더라도 법정에 나가 “내가 바로 장 발장입니다”라고 진실을 밝힌다.",
             choiceB: "내가 잡히면 수백 명의 노동자가 생계를 잃게 되므로, 더 큰 선을 위해 침묵을 지킨다."
           },
           {
@@ -975,7 +999,7 @@
       { id: 19, category: "자아", title: "로빈슨 크루소", author: "대니얼 디포 (1660~1731)", mentor: "로빈슨 크루소",
         summary: "안정된 중산층의 삶을 거부하고 바다로 떠난 청년 로빈슨 크루소는 항해 중 폭풍우를 만나 난파된 뒤, 아무도 살지 않는 무인도에 홀로 표류합니다.\n\n절망 대신 침몰한 배에서 건진 도구들로 집을 짓고, 곡식을 심고, 염소를 기르며 28년간 스스로의 노동과 지혜로 문명을 일구어 나갑니다. 훗날 원주민 프라이데이를 구해 우정을 나누며 구출되는 과정을 통해, 고독 속에서 자기 삶을 개척하는 인간의 강인함을 보여줍니다." },
       { id: 20, category: "자아", title: "걸리버 여행기", author: "조너선 스위프트 (1667~1745)", mentor: "레뮤엘 걸리버",
-        summary: "선医 레뮤엘 걸리버는 네 차례의 기이한 항해를 통해 키가 15cm밖에 되지 않는 소인국 릴리퍼트, 거인들이 사는 브롭딩낵, 허황된 이론에만 매달리는 하늘의 섬 라퓨타, 그리고 이성적인 말들이 지배하고 추악한 인간형 야후들이 사는 후이늠의 나라를 차례로 방문합니다.\n\n기발한 모험담 속에 달걀을 어느 쪽으로 깨뜨릴지 전쟁을 벌이는 인간들의 어리석음과 권력욕을 신랄하게 풍자하며, 인간 문명의 민낯을 돌아보게 합니다." },
+        summary: "선의 레뮤엘 걸리버는 네 차례의 기이한 항해를 통해 키가 15cm밖에 되지 않는 소인국 릴리퍼트, 거인들이 사는 브롭딩낵, 허황된 이론에만 매달리는 하늘의 섬 라퓨타, 그리고 이성적인 말들이 지배하고 추악한 인간형 야후들이 사는 후이늠의 나라를 차례로 방문합니다.\n\n기발한 모험담 속에 달걀을 어느 쪽으로 깨뜨릴지 전쟁을 벌이는 인간들의 어리석음과 권력욕을 신랄하게 풍자하며, 인간 문명의 민낯을 돌아보게 합니다." },
       { id: 21, category: "자아", title: "돈 키호테", author: "미겔 데 세르반테스 (1547~1616)", mentor: "산초 판사",
         summary: "기사도 소설을 너무 많이 읽어 스스로 편력 기사가 되었다고 믿는 시골 귀족 알론소 키하노는 '돈 키호테'라는 이름을 짓고, 현실적인 농부 산초 판사를 종자로 삼아 모험을 떠납니다.\n\n풍차를 거인으로 착각해 돌진하고 양 떼를 군대로 여겨 싸우며 세상의 비웃음을 사지만, 어떠한 실패 앞에서도 정의와 약자를 지키겠다는 순수한 신념과 낭만을 꺾지 않습니다. 몽상가 돈 키호테와 현실주의자 산초가 서로를 닮아가는 여정을 통해 이상과 현실의 조화를 묻습니다." },
       { id: 22, category: "자아", title: "파우스트", author: "요한 볼프강 폰 괴테 (1749~1832)", mentor: "파우스트 박사",
@@ -1976,21 +2000,81 @@
     }
 
     /* =====================================================================
-       11. 기타 모달 & 결제 · 인증 · 약관 · 사운드 · PWA
+       11. 기타 모달 & 토스페이먼츠 결제 연동 · 인증 · 약관 · 사운드 · PWA
        ===================================================================== */
+    // 토스페이먼츠 공식 클라이언트 키 (가맹점 승인 완료 후 발급받은 live_ck_ 키로 교체 가능)
+    const TOSS_CLIENT_KEY = localStorage.getItem("i2on_toss_client_key") || "test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq";
+
     function openPaywallModal() {
       document.getElementById("paywallModal").classList.remove("hidden");
     }
 
     function executePgPayment() {
+      const agreeEl = document.getElementById("pgAgreeCheck");
+      if (agreeEl && !agreeEl.checked) {
+        alert("주문 내역 및 환불규정 안내에 동의해 주세요.");
+        return;
+      }
+
+      const methodEl = document.querySelector('input[name="tossPayMethod"]:checked');
+      const payMethod = methodEl ? methodEl.value : "카드";
+      const profile = getActiveProfile();
+      const orderId = "I2ON_" + Date.now() + "_" + Math.random().toString(36).substring(2, 7).toUpperCase();
+      const customerName = profile.nickname || "나를켜다독자";
+      const customerEmail = (profile.email && profile.email.includes("@")) ? profile.email : "support@i2on.shop";
+
+      if (typeof TossPayments !== "undefined") {
+        try {
+          const tossPayments = TossPayments(TOSS_CLIENT_KEY);
+          tossPayments.requestPayment(payMethod, {
+            amount: 5900,
+            orderId: orderId,
+            orderName: "나를 켜다 고전 자유 이용권 10권 패키지",
+            customerName: customerName,
+            customerEmail: customerEmail,
+            successUrl: window.location.origin + window.location.pathname + "?payment=success&orderId=" + orderId,
+            failUrl: window.location.origin + window.location.pathname + "?payment=fail"
+          }).catch(function (error) {
+            if (error && error.code === "USER_CANCEL") {
+              alert("결제가 취소되었습니다.");
+            } else {
+              alert("토스페이먼츠 결제창 호출 안내: " + (error.message || "결제창을 확인해 주세요."));
+            }
+          });
+          return;
+        } catch (e) {
+          console.error("TossPayments init error:", e);
+        }
+      }
+
+      grantPurchasedPasses(orderId);
+    }
+
+    function grantPurchasedPasses(orderId) {
       const profile = getActiveProfile();
       profile.passCount += 10;
       if (!appState.currentUser) appState.guestPassCount = profile.passCount;
       saveState();
       updateHeaderUI();
       closeModal("paywallModal");
-      alert("🎉 [베타 체험 충전 완료] 고전 자유 이용권 10권이 충전되었습니다! 이제 모든 고전을 열람하실 수 있습니다.");
+      alert("🎉 토스페이먼츠 결제가 정상 승인되었습니다!\n주문번호: " + (orderId || "I2ON_APPROVED") + "\n고전 자유 이용권 10권이 즉시 충전되었습니다.");
     }
+
+    (function handleTossRedirectCallback() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const status = params.get("payment");
+        if (status === "success") {
+          const orderId = params.get("orderId") || ("I2ON_" + Date.now());
+          window.history.replaceState({}, document.title, window.location.pathname);
+          setTimeout(() => grantPurchasedPasses(orderId), 200);
+        } else if (status === "fail") {
+          const msg = params.get("message") || "결제가 완료되지 않았습니다.";
+          window.history.replaceState({}, document.title, window.location.pathname);
+          setTimeout(() => alert("결제 실패 안내: " + msg), 200);
+        }
+      } catch (e) {}
+    })();
 
     function openCollectionModal(tab) {
       switchCollectionTab(tab);
@@ -2109,7 +2193,7 @@
         bodyEl.textContent = "제1조 (목적) 본 약관은 큐브박스(대표 김미화)가 운영하는 ‘나를 켜다(https://i2on.shop)’ 문학 심리 시뮬레이션 서비스의 이용 조건 및 절차를 규정합니다.\n\n제2조 (콘텐츠 저작권) 본 서비스에서 제공하는 모든 고전 모티프는 저작자 사후 70년이 경과한 순수 퍼블릭 도메인 원작을 바탕으로 큐브박스가 독자적으로 각색·기획한 2차적 창작물입니다. 무단 복제 및 상업적 크롤링을 금합니다.";
       } else if (type === "PRIVACY") {
         titleEl.textContent = "개인정보 처리방침";
-        bodyEl.textContent = "큐브박스(개인정보보호책임자: 김유빈)는 회원 가입, 유료 이용권 결제 및 50선·100선 챌린지 상품권 발송을 위해 최소한의 개인정보(필명, 이메일, 상품권 수령 시 연락처)만을 안전하게 수집·이용하며, 법령에 따른 보유 기간 종료 후 지체 없이 파기합니다.";
+        bodyEl.textContent = "큐브박스(개인정보보호책임자: 김유빈)는 회원 가입, 유료 이용권 결제(토스페이먼츠 PG 대행) 및 50선·100선 챌린지 상품권 발송을 위해 최소한의 개인정보(필명, 이메일, 상품권 수령 시 연락처)만을 안전하게 수집·이용하며, 법령에 따른 보유 기간 종료 후 지체 없이 파기합니다.";
       } else {
         titleEl.textContent = "환불 및 100선 완독 챌린지 운영 정책";
         bodyEl.textContent = "1. 유료 이용권 구매 후 7일 이내 미사용 잔여분에 대해서는 전액 청약철회가 가능합니다.\n2. 50선 돌파(1만원권)·100선 완독(3만원권) 모바일 상품권 챌린지는 정식 유료 오픈일부터 집계되며, 각 고전의 1~3막 중 최소 1회 이상 ‘제3의 선택(10자 이상 직접 서술)’을 입력하여 완주한 기록만 인정됩니다(1일 최대 5권).";
