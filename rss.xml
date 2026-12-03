@@ -1,39 +1,18 @@
-<item>
-  <title>나를 켜다 : 나를 찾아가는 고전 100선 도전</title>
-  <link>https://i2on.shop/</link>
-  <guid isPermaLink="true">https://i2on.shop/#challenge-100</guid>
-  <description>내가 고전책의 주인공이 되어서 나는 어떤 선택을 할까? 순수 퍼블릭 도메인 명작 100선의 주인공이 되어 직접 선택하고, 내면 심리 원형 리포트를 확인해 보세요.</description>
-  <pubDate>Thu, 03 Dec 2026 19:20:00 +0900</pubDate>
-</item>
-
-<item>
-  <title>NO.001 《어린 왕자》 — 어른이 된 나는 왜 누군가를 길들이는 일을 두려워하게 되었을까?</title>
-  <link>https://i2on.shop/#book-1</link>
-  <guid isPermaLink="true">https://i2on.shop/#book-1</guid>
-  <description>소행성 B612의 어린 왕자가 되어 장미와의 이별, 숫자와 권력에만 매달리는 어른들의 별, 사막 여우와의 약속 앞에서 직접 선택을 내려보세요.</description>
-  <pubDate>Thu, 03 Dec 2026 19:15:00 +0900</pubDate>
-</item>
-
-<item>
-  <title>NO.002 《데미안》 — 남들이 정해준 정답이라는 알을 깨고 나올 용기</title>
-  <link>https://i2on.shop/#book-2</link>
-  <guid isPermaLink="true">https://i2on.shop/#book-2</guid>
-  <description>새는 알에서 나오려고 투쟁한다. 에밀 싱클레어가 되어 두 개의 세계 사이에서 나만의 기준과 진실을 찾아 나서는 여정을 경험해 보세요.</description>
-  <pubDate>Thu, 03 Dec 2026 19:10:00 +0900</pubDate>
-</item>
-
-<item>
-  <title>NO.003 《레 미제라블》 — 나의 모든 명예가 무너져도 무고한 한 사람을 살릴 수 있을까?</title>
-  <link>https://i2on.shop/#book-3</link>
-  <guid isPermaLink="true">https://i2on.shop/#book-3</guid>
-  <description>미리엘 주교의 은촛대 앞에서 거듭난 장 발장이 되어, 샹마티외 재판장과 파리의 바리케이드 앞에서 양심과 용서의 결단을 내려보세요.</description>
-  <pubDate>Thu, 03 Dec 2026 19:05:00 +0900</pubDate>
-</item>
-
-<item>
-  <title>NO.004 《죄와 벌》 — 그럴듯한 논리로 포장해도 결코 속일 수 없는 한 가지</title>
-  <link>https://i2on.shop/#book-4</link>
-  <guid isPermaLink="true">https://i2on.shop/#book-4</guid>
-  <description>라스콜니코프가 되어 위험한 사상의 유혹과 포르피리 수사관의 압박, 그리고 소냐의 진심 앞에서 영혼의 구원을 선택해 보세요.</description>
-  <pubDate>Thu, 03 Dec 2026 19:00:00 +0900</pubDate>
-</item>
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>나를 켜다 : 고전 속 나의 선택</title>
+    <link>https://i2on.shop/</link>
+    <atom:link href="https://i2on.shop/rss.xml" rel="self" type="application/rss+xml" />
+    <description>저작권이 만료된 순수 퍼블릭 도메인 명작 고전 100선 속 주인공이 되어 내면의 선택을 마주하는 대화형 문학 심리 시뮬레이션</description>
+    <language>ko</language>
+    <lastBuildDate>Thu, 03 Dec 2026 19:00:00 +0900</lastBuildDate>
+    <item>
+      <title>나를 켜다 : 순수 퍼블릭 도메인 명작 100선 고전 챌린지</title>
+      <link>https://i2on.shop/</link>
+      <guid isPermaLink="true">https://i2on.shop/</guid>
+      <pubDate>Thu, 03 Dec 2026 19:00:00 +0900</pubDate>
+      <description>내가 고전책의 주인공이 되어서 나는 어떤 선택을 할까? 어린 왕자, 데미안, 레 미제라블, 죄와 벌 등 100선의 주인공이 되어보세요.</description>
+    </item>
+  </channel>
+</rss>
