@@ -1276,14 +1276,33 @@
         guestChallenge: [],
         adminLogs: [],
         votes: [
-          { id: 101, title: "카라마조프 가의 형제들", author: "표도르 도스토옙스키", reason: "대심문관 장면에서 자유와 빵 중 무엇을 택할지 선택해 보고 싶어요!", count: 94, opened: false },
-          { id: 102, title: "폭풍의 언덕", author: "에밀리 브론테", reason: "히스클리프의 지독한 사랑과 복수 앞에서 어떤 선택이 나올지 궁금합니다.", count: 87, opened: false },
-          { id: 103, title: "이반 일리치의 죽음", author: "레프 톨스토이", reason: "삶의 마지막 순간에 진짜 후회 없는 선택이 무엇인지 돌아보고 싶습니다.", count: 79, opened: false }
+          { id: 101, title: "삼총사", author: "알렉상드르 뒤마", reason: "달타냥이 되어 “하나를 위한 모두, 모두를 위한 하나”의 신념과 현실의 위험 사이에서 선택해 보고 싶어요!", count: 94, opened: false },
+          { id: 102, title: "보물섬", author: "로버트 루이스 스티븐슨", reason: "소년 짐 호킨스가 되어 황금의 유혹과 믿었던 실버 선장의 배신 앞에서 어떤 결단을 내릴지 궁금합니다.", count: 87, opened: false },
+          { id: 103, title: "일리아스", author: "호메로스", reason: "영웅 아킬레우스가 되어 자존심의 분노와 전우를 구하는 길 사이에서 어떤 선택을 할지 마주해 보고 싶습니다.", count: 79, opened: false }
         ]
       };
     }
 
     let appState = loadState();
+    // 기존 100선과 중복되는 초기 샘플 투표 항목이 로컬스토리지에 남아있을 경우 자동 교체
+    (function syncNonDuplicateSampleVotes() {
+      const legacyTitles = ["카라마조프 가의 형제들", "폭풍의 언덕", "이반 일리치의 죽음"];
+      if (Array.isArray(appState.votes) && appState.votes.some(v => legacyTitles.includes(v.title))) {
+        appState.votes = appState.votes.map(v => {
+          if (v.title === "카라마조프 가의 형제들") {
+            return { ...v, title: "삼총사", author: "알렉상드르 뒤마", reason: "달타냥이 되어 “하나를 위한 모두, 모두를 위한 하나”의 신념과 현실의 위험 사이에서 선택해 보고 싶어요!" };
+          }
+          if (v.title === "폭풍의 언덕") {
+            return { ...v, title: "보물섬", author: "로버트 루이스 스티븐슨", reason: "소년 짐 호킨스가 되어 황금의 유혹과 믿었던 실버 선장의 배신 앞에서 어떤 결단을 내릴지 궁금합니다." };
+          }
+          if (v.title === "이반 일리치의 죽음") {
+            return { ...v, title: "일리아스", author: "호메로스", reason: "영웅 아킬레우스가 되어 자존심의 분노와 전우를 구하는 길 사이에서 어떤 선택을 할지 마주해 보고 싶습니다." };
+          }
+          return v;
+        });
+        saveState();
+      }
+    })();
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
     }
@@ -1839,6 +1858,12 @@
       const reason = document.getElementById("newVoteBookReason").value.trim();
       if (!title || !author) {
         alert("고전 제목과 작가명을 입력해 주세요!");
+        return;
+      }
+      const normalizedTitle = title.replace(/\s+/g, "");
+      const alreadyIn100 = BOOKS.find(b => b.title.replace(/\s+/g, "") === normalizedTitle);
+      if (alreadyIn100) {
+        alert(`《${alreadyIn100.title}》은(는) 이미 본 서가(NO.${String(alreadyIn100.id).padStart(3, "0")})에 정식 개방되어 있습니다! 상단 검색창에서 바로 입장해 보세요.`);
         return;
       }
       appState.votes.unshift({
