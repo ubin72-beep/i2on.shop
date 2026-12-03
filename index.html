@@ -1271,7 +1271,7 @@
           }
         ],
         guestPassCount: 0,
-        guestUnlocked: [1, 2, 3, 4],
+        guestUnlocked: [],
         guestCompleted: [],
         guestChallenge: [],
         adminLogs: [],
@@ -1331,7 +1331,7 @@
         nickname: "방문자",
         email: "guest",
         passCount: appState.guestPassCount || 0,
-        unlockedBooks: appState.guestUnlocked || [1, 2, 3, 4],
+        unlockedBooks: appState.guestUnlocked || [],
         completedBooks: appState.guestCompleted || [],
         challengeBooks: appState.guestChallenge || [],
         dailyChallengeLog: {}
@@ -1433,8 +1433,13 @@
       };
 
       grid.innerHTML = visibleBooks.map(book => {
-        const isDone = profile.completedBooks.some(c => c.bookId === book.id);
-        const isUnlocked = profile.unlockedBooks.includes(book.id) || book.id <= 4;
+        const isLoggedIn = Boolean(appState.currentUser);
+        const isDone = isLoggedIn && profile.completedBooks.some(c => c.bookId === book.id);
+        const isUnlocked = isLoggedIn && profile.unlockedBooks.includes(book.id);
+        const isFreeSample = book.id <= 4;
+        const badgeText = isDone
+          ? "✓ 완주함"
+          : (isUnlocked ? "소장 중" : (isFreeSample ? "전 막 무료" : "1막 무료"));
         const numStr = String(book.id).padStart(3, "0");
 
         return `
@@ -1443,7 +1448,7 @@
               <div class="bg-gradient-to-br ${coverColors[book.category] || 'from-stone-800 to-stone-700'} p-4 text-amber-50 space-y-1.5">
                 <div class="flex items-center justify-between text-[10px] font-bold tracking-wider uppercase text-amber-200/90">
                   <span>NO.${numStr} · ${book.category}</span>
-                  <span class="px-2 py-0.5 rounded-full bg-black/25 text-amber-100">${isDone ? "✓ 완주함" : (isUnlocked ? "소장 중" : "1막 무료")}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-black/25 text-amber-100">${badgeText}</span>
                 </div>
                 <h3 class="font-serif-kr text-lg font-bold text-white leading-snug pt-1">${book.title}</h3>
                 <p class="text-[11px] text-amber-100/75 truncate">${book.author}</p>
@@ -2274,6 +2279,10 @@
 
     function logoutUser() {
       appState.currentUser = null;
+      appState.guestPassCount = 0;
+      appState.guestUnlocked = [];
+      appState.guestCompleted = [];
+      appState.guestChallenge = [];
       saveState();
       updateHeaderUI();
       renderBooks();
