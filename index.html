@@ -40,6 +40,8 @@
       background-color: var(--bg-paper);
       color: var(--text-ink);
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       background-image: radial-gradient(#E3DAC9 0.75px, transparent 0.75px);
       background-size: 24px 24px;
       -webkit-user-select: none;
@@ -60,111 +62,138 @@
     }
 
     .book-card {
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 4px 16px -4px rgba(30, 36, 43, 0.08), inset 4px 0 0 rgba(0, 0, 0, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
     .book-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 32px -8px rgba(154, 75, 35, 0.16), inset 4px 0 0 rgba(0, 0, 0, 0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -10px rgba(62, 42, 24, 0.14);
     }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up {
-      animation: fadeSlideUp 0.55s ease forwards;
+      animation: fadeUp 0.4s ease forwards;
     }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #F5EFE4; }
-    ::-webkit-scrollbar-thumb { background: #CFC3B0; border-radius: 999px; }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-200/60 selection:text-amber-950">
+<body class="min-h-screen flex flex-col selection:bg-amber-200/70">
 
-  <!-- 상단 네비게이션 -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FBF8F1]/90 border-b border-[#E8E0D2]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group shrink-0">
-        <span class="w-8 h-8 rounded-lg bg-[#7A3818] text-amber-50 flex items-center justify-center font-serif-kr font-bold text-base shadow-sm group-hover:bg-[#9A4B23] transition">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
-        </span>
-        <div>
-          <span class="font-serif-kr font-bold text-base sm:text-lg tracking-tight text-stone-900">나를 켜다</span>
-          <span class="hidden md:inline-block text-xs text-stone-500 ml-1.5">· 고전 속 나의 선택</span>
+  <!-- 상단 네비게이션 (데스크톱 1줄 / 모바일 2줄 정돈 레이아웃) -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FBF8F1]/95 border-b border-[#E8E0D2]">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6">
+      <!-- 1단: 로고 + 핵심 유틸 & 로그인 -->
+      <div class="h-14 sm:h-16 flex items-center justify-between gap-2">
+        <button onclick="goHome()" class="flex items-center gap-2 text-left group shrink-0">
+          <span class="w-8 h-8 rounded-lg bg-[#7A3818] text-amber-50 flex items-center justify-center font-serif-kr font-bold text-base shadow-sm group-hover:bg-[#9A4B23] transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+          </span>
+          <div>
+            <span class="font-serif-kr font-bold text-base sm:text-lg tracking-tight text-stone-900">나를 켜다</span>
+            <span class="hidden lg:inline-block text-xs text-stone-500 ml-1.5">· 고전 속 나의 선택</span>
+          </div>
+        </button>
+
+        <!-- 데스크톱 전용 전체 메뉴 -->
+        <div class="hidden md:flex items-center gap-2">
+          <button id="passBadgeBtn" onclick="openPaywallModal('PASS')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100/90 hover:bg-amber-200/80 text-amber-950 border border-amber-300 transition flex items-center gap-1">
+            <span>🎟️ 이용권</span>
+            <span id="passCount" class="px-1.5 py-0.5 bg-[#7A3818] text-amber-100 rounded-full text-[10px]">0권</span>
+          </button>
+
+          <button onclick="openCollectionModal('CHALLENGE')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-amber-100 to-yellow-100 hover:from-amber-200 hover:to-yellow-200 text-amber-950 border border-amber-300 transition flex items-center gap-1 shadow-xs">
+            <span>🎁 100선 상품권 챌린지</span>
+            <span id="challengeBadgeCount" class="px-1.5 py-0.5 bg-[#7A3818] text-amber-100 rounded-full text-[10px]">0/100</span>
+          </button>
+
+          <button id="soundToggleBtn" onclick="toggleAmbientSound()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200/80 transition flex items-center gap-1">
+            <span id="soundIcon">🔇</span>
+            <span id="soundLabel">서재 소리 꺼짐</span>
+          </button>
+
+          <button onclick="openCollectionModal('ARCHIVE')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-amber-50/60 text-stone-700 border border-[#E8E0D2] transition flex items-center gap-1 shadow-2xs">
+            <span>🔖 나의 서재</span>
+            <span id="archiveCount" class="px-1.5 py-0.5 bg-amber-100 text-amber-900 rounded-full text-[10px] font-bold">0</span>
+          </button>
+
+          <button onclick="openVoteModal()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#5C3A21] hover:bg-[#462B18] text-amber-50 transition flex items-center gap-1 shadow-2xs">
+            <span>🏛️ 독자 추천·투표 방</span>
+          </button>
+
+          <div id="authHeaderArea" class="flex items-center gap-1.5"></div>
         </div>
-      </button>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
-        <button id="passBadgeBtn" onclick="openPaywallModal('PASS')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100/90 hover:bg-amber-200/80 text-amber-950 border border-amber-300 transition flex items-center gap-1 shrink-0">
-          <span>🎟️ 이용권</span>
-          <span id="passCount" class="px-1.5 py-0.5 bg-[#7A3818] text-amber-100 rounded-full text-[10px]">0권</span>
+        <!-- 모바일 상단 우측: 이용권 + 로그인/회원가입만 깔끔하게 배치 -->
+        <div class="flex md:hidden items-center gap-1.5">
+          <button onclick="openPaywallModal('PASS')" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 flex items-center gap-1 shrink-0">
+            <span>🎟️</span>
+            <span id="passCountMobile" class="font-bold text-[#7A3818]">0권</span>
+          </button>
+          <div id="authHeaderAreaMobile" class="flex items-center gap-1 shrink-0"></div>
+        </div>
+      </div>
+
+      <!-- 모바일 전용 2단 서브 메뉴 바 (잘림 없이 4개 기능 정돈 배치) -->
+      <div class="grid md:hidden grid-cols-4 gap-1.5 pb-2.5 pt-0.5 border-t border-[#E8E0D2]/70">
+        <button onclick="openCollectionModal('CHALLENGE')" class="py-1.5 px-1 rounded-xl bg-amber-50 border border-amber-300/80 text-[11px] font-bold text-amber-950 flex items-center justify-center gap-1 truncate">
+          <span>🎁</span>
+          <span id="challengeBadgeCountMobile">0/100</span>
         </button>
-
-        <button onclick="openCollectionModal('CHALLENGE')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-amber-100 to-yellow-100 hover:from-amber-200 hover:to-yellow-200 text-amber-950 border border-amber-300 transition flex items-center gap-1 shrink-0 shadow-xs">
-          <span>🎁 100선 상품권 챌린지</span>
-          <span id="challengeBadgeCount" class="px-1.5 py-0.5 bg-[#7A3818] text-amber-100 rounded-full text-[10px]">0/100</span>
+        <button onclick="openCollectionModal('ARCHIVE')" class="py-1.5 px-1 rounded-xl bg-white border border-[#E8E0D2] text-[11px] font-semibold text-stone-700 flex items-center justify-center gap-1 truncate">
+          <span>🔖 서재</span>
+          <span id="archiveCountMobile" class="text-[#7A3818] font-bold">0</span>
         </button>
-
-        <button id="soundToggleBtn" onclick="toggleAmbientSound()" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200/80 transition flex items-center gap-1 shrink-0">
-          <span id="soundIcon">🔇</span>
-          <span id="soundLabel" class="hidden sm:inline">서재 소리 꺼짐</span>
+        <button onclick="openVoteModal()" class="py-1.5 px-1 rounded-xl bg-[#5C3A21] text-[11px] font-bold text-amber-50 flex items-center justify-center gap-1 truncate">
+          <span>🏛️ 투표방</span>
         </button>
-
-        <button onclick="openCollectionModal('ARCHIVE')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-amber-50/60 text-stone-700 border border-[#E8E0D2] transition flex items-center gap-1 shadow-2xs shrink-0">
-          <span>🔖 나의 서재</span>
-          <span id="archiveCount" class="px-1.5 py-0.5 bg-amber-100 text-amber-900 rounded-full text-[10px] font-bold">0</span>
+        <button onclick="toggleAmbientSound()" class="py-1.5 px-1 rounded-xl bg-stone-100 border border-stone-200 text-[11px] font-medium text-stone-700 flex items-center justify-center gap-1 truncate">
+          <span id="soundIconMobile">🔇</span>
+          <span>소리</span>
         </button>
-
-        <button onclick="openVoteModal()" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-[#5C3A21] hover:bg-[#462B18] text-amber-50 transition flex items-center gap-1 shadow-2xs shrink-0">
-          <span>🏛️ 독자 추천·투표 방</span>
-        </button>
-
-        <div id="authHeaderArea" class="flex items-center gap-1.5 shrink-0"></div>
       </div>
     </div>
   </header>
 
   <!-- 메인 콘텐츠 -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-12">
 
     <!-- VIEW 1: 홈 화면 -->
-    <section id="homeView" class="space-y-10 animate-fade-up">
-      <div class="text-center max-w-3xl mx-auto space-y-4">
-        <div onclick="openCollectionModal('CHALLENGE')" class="cursor-pointer max-w-2xl mx-auto bg-gradient-to-r from-[#3D2414] via-[#5C3419] to-[#3D2414] text-amber-50 px-5 py-3.5 rounded-2xl shadow-md border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-2.5 hover:brightness-105 transition">
-          <div class="flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-base shrink-0">🎁</span>
-            <div>
-              <div class="flex items-center gap-1.5 flex-wrap">
+    <section id="homeView" class="space-y-8 sm:space-y-10 animate-fade-up">
+      <div class="text-center max-w-3xl mx-auto space-y-3.5 sm:space-y-4">
+        <!-- 100선 상품권 챌린지 배너 (모바일/데스크톱 정렬 개선) -->
+        <div onclick="openCollectionModal('CHALLENGE')" class="cursor-pointer max-w-2xl mx-auto bg-gradient-to-r from-[#3D2414] via-[#5C3419] to-[#3D2414] text-amber-50 px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl shadow-md border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 hover:brightness-105 transition">
+          <div class="flex flex-col sm:flex-row items-center gap-2.5 text-center sm:text-left">
+            <span class="w-9 h-9 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-base shrink-0">🎁</span>
+            <div class="space-y-1">
+              <div class="flex items-center justify-center sm:justify-start gap-1.5 flex-wrap">
                 <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-amber-400 text-stone-950">고전 챌린지 100선 도전</span>
-                <span class="text-xs font-bold text-amber-200">50선 돌파 1만원권 · 100선 완독 3만원권 모바일 상품권</span>
+                <span class="text-xs font-bold text-amber-200">50선 1만원권 · 100선 3만원권 상품권</span>
               </div>
-              <p class="text-[11px] text-amber-100/85 mt-0.5">내가 고전책의 주인공이 되어서 나는 어떤 선택을 할까? 100선 완주 명예의 전당에 도전하세요!</p>
+              <p class="text-[11px] text-amber-100/85 leading-relaxed">내가 고전책의 주인공이 되어서 나는 어떤 선택을 할까? 100선 완주 명예의 전당에 도전하세요!</p>
             </div>
           </div>
-          <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 shrink-0">내 기록 보기 &gt;</span>
+          <span class="text-[11px] sm:text-xs font-bold px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 shrink-0">내 기록 보기 &gt;</span>
         </div>
 
-        <div class="max-w-2xl mx-auto bg-amber-50/90 border border-amber-300/80 text-amber-950 px-4 py-2.5 rounded-xl text-xs leading-relaxed shadow-2xs">
+        <div class="max-w-2xl mx-auto bg-amber-50/90 border border-amber-300/80 text-amber-950 px-3.5 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-xs leading-relaxed shadow-2xs">
           📢 <strong class="text-[#7A3818]">[오픈 베타 안내]</strong> 현재 <strong>정식 결제 오픈 전 베타 체험 기간</strong>으로 운영 중이며, 50선·100선 모바일 상품권 챌린지 정식 집계는 <strong>정식 유료 오픈일부터 적용</strong>됩니다.
         </div>
 
-        <h1 class="font-serif-kr text-3xl sm:text-5xl font-bold text-stone-900 leading-tight pt-1">
-          나를 켜다 : <span class="text-[#9A4B23]">고전 속 나의 선택</span>
-        </h1>
-        <p class="font-serif-kr text-base sm:text-lg text-[#7A3818] font-medium">
-          “내가 고전책의 주인공이 되어서, 나는 어떤 선택을 할까?”
-        </p>
+        <div class="pt-1 space-y-2">
+          <h1 class="font-serif-kr text-2xl sm:text-5xl font-bold text-stone-900 leading-snug tracking-tight">
+            나를 켜다 : <span class="text-[#9A4B23]">고전 속 나의 선택</span>
+          </h1>
+          <p class="font-serif-kr text-sm sm:text-lg text-[#7A3818] font-medium px-2">
+            “내가 고전책의 주인공이 되어서,<br class="sm:hidden" /> 나는 어떤 선택을 할까?”
+          </p>
+        </div>
 
-        <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
-          <button onclick="openMoodRecommender()" class="px-5 py-2.5 rounded-full bg-[#1E242B] hover:bg-stone-800 text-amber-50 text-xs sm:text-sm font-medium transition shadow-sm flex items-center gap-2">
+        <div class="pt-1.5 grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-2 max-w-sm sm:max-w-none mx-auto">
+          <button onclick="openMoodRecommender()" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#1E242B] hover:bg-stone-800 text-amber-50 text-xs sm:text-sm font-medium transition shadow-sm flex items-center justify-center gap-2">
             <span>✨ 지금 내 마음과 닮은 책 찾기</span>
           </button>
-          <button onclick="openVoteModal()" class="px-5 py-2.5 rounded-full bg-white hover:bg-amber-50 text-stone-800 border border-[#E8E0D2] text-xs sm:text-sm font-medium transition shadow-2xs flex items-center gap-2">
+          <button onclick="openVoteModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white hover:bg-amber-50 text-stone-800 border border-[#E8E0D2] text-xs sm:text-sm font-medium transition shadow-2xs flex items-center justify-center gap-2">
             <span>🏛️ 추천 도서 올리고 투표하기</span>
           </button>
         </div>
@@ -1356,18 +1385,38 @@
       document.getElementById("archiveCount").textContent = `${profile.completedBooks.length}`;
       document.getElementById("challengeBadgeCount").textContent = `${profile.challengeBooks.length}/100`;
 
+      const passMobile = document.getElementById("passCountMobile");
+      const archiveMobile = document.getElementById("archiveCountMobile");
+      const challengeMobile = document.getElementById("challengeBadgeCountMobile");
+      if (passMobile) passMobile.textContent = `${profile.passCount}권`;
+      if (archiveMobile) archiveMobile.textContent = `${profile.completedBooks.length}`;
+      if (challengeMobile) challengeMobile.textContent = `${profile.challengeBooks.length}/100`;
+
       const authArea = document.getElementById("authHeaderArea");
+      const authAreaMobile = document.getElementById("authHeaderAreaMobile");
       if (appState.currentUser) {
         const isOwner = appState.currentUser.nickname === "오너82님" || appState.currentUser.email === "admin@i2on.shop";
         authArea.innerHTML = `
           ${isOwner ? `<button onclick="openAdminModal()" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition flex items-center gap-1"><span>👑 ${appState.currentUser.nickname}</span></button>` : `<span class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-800">${appState.currentUser.nickname}</span>`}
           <button onclick="logoutUser()" class="text-xs text-stone-500 hover:text-stone-900 px-1.5">로그아웃</button>
         `;
+        if (authAreaMobile) {
+          authAreaMobile.innerHTML = `
+            ${isOwner ? `<button onclick="openAdminModal()" class="px-2 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300">👑 ${appState.currentUser.nickname}</button>` : `<span class="px-2 py-1 rounded-full text-[11px] font-bold bg-stone-100 text-stone-800 max-w-[74px] truncate">${appState.currentUser.nickname}</span>`}
+            <button onclick="logoutUser()" class="text-[11px] text-stone-500 px-1">로그아웃</button>
+          `;
+        }
       } else {
         authArea.innerHTML = `
           <button onclick="openAuthModal(false)" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-stone-100 text-stone-700 border border-[#E8E0D2] transition">로그인</button>
           <button onclick="openAuthModal(true)" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#1E242B] hover:bg-stone-800 text-white transition">회원가입</button>
         `;
+        if (authAreaMobile) {
+          authAreaMobile.innerHTML = `
+            <button onclick="openAuthModal(false)" class="px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-white text-stone-700 border border-[#E8E0D2]">로그인</button>
+            <button onclick="openAuthModal(true)" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-[#1E242B] text-white">가입</button>
+          `;
+        }
       }
     }
 
@@ -2325,6 +2374,7 @@
     function toggleAmbientSound() {
       const iconEl = document.getElementById("soundIcon");
       const labelEl = document.getElementById("soundLabel");
+      const iconMobileEl = document.getElementById("soundIconMobile");
       if (!isSoundOn) {
         try {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -2347,6 +2397,7 @@
           soundNode.start(0);
           isSoundOn = true;
           iconEl.textContent = "🔊";
+          if (iconMobileEl) iconMobileEl.textContent = "🔊";
           labelEl.textContent = "서재 빗소리 켜짐";
         } catch (e) {}
       } else {
@@ -2356,6 +2407,7 @@
         }
         isSoundOn = false;
         iconEl.textContent = "🔇";
+        if (iconMobileEl) iconMobileEl.textContent = "🔇";
         labelEl.textContent = "서재 소리 꺼짐";
       }
     }
